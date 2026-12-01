@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Rodar API + Web",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    { "label": "Subir o banco (Docker)", "type": "shell", "command": "docker compose up -d", "problemMatcher": [] },
+    { "label": "Preparar o banco com dados de exemplo", "type": "npm", "script": "db:demo", "problemMatcher": [] },
+    { "label": "Rodar os testes", "type": "npm", "script": "test", "problemMatcher": [], "group": "test" }
+  ]
+}

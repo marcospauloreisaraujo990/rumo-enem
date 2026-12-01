@@ -1,0 +1,1267 @@
+{
+  "assuntos": [
+    {
+      "id": "m-porcentagem",
+      "area": "matematica",
+      "titulo": "Porcentagem e juros",
+      "resumo": "Aumentos, descontos sucessivos e a diferença entre juros simples e compostos.",
+      "pontos": [
+        "x% significa x/100. Exemplo: 15% de 80 = 0,15 × 80 = 12.",
+        "Aumento de p% multiplica o valor por (1 + p/100); desconto de p% multiplica por (1 − p/100).",
+        "Descontos sucessivos não se somam: 20% e depois 10% equivalem a × 0,8 × 0,9 = × 0,72, ou seja, 28% no total.",
+        "Juros simples incidem sempre sobre o capital inicial; juros compostos incidem sobre o montante do período anterior."
+      ],
+      "formula": "Juros simples: J = C · i · t\nJuros compostos: M = C · (1 + i)ᵗ",
+      "dica": "As questões costumam comparar planos de pagamento ou promoções. Monte o fator multiplicativo de cada opção antes de fazer as contas.",
+      "minutos": 5,
+      "ordem": 1
+    },
+    {
+      "id": "m-estatistica",
+      "area": "matematica",
+      "titulo": "Estatística: média, mediana e moda",
+      "resumo": "Medidas de tendência central e quando cada uma é a mais adequada.",
+      "pontos": [
+        "Média aritmética: soma dos valores dividida pela quantidade de valores.",
+        "Mediana: valor central dos dados em ordem crescente; com quantidade par, é a média dos dois valores centrais.",
+        "Moda: valor que mais se repete. Pode haver mais de uma moda ou nenhuma.",
+        "Valores extremos puxam a média, mas quase não afetam a mediana."
+      ],
+      "formula": "Média = (x₁ + x₂ + … + xₙ) ÷ n",
+      "dica": "Leia gráficos e tabelas com atenção: muitas questões pedem a mediana de dados apresentados fora de ordem.",
+      "minutos": 4,
+      "ordem": 2
+    },
+    {
+      "id": "m-volumes",
+      "area": "matematica",
+      "titulo": "Geometria espacial: volumes",
+      "resumo": "Volume de prismas e cilindros e a conversão entre metros cúbicos e litros.",
+      "pontos": [
+        "Volume de prisma ou cilindro = área da base × altura.",
+        "Cubo de aresta a: V = a³. Paralelepípedo: V = comprimento × largura × altura.",
+        "Cilindro de raio r e altura h: V = π · r² · h.",
+        "1 m³ = 1.000 litros e 1 dm³ = 1 litro."
+      ],
+      "formula": "V(cilindro) = π · r² · h\n1 m³ = 1.000 L",
+      "dica": "Fique atento às unidades: o enunciado costuma dar as medidas em metros e pedir a resposta em litros.",
+      "minutos": 4,
+      "ordem": 3
+    },
+    {
+      "id": "m-proporcao",
+      "area": "matematica",
+      "titulo": "Razão, proporção e escala",
+      "resumo": "Regra de três, grandezas direta e inversamente proporcionais e escalas de mapas.",
+      "pontos": [
+        "Grandezas diretamente proporcionais: quando uma dobra, a outra também dobra.",
+        "Grandezas inversamente proporcionais: quando uma dobra, a outra cai pela metade, como trabalhadores e dias de obra.",
+        "Escala 1 : 50.000 significa que 1 cm no mapa equivale a 50.000 cm (500 m) na realidade.",
+        "Na regra de três, identifique primeiro se a relação entre as grandezas é direta ou inversa."
+      ],
+      "formula": "Escala = distância no mapa ÷ distância real\n1 km = 100.000 cm",
+      "dica": "Converta tudo para a mesma unidade antes de calcular a escala.",
+      "minutos": 4,
+      "ordem": 4
+    },
+    {
+      "id": "m-probabilidade",
+      "area": "matematica",
+      "titulo": "Probabilidade",
+      "resumo": "Casos favoráveis sobre casos possíveis, eventos independentes e evento contrário.",
+      "pontos": [
+        "P(evento) = casos favoráveis ÷ casos possíveis. O resultado fica sempre entre 0 e 1.",
+        "Eventos independentes: P(A e B) = P(A) × P(B).",
+        "Eventos que não podem ocorrer juntos: P(A ou B) = P(A) + P(B).",
+        "Evento contrário: P(não A) = 1 − P(A)."
+      ],
+      "formula": "P = casos favoráveis ÷ casos possíveis",
+      "dica": "Desenhe a árvore de possibilidades quando houver mais de uma etapa, como dois lançamentos ou duas retiradas.",
+      "minutos": 5,
+      "ordem": 5
+    },
+    {
+      "id": "n-ecologia",
+      "area": "natureza",
+      "titulo": "Ecologia: cadeias alimentares",
+      "resumo": "Níveis tróficos, fluxo de energia, decompositores e bioacumulação.",
+      "pontos": [
+        "Produtores, como plantas e algas, fazem fotossíntese; consumidores se alimentam de outros seres; decompositores, como fungos e bactérias, reciclam a matéria orgânica.",
+        "A energia flui em sentido único e diminui a cada nível trófico, porque grande parte é gasta no metabolismo e liberada como calor.",
+        "A matéria circula: os nutrientes voltam ao ambiente pelos ciclos biogeoquímicos.",
+        "Bioacumulação: substâncias não degradáveis, como metais pesados e alguns pesticidas, se concentram mais nos níveis tróficos mais altos."
+      ],
+      "formula": null,
+      "dica": "Contextos ambientais, como agrotóxicos e mercúrio em rios, são a forma mais comum de cobrar bioacumulação.",
+      "minutos": 5,
+      "ordem": 6
+    },
+    {
+      "id": "n-bioenergetica",
+      "area": "natureza",
+      "titulo": "Fotossíntese e respiração celular",
+      "resumo": "Como os seres vivos produzem e liberam energia.",
+      "pontos": [
+        "Fotossíntese: gás carbônico + água + luz → glicose + oxigênio. Ocorre nos cloroplastos.",
+        "Respiração celular aeróbica: glicose + oxigênio → gás carbônico + água + energia (ATP). Ocorre nas mitocôndrias.",
+        "As plantas fazem fotossíntese e também respiram, de dia e de noite.",
+        "A fermentação libera energia sem oxigênio e rende menos ATP que a respiração aeróbica."
+      ],
+      "formula": "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂",
+      "dica": "Compare as duas equações: uma é praticamente o inverso da outra. Isso ajuda nas questões sobre o ciclo do carbono.",
+      "minutos": 4,
+      "ordem": 7
+    },
+    {
+      "id": "n-cinematica",
+      "area": "natureza",
+      "titulo": "Cinemática: velocidade média",
+      "resumo": "Distância, tempo e a conversão entre km/h e m/s.",
+      "pontos": [
+        "Velocidade média = distância percorrida ÷ tempo gasto.",
+        "Para converter km/h em m/s, divida por 3,6. De m/s para km/h, multiplique por 3,6.",
+        "Use o tempo em horas quando a distância estiver em km: 2 h 30 min = 2,5 h.",
+        "No movimento uniforme, a velocidade é constante: s = s₀ + v · t."
+      ],
+      "formula": "v = Δs ÷ Δt\n1 m/s = 3,6 km/h",
+      "dica": "O ENEM gosta de situações de trânsito, como radares e tempo de viagem. Cuidado com os minutos: 30 min = 0,5 h.",
+      "minutos": 4,
+      "ordem": 8
+    },
+    {
+      "id": "n-eletricidade",
+      "area": "natureza",
+      "titulo": "Energia elétrica no dia a dia",
+      "resumo": "Potência, consumo em kWh e a conta de luz.",
+      "pontos": [
+        "A potência, em watts (W), indica quanta energia o aparelho consome por unidade de tempo.",
+        "Consumo de energia: E = P × t. Com P em kW e t em horas, o resultado sai em kWh, a unidade da conta de luz.",
+        "A potência elétrica também pode ser calculada por P = U × i (tensão × corrente).",
+        "Aparelhos que aquecem, como chuveiro e ferro de passar, costumam ter as maiores potências da casa."
+      ],
+      "formula": "E = P · t\nP = U · i",
+      "dica": "Transforme watts em quilowatts (÷ 1.000) e minutos em horas antes de calcular o consumo.",
+      "minutos": 5,
+      "ordem": 9
+    },
+    {
+      "id": "n-ph",
+      "area": "natureza",
+      "titulo": "Ácidos, bases e pH",
+      "resumo": "Escala de pH, neutralização e exemplos do cotidiano.",
+      "pontos": [
+        "A escala de pH vai de 0 a 14 (a 25 °C): abaixo de 7 é ácido, 7 é neutro e acima de 7 é básico.",
+        "Quanto menor o pH, mais ácida a solução. Cada unidade a menos corresponde a 10 vezes mais acidez.",
+        "Neutralização: ácido + base → sal + água.",
+        "Vinagre e suco de limão são ácidos; sabão, bicarbonato de sódio e leite de magnésia são básicos."
+      ],
+      "formula": "Ácido + Base → Sal + Água",
+      "dica": "Questões sobre azia, correção de solo com calcário e chuva ácida usam a ideia de neutralização.",
+      "minutos": 4,
+      "ordem": 10
+    },
+    {
+      "id": "n-calor",
+      "area": "natureza",
+      "titulo": "Calor e mudanças de estado",
+      "resumo": "Fusão, vaporização, condensação e o que acontece com a temperatura.",
+      "pontos": [
+        "Fusão: sólido → líquido. Solidificação: líquido → sólido.",
+        "Vaporização (evaporação ou ebulição): líquido → gás. Condensação: gás → líquido.",
+        "Sublimação: passagem direta entre os estados sólido e gasoso.",
+        "Durante a mudança de estado de uma substância pura, a temperatura permanece constante."
+      ],
+      "formula": null,
+      "dica": "Fenômenos do cotidiano, como orvalho, roupa secando e suor, são a forma mais comum de cobrar o tema.",
+      "minutos": 3,
+      "ordem": 11
+    },
+    {
+      "id": "h-abolicao",
+      "area": "humanas",
+      "titulo": "Abolição da escravidão no Brasil",
+      "resumo": "As leis abolicionistas do século XIX e o fim da escravidão em 1888.",
+      "pontos": [
+        "Lei Eusébio de Queirós (1850): proibiu o tráfico de africanos escravizados para o Brasil.",
+        "Lei do Ventre Livre (1871): declarou livres os filhos de mulheres escravizadas nascidos a partir de então.",
+        "Lei dos Sexagenários (1885): libertou os escravizados com mais de 60 anos.",
+        "Lei Áurea (13 de maio de 1888): aboliu a escravidão, sem prever medidas de integração dos libertos."
+      ],
+      "formula": null,
+      "dica": "O ENEM costuma relacionar a abolição à exclusão social que veio depois, cobrando leitura crítica de documentos da época.",
+      "minutos": 5,
+      "ordem": 12
+    },
+    {
+      "id": "h-vargas",
+      "area": "humanas",
+      "titulo": "Era Vargas (1930–1945)",
+      "resumo": "Revolução de 1930, Estado Novo e as leis trabalhistas.",
+      "pontos": [
+        "A Revolução de 1930 levou Getúlio Vargas ao poder e encerrou a Primeira República.",
+        "O Estado Novo (1937–1945) foi um período ditatorial, com censura e centralização do poder.",
+        "A Consolidação das Leis do Trabalho (CLT), de 1943, reuniu direitos como jornada de trabalho e férias.",
+        "O governo investiu na indústria de base, como a Companhia Siderúrgica Nacional."
+      ],
+      "formula": null,
+      "dica": "Espere questões sobre a ambiguidade do período: ampliação de direitos trabalhistas ao lado do autoritarismo.",
+      "minutos": 5,
+      "ordem": 13
+    },
+    {
+      "id": "h-urbanizacao",
+      "area": "humanas",
+      "titulo": "Urbanização brasileira",
+      "resumo": "Êxodo rural, metropolização e os problemas das grandes cidades.",
+      "pontos": [
+        "A urbanização brasileira se acelerou a partir de 1950, impulsionada pela industrialização e pelo êxodo rural.",
+        "O crescimento rápido e sem planejamento gerou periferias, ocupações irregulares e falta de infraestrutura.",
+        "Conurbação: quando as malhas urbanas de cidades vizinhas se encontram.",
+        "Metrópole: cidade que exerce influência econômica e social sobre uma ampla região."
+      ],
+      "formula": null,
+      "dica": "Gráficos de população urbana e rural e textos sobre moradia aparecem com frequência.",
+      "minutos": 4,
+      "ordem": 14
+    },
+    {
+      "id": "h-clima",
+      "area": "humanas",
+      "titulo": "Clima e ambiente urbano",
+      "resumo": "Ilhas de calor, inversão térmica e efeito estufa.",
+      "pontos": [
+        "Ilha de calor: áreas urbanas ficam mais quentes que o entorno por causa do asfalto, do concreto e da pouca vegetação.",
+        "Inversão térmica: uma camada de ar quente fica acima de uma camada de ar frio junto ao solo, dificultando a dispersão de poluentes. É mais comum no inverno.",
+        "Efeito estufa: fenômeno natural que mantém a Terra aquecida; a emissão de gases como o CO₂ o intensifica.",
+        "Chuva ácida: resulta da reação de óxidos de enxofre e de nitrogênio com a água da atmosfera."
+      ],
+      "formula": null,
+      "dica": "Diferencie bem o efeito estufa da camada de ozônio, que protege contra a radiação ultravioleta.",
+      "minutos": 4,
+      "ordem": 15
+    },
+    {
+      "id": "h-contratualistas",
+      "area": "humanas",
+      "titulo": "Iluminismo e contratualistas",
+      "resumo": "Hobbes, Locke, Rousseau e Montesquieu sobre o Estado e a sociedade.",
+      "pontos": [
+        "Hobbes: sem um poder comum, os homens viveriam em guerra constante; um Estado forte garante a paz.",
+        "Locke: os indivíduos têm direitos naturais (vida, liberdade e propriedade) que o governo deve proteger.",
+        "Rousseau: a soberania pertence ao povo e se expressa pela vontade geral.",
+        "Montesquieu: defendeu a separação dos poderes em Executivo, Legislativo e Judiciário."
+      ],
+      "formula": null,
+      "dica": "Muitas questões trazem um trecho do autor e pedem a ideia central. Associe cada pensador a um conceito-chave.",
+      "minutos": 5,
+      "ordem": 16
+    },
+    {
+      "id": "l-funcoes",
+      "area": "linguagens",
+      "titulo": "Funções da linguagem",
+      "resumo": "As seis funções propostas por Jakobson e como identificar a predominante.",
+      "pontos": [
+        "Referencial: foco na informação, com linguagem objetiva, como em notícias e textos científicos.",
+        "Emotiva: foco no emissor e em seus sentimentos, como em diários e poemas líricos.",
+        "Apelativa ou conativa: foco no receptor, para convencê-lo, como na publicidade e no uso do imperativo.",
+        "Fática: testa ou mantém o canal de comunicação (\"Alô?\", \"Está me ouvindo?\").",
+        "Metalinguística: a linguagem explica a própria linguagem, como no dicionário.",
+        "Poética: foco na forma da mensagem, com rimas, ritmo e jogos de palavras."
+      ],
+      "formula": null,
+      "dica": "Um texto pode ter várias funções; a questão pede a predominante. Procure o foco: informação, emissor, leitor, canal, código ou forma.",
+      "minutos": 5,
+      "ordem": 17
+    },
+    {
+      "id": "l-conectivos",
+      "area": "linguagens",
+      "titulo": "Conectivos e relações de sentido",
+      "resumo": "Como os conectivos indicam causa, consequência, concessão e outras relações.",
+      "pontos": [
+        "Causa: porque, pois, já que, visto que.",
+        "Consequência: tão… que, tanto… que, de modo que.",
+        "Concessão: embora, ainda que, mesmo que. Indica um fato contrário que não impede a ação principal.",
+        "Condição: se, caso, desde que. Finalidade: para que, a fim de que.",
+        "Oposição: mas, porém, contudo, no entanto."
+      ],
+      "formula": null,
+      "dica": "É comum pedir a troca de um conectivo sem alterar o sentido. Identifique a relação lógica antes de olhar as alternativas.",
+      "minutos": 4,
+      "ordem": 18
+    },
+    {
+      "id": "l-variacao",
+      "area": "linguagens",
+      "titulo": "Variação linguística",
+      "resumo": "Variedades regionais, sociais, históricas e situacionais da língua.",
+      "pontos": [
+        "Toda língua varia conforme a região, o grupo social, a época e a situação de uso.",
+        "A norma-padrão é uma das variedades e é exigida em situações formais, como a redação do ENEM.",
+        "Não existe variedade \"errada\": existe uso adequado ou inadequado ao contexto.",
+        "Preconceito linguístico é discriminar alguém pelo modo como fala."
+      ],
+      "formula": null,
+      "dica": "O ENEM valoriza a ideia de adequação ao contexto. Desconfie de alternativas que tratam variedades populares como \"erro\".",
+      "minutos": 4,
+      "ordem": 19
+    },
+    {
+      "id": "l-generos",
+      "area": "linguagens",
+      "titulo": "Tipos e gêneros textuais",
+      "resumo": "A diferença entre tipos (estruturas) e gêneros (textos do dia a dia).",
+      "pontos": [
+        "Tipos textuais são estruturas: narração, descrição, dissertação, exposição e injunção.",
+        "Gêneros são textos com função social: notícia, crônica, receita, charge, e-mail, artigo de opinião.",
+        "A injunção dá instruções, com verbos no imperativo, como em receitas e manuais.",
+        "A dissertação argumentativa defende um ponto de vista com argumentos, como na redação do ENEM."
+      ],
+      "formula": null,
+      "dica": "Identifique o propósito do texto: contar, descrever, explicar, instruir ou convencer.",
+      "minutos": 4,
+      "ordem": 20
+    },
+    {
+      "id": "l-figuras",
+      "area": "linguagens",
+      "titulo": "Figuras de linguagem",
+      "resumo": "Metáfora, metonímia, hipérbole, ironia e antítese.",
+      "pontos": [
+        "Metáfora: comparação implícita (\"Aquele aluno é uma enciclopédia\").",
+        "Metonímia: troca de um termo por outro relacionado (\"Li Machado de Assis\" = a obra do autor).",
+        "Hipérbole: exagero intencional (\"Já te disse isso mil vezes\").",
+        "Ironia: dizer o contrário do que se pensa, com intenção crítica ou humorística.",
+        "Antítese: aproximação de ideias opostas (\"o riso e o choro\")."
+      ],
+      "formula": null,
+      "dica": "Charges e anúncios usam muito ironia e metáfora. Leia o contexto inteiro antes de classificar.",
+      "minutos": 4,
+      "ordem": 21
+    },
+    {
+      "id": "r-estrutura",
+      "area": "redacao",
+      "titulo": "Estrutura do texto dissertativo-argumentativo",
+      "resumo": "Introdução, desenvolvimento e conclusão no modelo cobrado pelo ENEM.",
+      "pontos": [
+        "Introdução: apresente o tema e deixe clara a sua tese, o ponto de vista que será defendido.",
+        "Desenvolvimento: em geral dois parágrafos, cada um com um argumento sustentado por repertório (dados, fatos históricos, leis, autores).",
+        "Conclusão: retome a tese e apresente uma proposta de intervenção para o problema.",
+        "O texto tem limite de 30 linhas; com até 7 linhas, é considerado insuficiente e recebe nota zero."
+      ],
+      "formula": null,
+      "dica": "Mantenha um argumento por parágrafo de desenvolvimento e use conectivos para ligar as ideias entre os parágrafos.",
+      "minutos": 5,
+      "ordem": 22
+    },
+    {
+      "id": "r-competencias",
+      "area": "redacao",
+      "titulo": "As 5 competências da correção",
+      "resumo": "O que cada competência avalia e quanto vale.",
+      "pontos": [
+        "Competência 1: domínio da modalidade escrita formal da língua portuguesa.",
+        "Competência 2: compreender a proposta e desenvolver o tema no formato dissertativo-argumentativo, com repertório.",
+        "Competência 3: selecionar, organizar e interpretar informações e argumentos em defesa de um ponto de vista.",
+        "Competência 4: usar os mecanismos linguísticos de coesão.",
+        "Competência 5: elaborar uma proposta de intervenção que respeite os direitos humanos.",
+        "Cada competência vale de 0 a 200 pontos, somando até 1.000."
+      ],
+      "formula": null,
+      "dica": "Fugir totalmente ao tema ou não seguir o tipo dissertativo-argumentativo zera a redação.",
+      "minutos": 5,
+      "ordem": 23
+    },
+    {
+      "id": "r-intervencao",
+      "area": "redacao",
+      "titulo": "Proposta de intervenção completa",
+      "resumo": "Os cinco elementos que levam à nota máxima na competência 5.",
+      "pontos": [
+        "Agente: quem vai executar a ação (governo, escolas, mídia, ONGs, família).",
+        "Ação: o que deve ser feito para enfrentar o problema.",
+        "Meio ou modo: como a ação será realizada.",
+        "Finalidade ou efeito: para que a ação será feita.",
+        "Detalhamento: uma informação a mais sobre qualquer um dos elementos."
+      ],
+      "formula": "O [agente] deve [ação], por meio de [meio],\na fim de [finalidade], + detalhamento.",
+      "dica": "A proposta precisa respeitar os direitos humanos e se relacionar diretamente com os problemas discutidos no texto.",
+      "minutos": 4,
+      "ordem": 24
+    }
+  ],
+  "questoes": [
+    {
+      "id": "q-m01",
+      "assunto_id": "m-porcentagem",
+      "enunciado": "Uma loja oferece 20% de desconto em um produto de R$ 150,00 e, sobre o novo preço, mais 10% de desconto para pagamento à vista. Qual é o preço final pago à vista?",
+      "alternativas": [
+        "R$ 105,00",
+        "R$ 108,00",
+        "R$ 110,00",
+        "R$ 112,50",
+        "R$ 120,00"
+      ],
+      "correta": "B",
+      "resolucao": "Os fatores se multiplicam: 150 × 0,8 = 120 e 120 × 0,9 = 108. Somar os descontos (30%) daria R$ 105,00, o que está errado.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m02",
+      "assunto_id": "m-porcentagem",
+      "enunciado": "Uma pessoa aplica R$ 1.000,00 a juros compostos de 10% ao mês. Sem novos depósitos, qual será o montante após 2 meses?",
+      "alternativas": [
+        "R$ 1.100,00",
+        "R$ 1.200,00",
+        "R$ 1.210,00",
+        "R$ 1.221,00",
+        "R$ 1.331,00"
+      ],
+      "correta": "C",
+      "resolucao": "M = 1.000 × 1,1² = 1.000 × 1,21 = 1.210. O valor R$ 1.200,00 seria o resultado com juros simples.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m03",
+      "assunto_id": "m-estatistica",
+      "enunciado": "As notas de cinco estudantes em uma prova foram 6, 7, 7, 8 e 10. A mediana e a média aritmética dessas notas são, respectivamente:",
+      "alternativas": [
+        "7 e 7,6",
+        "7,6 e 7",
+        "7 e 7",
+        "8 e 7,6",
+        "7 e 8"
+      ],
+      "correta": "A",
+      "resolucao": "Em ordem (6, 7, 7, 8, 10), o termo central é 7. A média é (6 + 7 + 7 + 8 + 10) ÷ 5 = 38 ÷ 5 = 7,6.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m04",
+      "assunto_id": "m-estatistica",
+      "enunciado": "Em uma semana, uma padaria vendeu os seguintes números de bolos por dia: 12, 15, 9, 15, 20, 15 e 11. A moda desses dados é:",
+      "alternativas": [
+        "9",
+        "11",
+        "12",
+        "15",
+        "20"
+      ],
+      "correta": "D",
+      "resolucao": "O valor 15 aparece três vezes, mais do que qualquer outro valor.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m05",
+      "assunto_id": "m-volumes",
+      "enunciado": "Um reservatório em forma de cubo tem aresta interna de 2 metros. Quantos litros de água ele comporta quando está completamente cheio?",
+      "alternativas": [
+        "800 L",
+        "2.000 L",
+        "4.000 L",
+        "8.000 L",
+        "80.000 L"
+      ],
+      "correta": "D",
+      "resolucao": "V = 2³ = 8 m³. Como 1 m³ = 1.000 L, o reservatório comporta 8.000 L.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m06",
+      "assunto_id": "m-volumes",
+      "enunciado": "Uma caixa-d’água cilíndrica tem raio interno de 1 m e altura de 2 m. Usando π = 3, sua capacidade é de:",
+      "alternativas": [
+        "4.000 L",
+        "6.000 L",
+        "8.000 L",
+        "12.000 L",
+        "18.000 L"
+      ],
+      "correta": "B",
+      "resolucao": "V = π · r² · h = 3 × 1² × 2 = 6 m³, o que corresponde a 6.000 L.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m07",
+      "assunto_id": "m-proporcao",
+      "enunciado": "Em um mapa com escala 1 : 500.000, a distância entre duas cidades é de 4 cm. A distância real entre elas é de:",
+      "alternativas": [
+        "2 km",
+        "5 km",
+        "20 km",
+        "50 km",
+        "200 km"
+      ],
+      "correta": "C",
+      "resolucao": "4 × 500.000 = 2.000.000 cm. Como 1 km = 100.000 cm, a distância real é de 20 km.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m08",
+      "assunto_id": "m-proporcao",
+      "enunciado": "Seis operários, trabalhando no mesmo ritmo, constroem um muro em 10 dias. Quatro operários, nesse mesmo ritmo, construiriam o mesmo muro em:",
+      "alternativas": [
+        "6 dias",
+        "8 dias",
+        "12 dias",
+        "15 dias",
+        "20 dias"
+      ],
+      "correta": "D",
+      "resolucao": "Operários e dias são inversamente proporcionais: 6 × 10 = 4 × d, então d = 60 ÷ 4 = 15 dias.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m09",
+      "assunto_id": "m-probabilidade",
+      "enunciado": "Uma urna contém 3 bolas vermelhas, 5 azuis e 2 verdes. Retirando-se uma bola ao acaso, a probabilidade de ela ser azul é:",
+      "alternativas": [
+        "1/5",
+        "3/10",
+        "2/5",
+        "1/2",
+        "5/8"
+      ],
+      "correta": "D",
+      "resolucao": "São 5 bolas azuis em um total de 10: 5/10 = 1/2.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-m10",
+      "assunto_id": "m-probabilidade",
+      "enunciado": "Ao lançar duas moedas honestas, qual é a probabilidade de sair cara nas duas?",
+      "alternativas": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "3/4",
+        "1/8"
+      ],
+      "correta": "A",
+      "resolucao": "Os lançamentos são independentes: 1/2 × 1/2 = 1/4. Os resultados possíveis são cara-cara, cara-coroa, coroa-cara e coroa-coroa.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n01",
+      "assunto_id": "n-ecologia",
+      "enunciado": "Um pesticida não biodegradável foi aplicado em uma plantação. Na cadeia alimentar capim → gafanhoto → sapo → cobra → gavião, a maior concentração do pesticida por organismo é esperada no(a):",
+      "alternativas": [
+        "capim.",
+        "gafanhoto.",
+        "sapo.",
+        "cobra.",
+        "gavião."
+      ],
+      "correta": "E",
+      "resolucao": "Como o pesticida não é degradado nem eliminado, ele se acumula a cada nível trófico. O gavião, no topo da cadeia, apresenta a maior concentração.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-n02",
+      "assunto_id": "n-ecologia",
+      "enunciado": "Em um ecossistema, fungos e bactérias decompositores são essenciais porque:",
+      "alternativas": [
+        "produzem a energia usada pelos produtores.",
+        "impedem o fluxo de energia entre os níveis tróficos.",
+        "realizam fotossíntese no solo.",
+        "eliminam os consumidores secundários.",
+        "transformam a matéria orgânica morta em nutrientes que retornam ao ambiente."
+      ],
+      "correta": "E",
+      "resolucao": "Os decompositores degradam restos de seres vivos e liberam nutrientes minerais que voltam a ser usados pelos produtores.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n03",
+      "assunto_id": "n-bioenergetica",
+      "enunciado": "Na fotossíntese, as plantas utilizam a energia da luz para produzir glicose a partir de:",
+      "alternativas": [
+        "oxigênio e água.",
+        "gás carbônico e água.",
+        "glicose e oxigênio.",
+        "nitrogênio e água.",
+        "gás carbônico e oxigênio."
+      ],
+      "correta": "B",
+      "resolucao": "A fotossíntese usa gás carbônico (CO₂) e água, com energia luminosa, para produzir glicose e liberar oxigênio.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n04",
+      "assunto_id": "n-bioenergetica",
+      "enunciado": "Os produtos da respiração celular aeróbica são:",
+      "alternativas": [
+        "glicose e oxigênio.",
+        "álcool e gás carbônico.",
+        "ácido lático e oxigênio.",
+        "gás carbônico, água e energia (ATP).",
+        "água e glicose."
+      ],
+      "correta": "D",
+      "resolucao": "Na respiração aeróbica, a glicose é oxidada com uso de oxigênio, gerando CO₂, água e ATP. Álcool e CO₂ são produtos da fermentação alcoólica.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n05",
+      "assunto_id": "n-cinematica",
+      "enunciado": "Um carro percorre 180 km em 2 horas e 30 minutos. Qual foi a velocidade média do carro nesse trajeto?",
+      "alternativas": [
+        "60 km/h",
+        "65 km/h",
+        "72 km/h",
+        "80 km/h",
+        "90 km/h"
+      ],
+      "correta": "C",
+      "resolucao": "2 h 30 min = 2,5 h. Então v = 180 ÷ 2,5 = 72 km/h.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n06",
+      "assunto_id": "n-cinematica",
+      "enunciado": "Um ciclista mantém velocidade constante de 36 km/h. Em metros por segundo, essa velocidade corresponde a:",
+      "alternativas": [
+        "3,6 m/s",
+        "10 m/s",
+        "12 m/s",
+        "36 m/s",
+        "129,6 m/s"
+      ],
+      "correta": "B",
+      "resolucao": "Para converter km/h em m/s, divide-se por 3,6: 36 ÷ 3,6 = 10 m/s.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n07",
+      "assunto_id": "n-eletricidade",
+      "enunciado": "Um chuveiro de 5.000 W é usado 30 minutos por dia durante 30 dias. O consumo mensal de energia desse chuveiro é de:",
+      "alternativas": [
+        "15 kWh",
+        "25 kWh",
+        "75 kWh",
+        "150 kWh",
+        "2.500 kWh"
+      ],
+      "correta": "C",
+      "resolucao": "5.000 W = 5 kW e 30 min = 0,5 h. Por dia: 5 × 0,5 = 2,5 kWh. Em 30 dias: 2,5 × 30 = 75 kWh.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n08",
+      "assunto_id": "n-eletricidade",
+      "enunciado": "Um aparelho ligado em 220 V é percorrido por uma corrente elétrica de 10 A. Sua potência é de:",
+      "alternativas": [
+        "22 W",
+        "210 W",
+        "230 W",
+        "2.200 W",
+        "22.000 W"
+      ],
+      "correta": "D",
+      "resolucao": "P = U × i = 220 × 10 = 2.200 W.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n09",
+      "assunto_id": "n-ph",
+      "enunciado": "Antiácidos como o leite de magnésia aliviam a azia porque:",
+      "alternativas": [
+        "são substâncias básicas que neutralizam parte do excesso de ácido no estômago.",
+        "aumentam a produção de ácido no estômago.",
+        "são ácidos mais fortes que o ácido estomacal.",
+        "diminuem o pH do estômago.",
+        "transformam o ácido em gás oxigênio."
+      ],
+      "correta": "A",
+      "resolucao": "O leite de magnésia é básico. Ao reagir com o ácido do estômago, neutraliza parte dele e eleva o pH.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n10",
+      "assunto_id": "n-ph",
+      "enunciado": "Uma solução aquosa, a 25 °C, tem pH igual a 3. Ela é classificada como:",
+      "alternativas": [
+        "neutra.",
+        "ácida.",
+        "básica.",
+        "fortemente básica.",
+        "salina e neutra."
+      ],
+      "correta": "B",
+      "resolucao": "Valores de pH abaixo de 7, a 25 °C, indicam uma solução ácida.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n11",
+      "assunto_id": "n-calor",
+      "enunciado": "Ao deixar um copo com água gelada sobre a mesa em um dia quente, formam-se gotas de água na parte externa do copo. Esse fenômeno ocorre porque:",
+      "alternativas": [
+        "a água atravessa as paredes do vidro.",
+        "o vapor de água do ar se condensa ao tocar a superfície fria.",
+        "o gelo derrete e escorre pelo lado de fora.",
+        "o vidro libera a água que absorveu ao esfriar.",
+        "a água do copo evapora e se acumula do lado de fora."
+      ],
+      "correta": "B",
+      "resolucao": "O vapor de água do ar perde calor ao tocar o vidro frio e passa para o estado líquido: é a condensação.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-n12",
+      "assunto_id": "n-calor",
+      "enunciado": "Uma roupa molhada estendida no varal seca sem que a água chegue a ferver. Esse processo é chamado de:",
+      "alternativas": [
+        "evaporação.",
+        "ebulição.",
+        "condensação.",
+        "sublimação.",
+        "fusão."
+      ],
+      "correta": "A",
+      "resolucao": "A evaporação é a vaporização lenta, que ocorre na superfície do líquido em temperaturas abaixo do ponto de ebulição.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h01",
+      "assunto_id": "h-abolicao",
+      "enunciado": "A Lei Áurea, assinada em 13 de maio de 1888, é considerada um marco da história do Brasil porque:",
+      "alternativas": [
+        "proclamou a República no país.",
+        "declarou a independência em relação a Portugal.",
+        "aboliu oficialmente a escravidão no Brasil.",
+        "instituiu o voto feminino.",
+        "promulgou a primeira Constituição brasileira."
+      ],
+      "correta": "C",
+      "resolucao": "A Lei Áurea extinguiu oficialmente a escravidão. A República foi proclamada em 1889 e a independência ocorreu em 1822.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h02",
+      "assunto_id": "h-abolicao",
+      "enunciado": "A Lei Eusébio de Queirós, aprovada em 1850, teve como principal efeito:",
+      "alternativas": [
+        "a abolição imediata da escravidão.",
+        "a proibição do tráfico de africanos escravizados para o Brasil.",
+        "a libertação dos filhos de mulheres escravizadas.",
+        "a libertação dos escravizados com mais de 60 anos.",
+        "a criação do trabalho assalariado no campo."
+      ],
+      "correta": "B",
+      "resolucao": "A lei de 1850 proibiu o tráfico negreiro. A libertação dos filhos de escravizadas veio com a Lei do Ventre Livre (1871), e a dos idosos, com a Lei dos Sexagenários (1885).",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h03",
+      "assunto_id": "h-vargas",
+      "enunciado": "A Consolidação das Leis do Trabalho (CLT), de 1943, foi criada durante:",
+      "alternativas": [
+        "o governo de Juscelino Kubitschek.",
+        "a Primeira República.",
+        "o Estado Novo de Getúlio Vargas.",
+        "a ditadura militar.",
+        "o Segundo Reinado."
+      ],
+      "correta": "C",
+      "resolucao": "A CLT foi promulgada em 1943, durante o Estado Novo (1937–1945), período ditatorial do governo Vargas.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h04",
+      "assunto_id": "h-vargas",
+      "enunciado": "O Estado Novo (1937–1945) caracterizou-se por:",
+      "alternativas": [
+        "eleições diretas para presidente a cada quatro anos.",
+        "descentralização do poder entre os estados.",
+        "ampla liberdade de imprensa.",
+        "adoção do parlamentarismo.",
+        "centralização do poder, censura e repressão à oposição."
+      ],
+      "correta": "E",
+      "resolucao": "O Estado Novo foi uma ditadura: o Congresso foi fechado, havia censura pelo Departamento de Imprensa e Propaganda (DIP) e perseguição a opositores.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h05",
+      "assunto_id": "h-urbanizacao",
+      "enunciado": "O crescimento acelerado e desordenado de muitas cidades brasileiras ao longo do século XX, com expansão de periferias e ocupações irregulares, está associado principalmente ao(à):",
+      "alternativas": [
+        "êxodo rural.",
+        "redução da taxa de natalidade.",
+        "desindustrialização das metrópoles.",
+        "emigração para outros países.",
+        "diminuição da população urbana."
+      ],
+      "correta": "A",
+      "resolucao": "A migração do campo para as cidades, ligada à industrialização e à mecanização agrícola, fez a população urbana crescer mais rápido que a infraestrutura.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h06",
+      "assunto_id": "h-urbanizacao",
+      "enunciado": "Quando as malhas urbanas de duas ou mais cidades vizinhas crescem até se unirem, ocorre o fenômeno chamado:",
+      "alternativas": [
+        "gentrificação.",
+        "êxodo rural.",
+        "favelização.",
+        "desmetropolização.",
+        "conurbação."
+      ],
+      "correta": "E",
+      "resolucao": "Conurbação é a junção física de cidades vizinhas, comum em regiões metropolitanas.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h07",
+      "assunto_id": "h-clima",
+      "enunciado": "Nas grandes cidades, a temperatura costuma ser mais alta do que nas áreas rurais próximas. Esse fenômeno, conhecido como ilha de calor, é explicado principalmente:",
+      "alternativas": [
+        "pela maior altitude das cidades.",
+        "pela redução da camada de ozônio sobre as cidades.",
+        "pelo aumento das chuvas nas áreas urbanas.",
+        "pela proximidade com o oceano.",
+        "pela impermeabilização do solo e pela pouca vegetação."
+      ],
+      "correta": "E",
+      "resolucao": "Asfalto e concreto absorvem e retêm calor, e a falta de áreas verdes reduz a evaporação que ajudaria a resfriar o ambiente.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h08",
+      "assunto_id": "h-clima",
+      "enunciado": "A inversão térmica agrava a poluição do ar nas cidades porque:",
+      "alternativas": [
+        "aumenta a velocidade dos ventos.",
+        "provoca chuvas intensas que trazem poluentes.",
+        "mantém o ar frio e poluído junto ao solo, sob uma camada de ar mais quente.",
+        "destrói a camada de ozônio.",
+        "eleva a temperatura do solo durante a madrugada."
+      ],
+      "correta": "C",
+      "resolucao": "Com o ar quente por cima, o ar frio junto ao solo não sobe, e os poluentes ficam concentrados perto da superfície.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h09",
+      "assunto_id": "h-contratualistas",
+      "enunciado": "A divisão do poder do Estado em Executivo, Legislativo e Judiciário, para evitar abusos, é uma ideia associada a:",
+      "alternativas": [
+        "Thomas Hobbes.",
+        "Montesquieu.",
+        "Nicolau Maquiavel.",
+        "Karl Marx.",
+        "Platão."
+      ],
+      "correta": "B",
+      "resolucao": "Em \"O Espírito das Leis\", Montesquieu defendeu que poderes separados se limitam mutuamente.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-h10",
+      "assunto_id": "h-contratualistas",
+      "enunciado": "Para John Locke, uma das principais funções do governo é:",
+      "alternativas": [
+        "proteger os direitos naturais à vida, à liberdade e à propriedade.",
+        "concentrar todo o poder nas mãos do soberano.",
+        "abolir a propriedade privada.",
+        "eliminar a participação dos cidadãos.",
+        "impor uma religião oficial."
+      ],
+      "correta": "A",
+      "resolucao": "Locke via o governo como fruto de um acordo para proteger direitos naturais. Se o governo os violasse, o povo teria direito de resistir.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l01",
+      "assunto_id": "l-funcoes",
+      "enunciado": "Em um anúncio publicitário, a frase \"Não perca! Só até domingo!\" tem como função da linguagem predominante a:",
+      "alternativas": [
+        "referencial.",
+        "metalinguística.",
+        "apelativa (conativa).",
+        "fática.",
+        "poética."
+      ],
+      "correta": "C",
+      "resolucao": "O imperativo \"Não perca!\" se dirige ao leitor para convencê-lo a agir, o que caracteriza a função apelativa.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l02",
+      "assunto_id": "l-funcoes",
+      "enunciado": "Um verbete de dicionário que explica o significado da palavra \"palavra\" tem como função predominante a:",
+      "alternativas": [
+        "emotiva.",
+        "fática.",
+        "poética.",
+        "metalinguística.",
+        "referencial."
+      ],
+      "correta": "D",
+      "resolucao": "Quando a linguagem é usada para explicar o próprio código, a função é metalinguística.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l03",
+      "assunto_id": "l-conectivos",
+      "enunciado": "Na frase \"Choveu tanto que as ruas da cidade ficaram alagadas\", a oração \"que as ruas da cidade ficaram alagadas\" expressa uma ideia de:",
+      "alternativas": [
+        "causa.",
+        "consequência.",
+        "concessão.",
+        "finalidade.",
+        "condição."
+      ],
+      "correta": "B",
+      "resolucao": "A estrutura \"tanto… que\" introduz o resultado da chuva intensa: as ruas alagaram. É uma relação de consequência.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l04",
+      "assunto_id": "l-conectivos",
+      "enunciado": "Na frase \"Embora estivesse cansado, o estudante revisou a matéria\", a oração iniciada por \"embora\" expressa:",
+      "alternativas": [
+        "concessão.",
+        "causa.",
+        "finalidade.",
+        "condição.",
+        "tempo."
+      ],
+      "correta": "A",
+      "resolucao": "\"Embora\" introduz um fato contrário (o cansaço) que não impede a ação principal. É uma relação de concessão.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l05",
+      "assunto_id": "l-variacao",
+      "enunciado": "Em uma conversa informal entre amigos, alguém diz: \"A gente vamos no cinema hoje\". Do ponto de vista dos estudos da linguagem, essa construção é:",
+      "alternativas": [
+        "um erro que torna a frase incompreensível.",
+        "uma variedade linguística, adequada ou não conforme a situação de uso.",
+        "uma forma aceita pela norma-padrão escrita.",
+        "um exemplo de linguagem técnica.",
+        "um caso de função metalinguística."
+      ],
+      "correta": "B",
+      "resolucao": "A frase é compreensível e típica de registros informais. Ela não segue a norma-padrão, mas pode ser adequada ao contexto da conversa.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l06",
+      "assunto_id": "l-variacao",
+      "enunciado": "Expressões como \"trem\", usada em Minas Gerais para se referir a qualquer objeto, e \"bah\", comum no Rio Grande do Sul, são exemplos de variação:",
+      "alternativas": [
+        "histórica.",
+        "situacional.",
+        "técnica.",
+        "escrita.",
+        "regional."
+      ],
+      "correta": "E",
+      "resolucao": "São usos característicos de regiões específicas do país, ou seja, variação regional.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l07",
+      "assunto_id": "l-generos",
+      "enunciado": "Em uma receita culinária, a parte \"Modo de preparo\" apresenta predominantemente o tipo textual:",
+      "alternativas": [
+        "narrativo.",
+        "descritivo.",
+        "injuntivo.",
+        "dissertativo.",
+        "expositivo."
+      ],
+      "correta": "C",
+      "resolucao": "O modo de preparo orienta o leitor a agir, com verbos no imperativo (\"misture\", \"asse\"). É o tipo injuntivo.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l08",
+      "assunto_id": "l-generos",
+      "enunciado": "Um texto publicado em jornal, assinado, no qual o autor defende sua opinião sobre um tema e a sustenta com argumentos, é um exemplo do gênero:",
+      "alternativas": [
+        "notícia.",
+        "receita.",
+        "verbete.",
+        "bula.",
+        "artigo de opinião."
+      ],
+      "correta": "E",
+      "resolucao": "O artigo de opinião é argumentativo e assinado. A notícia, em geral, apenas relata fatos de forma objetiva.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l09",
+      "assunto_id": "l-figuras",
+      "enunciado": "Na frase \"Morri de rir com aquela piada\", a figura de linguagem predominante é a:",
+      "alternativas": [
+        "metonímia.",
+        "ironia.",
+        "antítese.",
+        "hipérbole.",
+        "personificação."
+      ],
+      "correta": "D",
+      "resolucao": "Há um exagero intencional: ninguém morre de rir de verdade. É uma hipérbole.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-l10",
+      "assunto_id": "l-figuras",
+      "enunciado": "Em \"Nas férias, li Machado de Assis inteiro\", ocorre:",
+      "alternativas": [
+        "metonímia, pois o nome do autor substitui a obra.",
+        "hipérbole, pois exagera a quantidade de leitura.",
+        "metáfora, pois compara o autor a um livro.",
+        "antítese, pois aproxima ideias opostas.",
+        "ironia, pois diz o contrário do que se pensa."
+      ],
+      "correta": "A",
+      "resolucao": "Lê-se a obra, não a pessoa: o nome do autor está no lugar da obra, o que caracteriza uma metonímia.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-r01",
+      "assunto_id": "r-estrutura",
+      "enunciado": "No modelo de redação dissertativo-argumentativa cobrado pelo ENEM, a proposta de intervenção costuma aparecer:",
+      "alternativas": [
+        "no título.",
+        "apenas na introdução.",
+        "no primeiro parágrafo de desenvolvimento.",
+        "na conclusão.",
+        "em uma nota de rodapé."
+      ],
+      "correta": "D",
+      "resolucao": "Na estrutura mais usada, a conclusão retoma a tese e apresenta a proposta de intervenção para o problema discutido.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-r02",
+      "assunto_id": "r-competencias",
+      "enunciado": "Cada uma das cinco competências da redação do ENEM vale até:",
+      "alternativas": [
+        "100 pontos.",
+        "160 pontos.",
+        "200 pontos.",
+        "250 pontos.",
+        "1.000 pontos."
+      ],
+      "correta": "C",
+      "resolucao": "São cinco competências de até 200 pontos cada, totalizando 1.000 pontos.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-r03",
+      "assunto_id": "r-competencias",
+      "enunciado": "O uso de conectivos para articular as partes do texto é avaliado principalmente na competência:",
+      "alternativas": [
+        "1.",
+        "2.",
+        "3.",
+        "4.",
+        "5."
+      ],
+      "correta": "D",
+      "resolucao": "A competência 4 avalia os mecanismos linguísticos de coesão, como conectivos e retomadas.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-r04",
+      "assunto_id": "r-intervencao",
+      "enunciado": "Na frase \"O Ministério da Educação deve promover campanhas nas escolas, por meio de palestras com especialistas, a fim de conscientizar os jovens sobre o tema\", o trecho \"a fim de conscientizar os jovens\" corresponde ao elemento:",
+      "alternativas": [
+        "agente.",
+        "ação.",
+        "meio.",
+        "finalidade.",
+        "detalhamento."
+      ],
+      "correta": "D",
+      "resolucao": "A expressão \"a fim de\" introduz o objetivo da ação, ou seja, a finalidade.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-c01",
+      "assunto_id": "m-porcentagem",
+      "enunciado": "Uma cooperativa vende o saco de ração por R$ 200,00. Na safra, ela dá 20% de desconto e, para pagamento no Pix, mais 10% sobre o novo preço. Quanto o produtor paga no Pix?",
+      "alternativas": [
+        "R$ 140,00",
+        "R$ 144,00",
+        "R$ 150,00",
+        "R$ 160,00",
+        "R$ 180,00"
+      ],
+      "correta": "B",
+      "resolucao": "Os descontos se multiplicam: 200 × 0,8 = 160 e 160 × 0,9 = 144. Somar os descontos (30%) daria R$ 140,00, o que está errado.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c02",
+      "assunto_id": "m-porcentagem",
+      "enunciado": "Um agricultor pegou R$ 5.000,00 emprestados para comprar sementes, a juros simples de 2% ao mês, e vai pagar tudo de uma vez depois de 6 meses. Quanto ele pagará no total?",
+      "alternativas": [
+        "R$ 5.100,00",
+        "R$ 5.600,00",
+        "R$ 5.630,81",
+        "R$ 6.000,00",
+        "R$ 6.200,00"
+      ],
+      "correta": "B",
+      "resolucao": "Juros simples: J = C · i · t = 5.000 × 0,02 × 6 = 600. O total é 5.000 + 600 = R$ 5.600,00. O valor R$ 5.630,81 seria o de juros compostos.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c03",
+      "assunto_id": "m-proporcao",
+      "enunciado": "Um produtor colheu 3.600 kg de feijão em 2 hectares. Mantendo a mesma produtividade, quantos quilos ele colheria em 5 hectares?",
+      "alternativas": [
+        "7.200 kg",
+        "8.400 kg",
+        "9.000 kg",
+        "10.800 kg",
+        "18.000 kg"
+      ],
+      "correta": "C",
+      "resolucao": "A produtividade é 3.600 ÷ 2 = 1.800 kg por hectare. Em 5 hectares: 1.800 × 5 = 9.000 kg. As grandezas são diretamente proporcionais.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c04",
+      "assunto_id": "m-proporcao",
+      "enunciado": "Para capinar uma roça, 4 trabalhadores levam 6 dias. Com o mesmo ritmo de trabalho, quantos dias 3 trabalhadores levariam para fazer o mesmo serviço?",
+      "alternativas": [
+        "4,5 dias",
+        "5 dias",
+        "7 dias",
+        "8 dias",
+        "9 dias"
+      ],
+      "correta": "D",
+      "resolucao": "Trabalhadores e dias são inversamente proporcionais. O serviço equivale a 4 × 6 = 24 dias de trabalho; com 3 trabalhadores, 24 ÷ 3 = 8 dias.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c05",
+      "assunto_id": "m-volumes",
+      "enunciado": "A caixa-d'água de um sítio tem forma de cilindro, com 2 m de diâmetro e 1,5 m de altura. Considerando π = 3, quantos litros ela comporta quando está cheia?",
+      "alternativas": [
+        "1.500 L",
+        "3.000 L",
+        "4.500 L",
+        "9.000 L",
+        "18.000 L"
+      ],
+      "correta": "C",
+      "resolucao": "O raio é metade do diâmetro: 1 m. V = π · r² · h = 3 × 1² × 1,5 = 4,5 m³. Como 1 m³ = 1.000 L, a caixa comporta 4.500 L.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c06",
+      "assunto_id": "m-estatistica",
+      "enunciado": "Um agricultor anotou quantos litros de leite cada uma de suas cinco vacas deu em um dia: 12, 15, 9, 24 e 14. Qual é a mediana dessa produção?",
+      "alternativas": [
+        "12 L",
+        "14 L",
+        "14,8 L",
+        "15 L",
+        "24 L"
+      ],
+      "correta": "B",
+      "resolucao": "Em ordem crescente: 9, 12, 14, 15, 24. O valor central é 14. O valor 14,8 é a média (74 ÷ 5), não a mediana.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c07",
+      "assunto_id": "m-probabilidade",
+      "enunciado": "Em um lote de 50 sementes de milho, 8 não germinam. Escolhendo uma semente desse lote ao acaso, qual é a probabilidade de ela germinar?",
+      "alternativas": [
+        "8%",
+        "16%",
+        "42%",
+        "84%",
+        "92%"
+      ],
+      "correta": "D",
+      "resolucao": "Germinam 50 − 8 = 42 sementes. P = 42 ÷ 50 = 0,84, ou seja, 84%. O valor 16% é a chance de a semente não germinar.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c08",
+      "assunto_id": "n-ph",
+      "enunciado": "A análise do solo de uma roça mostrou pH 4,5, ácido demais para o feijão. O técnico agrícola recomendou aplicar calcário antes do plantio. Essa correção funciona porque o calcário:",
+      "alternativas": [
+        "aumenta a acidez do solo.",
+        "neutraliza parte da acidez, elevando o pH.",
+        "diminui o pH até deixá-lo neutro.",
+        "libera íons H⁺ no solo.",
+        "torna o solo impermeável à água."
+      ],
+      "correta": "B",
+      "resolucao": "O calcário (carbonato de cálcio) tem caráter básico e reage com os ácidos do solo. Com a neutralização, a acidez diminui e o pH sobe.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c09",
+      "assunto_id": "n-eletricidade",
+      "enunciado": "Uma bomba-d'água de 750 W é usada para irrigar uma horta durante 2 horas por dia. Qual é o consumo de energia dessa bomba em 30 dias?",
+      "alternativas": [
+        "22,5 kWh",
+        "45 kWh",
+        "75 kWh",
+        "1.500 kWh",
+        "45.000 kWh"
+      ],
+      "correta": "B",
+      "resolucao": "P = 750 W = 0,75 kW. Por dia: E = 0,75 × 2 = 1,5 kWh. Em 30 dias: 1,5 × 30 = 45 kWh.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c10",
+      "assunto_id": "n-ecologia",
+      "enunciado": "Em uma lavoura de milho, o uso excessivo de inseticida matou também as joaninhas, que se alimentam de pulgões. Pouco tempo depois, a quantidade de pulgões na lavoura aumentou. Isso aconteceu porque:",
+      "alternativas": [
+        "os pulgões passaram a fazer fotossíntese.",
+        "o inseticida serviu de alimento para os pulgões.",
+        "a população de pulgões perdeu seu predador natural.",
+        "as joaninhas passaram a competir com o milho.",
+        "os decompositores deixaram de agir no solo."
+      ],
+      "correta": "C",
+      "resolucao": "As joaninhas fazem o controle biológico dos pulgões. Sem o predador, a população de pulgões cresce. Por isso o uso de inseticida exige cuidado com os inimigos naturais das pragas.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c11",
+      "assunto_id": "h-urbanizacao",
+      "enunciado": "Entre as décadas de 1950 e 1980, milhões de brasileiros deixaram o campo e foram morar nas cidades. Um dos fatores que explicam esse êxodo rural é:",
+      "alternativas": [
+        "a reforma agrária, que distribuiu terras a todas as famílias do campo.",
+        "a mecanização da agricultura e a concentração de terras, que reduziram o trabalho no campo.",
+        "o fim da industrialização nas grandes cidades.",
+        "a proibição do trabalho rural pelo governo federal.",
+        "a diminuição da população das cidades no período."
+      ],
+      "correta": "B",
+      "resolucao": "A modernização da agricultura trocou trabalhadores por máquinas e a terra seguiu concentrada em grandes propriedades. Ao mesmo tempo, a industrialização atraía mão de obra para as cidades.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-c12",
+      "assunto_id": "l-variacao",
+      "enunciado": "Um agricultor pede ao filho: \"Ocê vai lá no roçado buscar o facão?\". O uso da forma \"ocê\" nessa fala é um exemplo de:",
+      "alternativas": [
+        "erro gramatical que sempre deve ser corrigido.",
+        "variação linguística, adequada a uma conversa informal em família.",
+        "linguagem técnica da agricultura.",
+        "estrangeirismo incorporado à língua.",
+        "registro formal da língua portuguesa."
+      ],
+      "correta": "B",
+      "resolucao": "A forma \"ocê\" é uma variante regional e informal de \"você\". Na conversa em família ela é adequada. O ENEM cobra o respeito à variação linguística e a adequação ao contexto, sem preconceito linguístico.",
+      "situacao_campo": true
+    }
+  ]
+}

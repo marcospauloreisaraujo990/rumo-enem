@@ -1,0 +1,58 @@
+import cors from 'cors';
+import express, { type ErrorRequestHandler } from 'express';
+import { ZodError } from 'zod';
+import { config } from './config.js';
+import { ErroHttp } from './erros.js';
+import { rotasAutenticacao } from './modulos/autenticacao/rotas.js';
+import { rotasConteudo } from './modulos/conteudo/rotas.js';
+import { rotasMetas } from './modulos/metas/rotas.js';
+import { rotasSimulados } from './modulos/simulados/rotas.js';
+import { rotasSincronizacao } from './modulos/sincronizacao/rotas.js';
+import { rotasTurmas } from './modulos/turmas/rotas.js';
+
+export function criarApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(cors({ origin: config.corsOrigin }));
+  app.use(express.json({ limit: '1mb' }));
+
+  app.get('/api/saude', (_req, res) => {
+    res.json({ ok: true, servico: 'rumo-enem-api' });
+  });
+
+  // Os seis módulos da arquitetura (P1, seção 4.1)
+  app.use('/api/auth', rotasAutenticacao);
+  app.use('/api/conteudo', rotasConteudo);
+  app.use('/api/simulados', rotasSimulados);
+  app.use('/api/turmas', rotasTurmas);
+  app.use('/api/sync', rotasSincronizacao);
+  app.use('/api/metas', rotasMetas);
+
+  app.use((_req, res) => {
+    res.status(404).json({ erro: 'Rota não encontrada.' });
+  });
+
+  const tratarErro: ErrorRequestHandler = (erro, _req, res, _next) => {
+    if (erro instanceof ZodError) {
+      res.status(400).json({ erro: erro.issues[0]?.message ?? 'Dados inválidos.' });
+      return;
+    }
+    if (erro instanceof ErroHttp) {
+      res.status(erro.status).json({ erro: erro.message });
+      return;
+    }
+    if (erro?.type === 'entity.parse.failed') {
+      res.status(400).json({ erro: 'O corpo da requisição não é um JSON válido.' });
+      return;
+    }
+    if (erro?.code === '23505') {
+      res.status(409).json({ erro: 'Esse registro já existe.' });
+      return;
+    }
+    console.error(erro);
+    res.status(500).json({ erro: 'Erro interno. Tente de novo em instantes.' });
+  };
+  app.use(tratarErro);
+
+  return app;
+}

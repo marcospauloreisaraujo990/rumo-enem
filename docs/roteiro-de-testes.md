@@ -1,0 +1,40 @@
+# Roteiro de testes manuais · Rumo ENEM
+
+Casos de teste para a Avaliação 2, com os mesmos IDs dos requisitos da P1. Use o celular real sempre que o caso pedir (Definição de Pronto, item 4). Registre a evidência (print ou vídeo) e o resultado na última coluna.
+
+**Preparação:** `npm run db:demo` · contas `aluno@rumoenem.dev` e `professor@rumoenem.dev` (senha `rumo1234`) · turma `CAMPO1`.
+
+| ID | Requisito | Passos | Resultado esperado | Resultado |
+|---|---|---|---|---|
+| CT01 | RF01 · US01 | Criar conta de aluno com nome, e-mail, senha e o código `CAMPO1` (pode digitar em minúsculas) | Conta criada, aluno entra na tela inicial com a turma "3º ano A · Escola do Campo" | |
+| CT02 | RF01 | Criar conta com código `ZZZZZZ` | Mensagem "Código de turma não encontrado" | |
+| CT03 | RF02 · US02 | Entrar como professor → criar turma "2º ano B" | Aparece um código de 6 caracteres, sem as letras I e O | |
+| CT04 | RF03 · US03 | Entrar, fechar o navegador, abrir de novo (inclusive sem internet) | Continua logado | |
+| CT05 | RF04 · US04 | Questões → marcar "Situações do campo" → escolher Matemática | Só aparecem questões de Matemática com a etiqueta "Campo" | |
+| CT06 | RF05 · US05 | Responder uma questão | Mostra se acertou, a alternativa certa e a resolução comentada | |
+| CT07 | RF06 · US06 | Simulados → Todas as áreas, 10 questões → Começar agora | 10 questões, 2 de cada área | |
+| CT08 | RF07 · US07 | Abrir um simulado de 10 questões | Cronômetro começa em 33:20 | |
+| CT09 | RF07 · US07 | Durante o simulado, bloquear o celular por 2 minutos e voltar | O tempo restante caiu cerca de 2 minutos (não parou) | |
+| CT10 | US07 | Esperar o cronômetro chegar a 5:00 | O cronômetro muda para a cor de alerta | |
+| CT11 | RF09 · US08 | Deixar o tempo acabar | Aviso "Tempo esgotado" com o botão "Ver resultado"; respostas marcadas foram salvas | |
+| CT12 | RF10 · US09 | Entregar um simulado com questões em branco | Mostra acertos, erros, em branco, tempo total, tempo por questão e acertos por área | |
+| CT13 | RF11 · US10 | Resumos → abrir um assunto | Mostra resumo, pontos-chave, fórmula (se houver) e "Como cai no ENEM" | |
+| CT14 | RF13 · US12 · RNF03 | Com internet, baixar um simulado e abrir Resumos. Ativar o **modo avião** e abrir o app | O app abre, o simulado baixado e os resumos funcionam | |
+| CT15 | RF14 · US13 | Em modo avião, fazer o simulado baixado e entregar. Desligar o modo avião | Sem tocar em nada, aparece "Tudo enviado ao professor" e o resultado entra no painel em até 1 minuto | |
+| CT16 | RNF09 | Repetir o CT15 desligando o Wi-Fi bem no meio do envio | Nenhuma resposta some e nenhuma aparece duplicada no painel | |
+| CT17 | RF15 · US14 | Marcar 2 resumos de Matemática como estudados | Resumos mostra "2/5" em Matemática | |
+| CT18 | RF17 · US16 · RN07 | Início → meta de 3 dias → estudar hoje, sem internet | A meta mostra "1 de 3 dias" mesmo offline | |
+| CT19 | RF12 · US11 | Entrar como professor → turma CAMPO1 | Percentual de acerto da turma nas 5 áreas | |
+| CT20 | RF16 · US15 | Painel → "Precisam de reforço" | Em cada área, até 3 alunos com menor acerto (mínimo de 3 questões) | |
+| CT21 | RN04 | Aluno → Conta → trocar de turma com outro código | Aluno passa a aparecer só no painel da nova turma | |
+| CT22 | RNF08 | Entrar como outro professor e abrir `#/turma/1` | Mensagem "Turma não encontrada" | |
+| CT23 | RNF04 | Abrir no Chrome de um Android 10 e num computador com a janela em 360 px | Tudo legível, sem rolagem lateral | |
+| CT24 | RNF05 | Aluno novo: da tela inicial até começar um simulado | No máximo 3 toques (Fazer simulado → Começar agora) | |
+| CT25 | — | Aluno com respostas pendentes → Conta → Sair | Aviso de que há itens não enviados antes de sair | |
+
+## Testes automáticos
+
+```bash
+npm test                 # regras de negócio da API e do app
+npm run test:cov -w api  # cobertura (RNF10: mínimo de 60% em api/src/regras.ts)
+```

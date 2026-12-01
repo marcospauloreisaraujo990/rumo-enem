@@ -1,0 +1,54 @@
+# Teste a API direto no VS Code com a extensão REST Client:
+# clique em "Send Request" acima de cada bloco. A API precisa estar rodando (npm run dev).
+
+@api = http://localhost:3333/api
+
+### Saúde
+GET {{api}}/saude
+
+### Login do aluno de exemplo (copie o token da resposta)
+# @name loginAluno
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "aluno@rumoenem.dev", "senha": "rumo1234" }
+
+###
+@tokenAluno = {{loginAluno.response.body.token}}
+
+### Dados do aluno logado
+GET {{api}}/auth/me
+Authorization: Bearer {{tokenAluno}}
+
+### Questões de Matemática com situações do campo (RF04)
+GET {{api}}/conteudo/questoes?area=matematica&campo=true
+Authorization: Bearer {{tokenAluno}}
+
+### Montar um simulado de 10 questões (RF06)
+POST {{api}}/simulados
+Authorization: Bearer {{tokenAluno}}
+Content-Type: application/json
+
+{ "area": "todas", "quantidade": 10 }
+
+### Progresso do aluno
+GET {{api}}/metas/progresso
+Authorization: Bearer {{tokenAluno}}
+
+### Login do professor de exemplo
+# @name loginProfessor
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "professor@rumoenem.dev", "senha": "rumo1234" }
+
+###
+@tokenProfessor = {{loginProfessor.response.body.token}}
+
+### Turmas do professor
+GET {{api}}/turmas
+Authorization: Bearer {{tokenProfessor}}
+
+### Painel da turma 1 (RF12, RF16)
+GET {{api}}/turmas/1/painel
+Authorization: Bearer {{tokenProfessor}}

@@ -1,0 +1,25 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.eol": "\n",
+  "search.exclude": {
+    "**/dist": true,
+    "**/coverage": true,
+    "api/db/conteudo.json": true
+  },
+  "sqltools.connections": [
+    {
+      "name": "Rumo ENEM (local)",
+      "driver": "PostgreSQL",
+      "server": "localhost",
+      "port": 5432,
+      "database": "rumo_enem",
+      "username": "rumo",
+      "password": "rumo"
+    }
+  ]
+}

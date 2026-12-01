@@ -1,0 +1,17 @@
+# Banco PostgreSQL para desenvolvimento: docker compose up -d
+services:
+  banco:
+    image: postgres:16-alpine
+    container_name: rumo-enem-banco
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rumo
+      POSTGRES_PASSWORD: rumo
+      POSTGRES_DB: rumo_enem
+    ports:
+      - '5432:5432'
+    volumes:
+      - dados-banco:/var/lib/postgresql/data
+
+volumes:
+  dados-banco:
