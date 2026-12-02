@@ -1,7 +1,8 @@
 // US06 · montar simulado · US12 · baixar para fazer offline (RF06, RF13, RN02)
 import { useEffect, useState } from 'react';
-import { Aviso, Topo } from '../componentes/comuns';
+import { Aviso, IconeCaixa, SeloMarca, Topo } from '../componentes/comuns';
 import { Icone } from '../componentes/Icone';
+import { IlustracaoPrancheta } from '../componentes/Ilustracoes';
 import { ir, useOnline, usePendencias } from '../estado/ganchos';
 import { duracaoSimulado, formatarRelogio, calcularResultado, TAMANHOS_SIMULADO } from '../lib/regras';
 import { mensagemDeErro } from '../servicos/api';
@@ -12,7 +13,11 @@ import { AREAS, nomeDaArea, type Area, type SimuladoLocal } from '../tipos';
 function situacao(s: SimuladoLocal, agora: number) {
   if (s.finalizado_em) {
     const r = calcularResultado(s);
-    return { texto: `Concluído · ${r.acertos} de ${r.total} acertos`, acao: 'Ver resultado', rota: `resultado/${s.id}` };
+    return {
+      texto: `Concluído · ${r.acertos} de ${r.total} acertos`,
+      acao: 'Ver resultado',
+      rota: `resultado/${s.id}`,
+    };
   }
   if (s.termina_em) {
     const restante = (s.termina_em - agora) / 1000;
@@ -36,7 +41,9 @@ export function Simulados() {
   const [aviso, setAviso] = useState('');
 
   useEffect(() => {
-    listarSimulados().then(setSimulados).catch(() => undefined);
+    listarSimulados()
+      .then(setSimulados)
+      .catch(() => undefined);
   }, [aviso, pendencias]);
 
   async function criar(comecarAgora: boolean) {
@@ -64,37 +71,64 @@ export function Simulados() {
   const agora = Date.now();
 
   return (
-    <main className="pagina">
-      <Topo titulo="Simulados" />
+    <main className="pagina simulados">
+      <Topo
+        selo={<SeloMarca rotulo="Simulados" />}
+        titulo="Teste seus conhecimentos!"
+        subtitulo="Realize simulados e acompanhe sua evolução rumo ao ENEM."
+        ilustracao={<IlustracaoPrancheta className="ilustracao-prancheta" />}
+      />
 
-      <section className="cartao formulario">
-        <h2>Novo simulado</h2>
-        <label>
-          Área
-          <select value={area} onChange={(e) => setArea(e.target.value as Area | 'todas')}>
-            <option value="todas">Todas as áreas (equilibrado)</option>
-            {AREAS.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.nome}
-              </option>
-            ))}
-          </select>
-        </label>
+      <section className="cartao formulario novo-simulado">
+        <div className="novo-simulado-cabeca">
+          <IconeCaixa nome="barras" tamanho={30} />
+          <div>
+            <h2>Novo simulado</h2>
+            <p className="texto-suave">Escolha a área, a quantidade de questões e comece agora.</p>
+          </div>
+        </div>
 
-        <fieldset className="tamanhos">
-          <legend>Quantidade de questões</legend>
-          {TAMANHOS_SIMULADO.map((n) => (
-            <label key={n} className={quantidade === n ? 'tamanho ativo' : 'tamanho'}>
-              <input type="radio" name="quantidade" checked={quantidade === n} onChange={() => setQuantidade(n)} />
-              <b>{n} questões</b>
-              <span>{formatarRelogio(duracaoSimulado(n))}</span>
-            </label>
-          ))}
-        </fieldset>
-        <p className="texto-suave">Ritmo do ENEM: 3 min 20 s por questão.</p>
+        <div className="novo-simulado-campos">
+          <label>
+            Área
+            <span className="seletor">
+              <select value={area} onChange={(e) => setArea(e.target.value as Area | 'todas')}>
+                <option value="todas">Todas as áreas (equilibrado)</option>
+                {AREAS.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.nome}
+                  </option>
+                ))}
+              </select>
+              <Icone nome="chevronBaixo" tamanho={20} />
+            </span>
+          </label>
+
+          <fieldset className="tamanhos">
+            <legend>Quantidade de questões</legend>
+            <div className="tamanhos-opcoes">
+              {TAMANHOS_SIMULADO.map((n) => (
+                <label key={n} className={quantidade === n ? 'tamanho ativo' : 'tamanho'}>
+                  <input type="radio" name="quantidade" checked={quantidade === n} onChange={() => setQuantidade(n)} />
+                  <b>{n}</b>
+                  <span className="sr-only">questões, {formatarRelogio(duracaoSimulado(n))}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+        <p className="tempo-estimado">
+          <Icone nome="relogio" tamanho={18} />
+          <span>
+            Tempo estimado: <b className="numero">{formatarRelogio(duracaoSimulado(quantidade))}</b> · ritmo do ENEM, 3
+            min 20 s por questão
+          </span>
+        </p>
 
         {!online && (
-          <Aviso icone="semSinal">Para montar um simulado novo, conecte-se. Os já baixados funcionam sem internet.</Aviso>
+          <Aviso icone="semSinal">
+            Para montar um simulado novo, conecte-se. Os já baixados funcionam sem internet.
+          </Aviso>
         )}
         {erro && (
           <p className="erro" role="alert">
@@ -107,19 +141,24 @@ export function Simulados() {
           </p>
         )}
 
-        <button className="botao primario grande" disabled={!online || !!ocupado} onClick={() => void criar(true)}>
-          {ocupado === 'comecar' ? 'Preparando…' : 'Começar agora'}
-        </button>
-        <button className="botao secundario grande" disabled={!online || !!ocupado} onClick={() => void criar(false)}>
-          <Icone nome="baixar" tamanho={20} />
-          {ocupado === 'baixar' ? 'Baixando…' : 'Baixar para fazer depois, sem internet'}
-        </button>
+        <div className="novo-simulado-acoes">
+          <button className="botao amarelo grande" disabled={!online || !!ocupado} onClick={() => void criar(true)}>
+            <Icone nome="play" tamanho={20} />
+            {ocupado === 'comecar' ? 'Preparando…' : 'Começar simulado'}
+          </button>
+          <button className="botao secundario grande" disabled={!online || !!ocupado} onClick={() => void criar(false)}>
+            <Icone nome="baixar" tamanho={20} />
+            {ocupado === 'baixar' ? 'Baixando…' : 'Baixar para fazer depois, sem internet'}
+          </button>
+        </div>
       </section>
 
-      <section>
-        <h2 className="titulo-secao">Meus simulados</h2>
+      <section className="meus-simulados">
+        <h2 className="titulo-com-icone">
+          <Icone nome="barras" tamanho={26} /> Meus simulados
+        </h2>
         {!simulados.length ? (
-          <p className="vazio">Nenhum simulado ainda. Monte o primeiro acima.</p>
+          <p className="vazio cartao">Nenhum simulado ainda. Monte o primeiro acima.</p>
         ) : (
           <ul className="lista-cartoes">
             {simulados.map((s) => {
@@ -127,13 +166,21 @@ export function Simulados() {
               return (
                 <li key={s.id}>
                   <button className="cartao item-simulado" onClick={() => ir(st.rota)}>
+                    <IconeCaixa
+                      nome={s.finalizado_em ? 'checkCirculo' : 'documento'}
+                      tom={s.finalizado_em ? 'verde' : 'azul'}
+                    />
                     <span className="item-simulado-texto">
                       <b>
                         {nomeDaArea(s.area)} · {s.quantidade} questões
                       </b>
-                      <small>{st.texto}</small>
+                      <small>
+                        <Icone nome={s.finalizado_em ? 'check' : s.termina_em ? 'relogio' : 'baixar'} tamanho={15} />
+                        {st.texto}
+                      </small>
                       {s.finalizado_em && (
                         <small className={s.sincronizado ? 'enviado' : 'pendente'}>
+                          <Icone nome={s.sincronizado ? 'nuvem' : 'semSinal'} tamanho={15} />
                           {s.sincronizado ? 'Enviado ao professor' : 'Aguardando internet para enviar'}
                         </small>
                       )}

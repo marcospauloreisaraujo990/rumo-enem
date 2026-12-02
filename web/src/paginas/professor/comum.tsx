@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Dialogo, Marca } from '../../componentes/comuns';
 import { Icone } from '../../componentes/Icone';
+import { iniciais } from '../../componentes/visual';
 import { useSessao, useUsuario } from '../../estado/sessao';
 
 export function CabecalhoProfessor() {
@@ -10,10 +11,13 @@ export function CabecalhoProfessor() {
   return (
     <header className="cabecalho-professor">
       <a href="#/turmas" className="cabecalho-marca" aria-label="Minhas turmas">
-        <Marca pequena />
+        <Marca pequena clara />
       </a>
       <div className="cabecalho-usuario">
-        <span>{usuario.nome}</span>
+        <span className="avatar-topo" aria-hidden="true">
+          {iniciais(usuario.nome)}
+        </span>
+        <span className="cabecalho-nome">{usuario.nome}</span>
         <button className="botao simples pequeno" onClick={() => setConfirmar(true)}>
           <Icone nome="sair" tamanho={18} /> Sair
         </button>

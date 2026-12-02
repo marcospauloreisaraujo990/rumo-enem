@@ -2,18 +2,16 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { ir, useOnline, usePendencias } from '../estado/ganchos';
 import { LETRAS, corDaArea, nomeDaArea, type Area, type Letra, type Questao } from '../tipos';
 import { Icone, type NomeIcone } from './Icone';
+import { Capelo } from './Ilustracoes';
+import { iconeDaArea } from './visual';
 
-/** Marca do produto: as bolinhas do cartão-resposta, com a C marcada. */
-export function Marca({ pequena = false }: { pequena?: boolean }) {
+/** Logotipo: capelo amarelo + "Rumo ENEM". `clara` = sobre fundo azul-marinho. */
+export function Marca({ pequena = false, clara = false }: { pequena?: boolean; clara?: boolean }) {
   return (
-    <div className={`marca${pequena ? ' marca-pequena' : ''}`}>
-      <div className="marca-bolhas" aria-hidden="true">
-        {LETRAS.map((l) => (
-          <span key={l} className={l === 'C' ? 'bolha-marca on' : 'bolha-marca'}>
-            {l}
-          </span>
-        ))}
-      </div>
+    <div className={`marca${pequena ? ' marca-pequena' : ''}${clara ? ' marca-clara' : ''}`}>
+      <span className="marca-capelo">
+        <Capelo tamanho={pequena ? 34 : 56} />
+      </span>
       <p className="marca-nome">
         Rumo <span>ENEM</span>
       </p>
@@ -21,34 +19,81 @@ export function Marca({ pequena = false }: { pequena?: boolean }) {
   );
 }
 
+/** Selo acima dos títulos: bolinhas do cartão-resposta + "Rumo ENEM" (ou um rótulo). */
+export function SeloMarca({ rotulo }: { rotulo?: string }) {
+  return (
+    <p className="selo-marca">
+      <span className="selo-bolhas" aria-hidden="true">
+        <i className="on" />
+        <i />
+        <i />
+        <i />
+      </span>
+      {rotulo ?? (
+        <>
+          Rumo <span>ENEM</span>
+        </>
+      )}
+    </p>
+  );
+}
+
+/**
+ * Cabeçalho das páginas. Com `voltar`, mostra o botão de voltar (telas internas);
+ * `icone` e `ilustracao` seguem o visual de cada página.
+ */
 export function Topo({
   titulo,
   voltar,
   direita,
+  subtitulo,
+  icone,
+  ilustracao,
+  selo,
 }: {
   titulo: string;
   voltar?: string;
   direita?: ReactNode;
+  subtitulo?: ReactNode;
+  icone?: ReactNode;
+  ilustracao?: ReactNode;
+  selo?: ReactNode;
 }) {
   return (
-    <header className="topo">
-      {voltar !== undefined ? (
-        <button className="topo-voltar" onClick={() => ir(voltar)} aria-label="Voltar">
-          <Icone nome="voltar" />
-        </button>
-      ) : (
-        <span className="topo-espaco" />
-      )}
-      <h1 className="topo-titulo">{titulo}</h1>
-      <div className="topo-direita">{direita}</div>
+    <header className={`topo${ilustracao ? ' com-ilustracao' : ''}`}>
+      <div className="topo-linha">
+        {voltar !== undefined && (
+          <button className="topo-voltar" onClick={() => ir(voltar)} aria-label="Voltar">
+            <Icone nome="voltar" />
+          </button>
+        )}
+        {icone && <span className="topo-icone">{icone}</span>}
+        <div className="topo-textos">
+          {selo}
+          <h1 className="topo-titulo">{titulo}</h1>
+          {subtitulo && <p className="topo-subtitulo">{subtitulo}</p>}
+        </div>
+        {direita && <div className="topo-direita">{direita}</div>}
+      </div>
+      {ilustracao && <div className="topo-ilustracao">{ilustracao}</div>}
     </header>
   );
 }
 
-export function EtiquetaArea({ area }: { area: Area }) {
+export function EtiquetaArea({ area, comIcone = false }: { area: Area; comIcone?: boolean }) {
   return (
     <span className="etiqueta" style={{ '--cor': corDaArea(area) } as CSSProperties}>
+      {comIcone && <Icone nome={iconeDaArea(area)} tamanho={15} espessura={2.4} />}
       {nomeDaArea(area)}
+    </span>
+  );
+}
+
+/** Quadradinho com ícone, usado nos cartões. */
+export function IconeCaixa({ nome, tom = 'azul', tamanho = 24 }: { nome: NomeIcone; tom?: string; tamanho?: number }) {
+  return (
+    <span className={`icone-caixa ${tom}`} aria-hidden="true">
+      <Icone nome={nome} tamanho={tamanho} />
     </span>
   );
 }

@@ -2,10 +2,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Aviso, Dialogo, Topo } from '../componentes/comuns';
 import { Icone } from '../componentes/Icone';
+import { IlustracaoNotebook } from '../componentes/Ilustracoes';
 import { useOnline, usePendencias } from '../estado/ganchos';
 import { useSessao, useUsuario } from '../estado/sessao';
 import { api, mensagemDeErro } from '../servicos/api';
 import { aoMudarInstalacao, instalarApp, podeInstalar } from '../servicos/pwa';
+import { useTema } from '../servicos/tema';
 import type { Usuario } from '../tipos';
 
 export function Conta() {
@@ -17,6 +19,7 @@ export function Conta() {
   const [mensagem, setMensagem] = useState<{ tipo: 'erro' | 'sucesso'; texto: string } | null>(null);
   const [confirmarSaida, setConfirmarSaida] = useState(false);
   const [instalavel, setInstalavel] = useState(podeInstalar());
+  const [tema, definirTema] = useTema();
 
   useEffect(() => aoMudarInstalacao(() => setInstalavel(podeInstalar())), []);
 
@@ -34,24 +37,69 @@ export function Conta() {
   }
 
   return (
-    <main className="pagina">
-      <Topo titulo="Conta" />
+    <main className="pagina conta">
+      <Topo icone={<Icone nome="usuario" tamanho={44} espessura={2.4} />} titulo="Conta" />
 
       <section className="cartao dados-conta">
         <div className="avatar" aria-hidden="true">
           {usuario.nome.charAt(0).toUpperCase()}
         </div>
-        <div>
+        <div className="dados-conta-texto">
           <h2>{usuario.nome}</h2>
-          <p className="texto-suave">{usuario.email}</p>
-          <p className="texto-suave">{usuario.perfil === 'aluno' ? 'Aluno' : 'Professor'}</p>
+          <p>
+            <Icone nome="email" tamanho={20} /> {usuario.email}
+          </p>
+          <p className="selo-perfil">
+            <Icone nome="checkCirculo" tamanho={18} /> {usuario.perfil === 'aluno' ? 'Aluno' : 'Professor'}
+          </p>
+        </div>
+      </section>
+
+      <section className="cartao tema">
+        <div className="tema-conteudo">
+          <div className="cartao-titulo">
+            <Icone nome="paleta" tamanho={36} />
+            <div>
+              <h2>Tema</h2>
+              <p className="texto-suave">Personalize a aparência do Rumo ENEM</p>
+            </div>
+          </div>
+          <div className="tema-opcoes" role="radiogroup" aria-label="Tema">
+            {(
+              [
+                ['claro', 'Claro', 'sol'],
+                ['escuro', 'Escuro', 'lua'],
+              ] as const
+            ).map(([valor, nome, icone]) => (
+              <button
+                key={valor}
+                role="radio"
+                aria-checked={tema === valor}
+                className={tema === valor ? 'tema-escolha ativo' : 'tema-escolha'}
+                onClick={() => definirTema(valor)}
+              >
+                <Icone nome={icone} tamanho={26} />
+                <span>{nome}</span>
+                <i className="radio" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="tema-ilustracao">
+          <IlustracaoNotebook escuro={tema === 'escuro'} />
         </div>
       </section>
 
       {usuario.perfil === 'aluno' && (
         <section className="cartao formulario">
-          <h2>Turma</h2>
-          <p>
+          <div className="cartao-titulo">
+            <Icone nome="turma" tamanho={34} />
+            <div>
+              <h2>Turma</h2>
+              <p className="texto-suave">Para entrar em outra turma, use o código que o professor passar.</p>
+            </div>
+          </div>
+          <p className="turma-atual">
             {usuario.turma ? (
               <>
                 <b>{usuario.turma.nome}</b> · código {usuario.turma.codigo}
@@ -85,25 +133,54 @@ export function Conta() {
 
       {instalavel && (
         <section className="cartao">
-          <h2>Instalar no celular</h2>
-          <p className="texto-suave">O Rumo ENEM fica na tela inicial, como um aplicativo, e abre sem internet.</p>
-          <button className="botao primario grande" onClick={() => void instalarApp()}>
-            <Icone nome="celular" tamanho={20} /> Instalar
+          <div className="cartao-titulo">
+            <Icone nome="celular" tamanho={34} />
+            <div>
+              <h2>Instalar no celular</h2>
+              <p className="texto-suave">O Rumo ENEM fica na tela inicial, como um aplicativo, e abre sem internet.</p>
+            </div>
+          </div>
+          <button className="botao amarelo grande" onClick={() => void instalarApp()}>
+            <Icone nome="baixar" tamanho={20} /> Instalar
           </button>
         </section>
       )}
 
       <section className="cartao privacidade-cartao">
-        <h2>Seus dados</h2>
-        <p className="texto-suave">
+        <div className="cartao-titulo">
+          <Icone nome="escudo" tamanho={36} />
+          <div>
+            <h2>Seus dados</h2>
+            <p className="texto-suave">Confira suas informações pessoais cadastradas na plataforma.</p>
+          </div>
+        </div>
+        <dl className="dados-lista">
+          <div>
+            <Icone nome="usuario" tamanho={20} />
+            <dt>Nome:</dt>
+            <dd>{usuario.nome}</dd>
+          </div>
+          <div>
+            <Icone nome="email" tamanho={20} />
+            <dt>Email:</dt>
+            <dd>{usuario.email}</dd>
+          </div>
+          {usuario.perfil === 'aluno' && (
+            <div>
+              <Icone nome="turma" tamanho={20} />
+              <dt>Turma:</dt>
+              <dd>{usuario.turma ? usuario.turma.nome : 'Nenhuma'}</dd>
+            </div>
+          )}
+        </dl>
+        <p className="texto-suave lgpd">
           Guardamos só nome, e-mail e turma. Você vê só os seus resultados, e o professor vê só as turmas dele (LGPD).
           Ao sair, tudo o que estava salvo neste celular é apagado, para o próximo aluno não ver seus dados.
         </p>
+        <button className="botao perigo grande" onClick={() => setConfirmarSaida(true)}>
+          <Icone nome="sair" tamanho={20} /> Sair da conta
+        </button>
       </section>
-
-      <button className="botao perigo grande" onClick={() => setConfirmarSaida(true)}>
-        <Icone nome="sair" tamanho={20} /> Sair da conta
-      </button>
 
       {confirmarSaida && (
         <Dialogo

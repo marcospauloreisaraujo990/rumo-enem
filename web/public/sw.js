@@ -4,14 +4,14 @@
  *    Usa a Background Sync API (Chrome no Android). Nos outros navegadores, o próprio app envia.
  * O conteúdo (simulados e resumos) fica no IndexedDB, não neste cache.
  */
-const CACHE = 'rumo-enem-v1';
+const CACHE = 'rumo-enem-v2';
 const API = new URL(self.location.href).searchParams.get('api') || '';
 
 self.addEventListener('install', (evento) => {
   evento.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(['/', '/manifest.webmanifest', '/icon.svg']))
+      .then((cache) => cache.addAll(['/', '/manifest.webmanifest', '/icon.svg', '/fontes/inter-latin.woff2']))
       .then(() => self.skipWaiting()),
   );
 });
@@ -46,7 +46,7 @@ self.addEventListener('fetch', (evento) => {
     return;
   }
 
-  // Arquivos (JS, CSS, ícones): usa o cache e, se não tiver, busca e guarda
+  // Arquivos (JS, CSS, ícones, fonte): usa o cache e, se não tiver, busca e guarda
   evento.respondWith(
     // ignoreVary: o servidor responde com "Vary: Origin" e o navegador pede os módulos com
     // cabeçalhos diferentes dos que foram guardados; sem isso o JS e o CSS não saem do cache offline.

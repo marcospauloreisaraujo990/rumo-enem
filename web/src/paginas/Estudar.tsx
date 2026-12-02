@@ -1,7 +1,8 @@
 // US10 · resumos curtos · US12 · baixar para offline · US14 · marcar como estudado (RF11, RF13, RF15)
-import { useEffect, useState } from 'react';
-import { Aviso, BarraProgresso, Carregando, EtiquetaArea, Topo } from '../componentes/comuns';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { Aviso, Carregando, EtiquetaArea, Topo } from '../componentes/comuns';
 import { Icone } from '../componentes/Icone';
+import { iconeDoAssunto } from '../componentes/visual';
 import { ir, useOnline } from '../estado/ganchos';
 import { useSessao, useUsuario } from '../estado/sessao';
 import { mensagemDeErro } from '../servicos/api';
@@ -50,28 +51,44 @@ export function Estudar() {
   const estudados = new Set(usuario.estudados);
 
   return (
-    <main className="pagina">
-      <Topo titulo="Resumos" />
+    <main className="pagina resumos">
+      <Topo icone={<Icone nome="documento" tamanho={46} espessura={2.2} />} titulo="Resumos" />
       {baixadosEm && assuntos?.length ? (
-        <p className="estado-envio ok">
-          <Icone nome="check" tamanho={18} /> {assuntos.length} resumos salvos no celular · funcionam sem internet
+        <p className="faixa-offline" role="status">
+          <Icone nome="checkCirculo" tamanho={24} />
+          <span>
+            <b>{assuntos.length} resumos salvos no celular</b> · funcionam sem internet
+          </span>
+          <Icone nome="wifi" tamanho={24} />
         </p>
       ) : null}
       {erro && <Aviso icone="semSinal">{erro} Conecte-se uma vez para baixar os resumos.</Aviso>}
-      <button className="cartao item-assunto" onClick={() => ir('redacoes')}>
-        <Icone nome="lapis" />
-        <span className="item-assunto-texto">
-          <b>Escrever redação</b>
-          <small>Analise o rascunho e envie ao professor para correção</small>
-        </span>
-      </button>
-      <button className="cartao item-assunto" onClick={() => ir('repertorios')}>
-        <Icone nome="livro" />
-        <span className="item-assunto-texto">
-          <b>Banco de repertório para redação</b>
-          <small>Treine em quais temas cada referência se aplica</small>
-        </span>
-      </button>
+      <section className="atalhos atalhos-redacao" aria-label="Redação">
+        <button className="cartao atalho principal" onClick={() => ir('redacoes')}>
+          <span className="atalho-icone">
+            <Icone nome="lapis" tamanho={28} />
+          </span>
+          <span className="atalho-texto">
+            <b>Escrever redação</b>
+            <small>Analise o rascunho e envie ao professor para correção</small>
+          </span>
+          <span className="seta-circulo">
+            <Icone nome="setaDireita" tamanho={20} />
+          </span>
+        </button>
+        <button className="cartao atalho" onClick={() => ir('repertorios')}>
+          <span className="atalho-icone">
+            <Icone nome="livroAberto" tamanho={28} />
+          </span>
+          <span className="atalho-texto">
+            <b>Banco de repertório para redação</b>
+            <small>Treine em quais temas cada referência se aplica</small>
+          </span>
+          <span className="seta-circulo">
+            <Icone nome="setaDireita" tamanho={20} />
+          </span>
+        </button>
+      </section>
       {assuntos === null ? (
         <Carregando />
       ) : (
@@ -80,36 +97,55 @@ export function Estudar() {
           if (!daArea.length) return null;
           const feitos = daArea.filter((a) => estudados.has(a.id)).length;
           return (
-            <section key={area.id} className="grupo-area">
+            <section key={area.id} className="grupo-area" aria-labelledby={`area-${area.id}`}>
               <div className="grupo-area-cabeca">
-                <h2>{area.nome}</h2>
-                <span className="numero">
+                <h2 id={`area-${area.id}`}>{area.nome}</h2>
+                {/* RF15: progresso por área */}
+                <span
+                  className={`contagem numero${feitos === daArea.length ? ' completa' : ''}`}
+                  role="progressbar"
+                  aria-label={`Progresso em ${area.nome}`}
+                  aria-valuemin={0}
+                  aria-valuemax={daArea.length}
+                  aria-valuenow={feitos}
+                  aria-valuetext={`${feitos} de ${daArea.length} estudados`}
+                  style={{ '--p': `${(feitos / daArea.length) * 100}%` } as CSSProperties}
+                >
                   {feitos}/{daArea.length}
                 </span>
               </div>
-              {/* RF15: progresso por área */}
-              <BarraProgresso
-                valor={(feitos / daArea.length) * 100}
-                cor={area.cor}
-                rotulo={`Progresso em ${area.nome}`}
-              />
               <ul className="lista-cartoes">
-                {daArea.map((a) => (
-                  <li key={a.id}>
-                    <button className="cartao item-assunto" onClick={() => ir(`assunto/${a.id}`)}>
-                      <span className={`marcador${estudados.has(a.id) ? ' feito' : ''}`} aria-hidden="true">
-                        {estudados.has(a.id) && <Icone nome="check" tamanho={16} />}
-                      </span>
-                      <span className="item-assunto-texto">
-                        <b>{a.titulo}</b>
-                        <small>
-                          {a.resumo} · {a.minutos} min
-                        </small>
-                      </span>
-                      <span className="sr-only">{estudados.has(a.id) ? 'estudado' : 'não estudado'}</span>
-                    </button>
-                  </li>
-                ))}
+                {daArea.map((a, i) => {
+                  const feito = estudados.has(a.id);
+                  return (
+                    <li key={a.id}>
+                      <button
+                        className={`cartao item-assunto${feito ? ' feito' : ''}`}
+                        onClick={() => ir(`assunto/${a.id}`)}
+                      >
+                        <span className={`icone-caixa ${i % 2 ? 'amarelo' : 'azul'}`} aria-hidden="true">
+                          <Icone nome={iconeDoAssunto(a.id, a.area)} tamanho={30} />
+                          {feito && (
+                            <span className="marcador feito">
+                              <Icone nome="check" tamanho={13} espessura={3.2} />
+                            </span>
+                          )}
+                        </span>
+                        <span className="item-assunto-texto">
+                          <b>{a.titulo}</b>
+                          <small>
+                            {a.resumo} <span className="minutos">· {a.minutos} min</span>
+                            {feito && <span className="selo-estudado"> · Estudado</span>}
+                          </small>
+                        </span>
+                        <span className="sr-only">{feito ? 'estudado' : 'não estudado'}</span>
+                        <span className="seta-circulo" aria-hidden="true">
+                          <Icone nome="seta" tamanho={20} />
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           );
@@ -149,10 +185,20 @@ export function AssuntoTela({ id }: { id: string }) {
   return (
     <main className="pagina leitura">
       <Topo titulo="Resumo" voltar="estudar" />
-      <article>
-        <EtiquetaArea area={assunto.area} />
-        <h1 className="titulo-assunto">{assunto.titulo}</h1>
-        <p className="texto-suave">{assunto.minutos} min de leitura</p>
+      <article className="cartao">
+        <div className="leitura-cabeca">
+          <span className="icone-caixa azul" aria-hidden="true">
+            <Icone nome={iconeDoAssunto(assunto.id, assunto.area)} tamanho={30} />
+          </span>
+          <div>
+            <EtiquetaArea area={assunto.area} comIcone />
+            <h1 className="titulo-assunto">{assunto.titulo}</h1>
+            <p className="texto-suave">
+              <Icone nome="relogio" tamanho={16} /> {assunto.minutos} min de leitura
+              {estudado && <span className="selo-estudado"> · Estudado</span>}
+            </p>
+          </div>
+        </div>
         <p className="resumo-lead">{assunto.resumo}</p>
 
         <h2>Pontos-chave</h2>
@@ -180,12 +226,12 @@ export function AssuntoTela({ id }: { id: string }) {
       </article>
 
       <div className="acoes-finais">
-        <button className={`botao grande ${estudado ? 'secundario' : 'primario'}`} onClick={() => void alternar()}>
+        <button className={`botao grande ${estudado ? 'secundario' : 'amarelo'}`} onClick={() => void alternar()}>
           <Icone nome="check" tamanho={20} />
           {estudado ? 'Estudado · toque para desmarcar' : 'Marcar como estudado'}
         </button>
         <button className="botao secundario grande" onClick={() => ir(`questoes`)}>
-          Praticar questões
+          <Icone nome="play" tamanho={18} /> Praticar questões
         </button>
       </div>
     </main>

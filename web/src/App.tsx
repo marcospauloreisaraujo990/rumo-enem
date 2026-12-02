@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { Carregando } from './componentes/comuns';
-import { Icone, type NomeIcone } from './componentes/Icone';
+import { LayoutAluno } from './componentes/Layout';
 import { ir, useRota } from './estado/ganchos';
 import { useSessao } from './estado/sessao';
 import { Cadastro, Entrar } from './paginas/Acesso';
@@ -17,40 +17,6 @@ import { RepertorioTela, Repertorios } from './paginas/Repertorio';
 import { Resultado } from './paginas/Resultado';
 import { Simulados } from './paginas/Simulados';
 import { iniciarSincronizacaoAutomatica } from './servicos/sincronizacao';
-
-const ABAS: { rota: string; nome: string; icone: NomeIcone; ativaEm: string[] }[] = [
-  { rota: 'inicio', nome: 'Início', icone: 'inicio', ativaEm: ['inicio'] },
-  { rota: 'questoes', nome: 'Questões', icone: 'questoes', ativaEm: ['questoes'] },
-  { rota: 'simulados', nome: 'Simulados', icone: 'relogio', ativaEm: ['simulados', 'resultado'] },
-  {
-    rota: 'estudar',
-    nome: 'Resumos',
-    icone: 'livro',
-    ativaEm: ['estudar', 'assunto', 'repertorios', 'repertorio', 'redacoes', 'redacao'],
-  },
-  { rota: 'conta', nome: 'Conta', icone: 'usuario', ativaEm: ['conta'] },
-];
-
-function BarraAbas({ atual }: { atual: string }) {
-  return (
-    <nav className="abas" aria-label="Navegação principal">
-      {ABAS.map((aba) => {
-        const ativa = aba.ativaEm.includes(atual);
-        return (
-          <a
-            key={aba.rota}
-            href={`#/${aba.rota}`}
-            className={ativa ? 'aba ativa' : 'aba'}
-            aria-current={ativa ? 'page' : undefined}
-          >
-            <Icone nome={aba.icone} />
-            <span>{aba.nome}</span>
-          </a>
-        );
-      })}
-    </nav>
-  );
-}
 
 function AppAluno({ rota }: { rota: string[] }) {
   const [pagina = 'inicio', parametro = ''] = rota;
@@ -96,12 +62,7 @@ function AppAluno({ rota }: { rota: string[] }) {
       tela = <Inicio />;
   }
 
-  return (
-    <div className="app-aluno">
-      {tela}
-      <BarraAbas atual={pagina} />
-    </div>
-  );
+  return <LayoutAluno atual={pagina}>{tela}</LayoutAluno>;
 }
 
 function AppProfessor({ rota }: { rota: string[] }) {

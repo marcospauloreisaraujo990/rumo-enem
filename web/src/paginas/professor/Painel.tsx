@@ -1,5 +1,5 @@
 // US11 · desempenho da turma por área · US15 · quem precisa de reforço (RF12, RF16, RN06)
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { Aviso, BarraProgresso, Carregando } from '../../componentes/comuns';
 import { Icone } from '../../componentes/Icone';
 import { ir } from '../../estado/ganchos';
@@ -147,7 +147,7 @@ export function Painel({ id }: { id: string }) {
                 <ul className="reforco">
                   {AREAS.map((a) => (
                     <li key={a.id}>
-                      <p className="reforco-area" style={{ color: a.cor }}>
+                      <p className="reforco-area" style={{ '--cor': a.cor } as CSSProperties}>
                         {a.nome}
                       </p>
                       {dados.reforco[a.id]?.length ? (

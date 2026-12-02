@@ -5,11 +5,11 @@ export type Perfil = 'aluno' | 'professor' | 'coordenacao';
 export const LETRAS: Letra[] = ['A', 'B', 'C', 'D', 'E'];
 
 export const AREAS: { id: Area; nome: string; curto: string; cor: string }[] = [
-  { id: 'linguagens', nome: 'Linguagens', curto: 'Ling.', cor: '#B4235A' },
-  { id: 'humanas', nome: 'Ciências Humanas', curto: 'Hum.', cor: '#A04A06' },
-  { id: 'natureza', nome: 'Ciências da Natureza', curto: 'Nat.', cor: '#0F766E' },
-  { id: 'matematica', nome: 'Matemática', curto: 'Mat.', cor: '#4338CA' },
-  { id: 'redacao', nome: 'Redação', curto: 'Red.', cor: '#0E7490' },
+  { id: 'linguagens', nome: 'Linguagens', curto: 'Ling.', cor: '#2563EB' },
+  { id: 'humanas', nome: 'Ciências Humanas', curto: 'Hum.', cor: '#3B7BF6' },
+  { id: 'natureza', nome: 'Ciências da Natureza', curto: 'Nat.', cor: '#0D9488' },
+  { id: 'matematica', nome: 'Matemática', curto: 'Mat.', cor: '#9333EA' },
+  { id: 'redacao', nome: 'Redação', curto: 'Red.', cor: '#F5A800' },
 ];
 
 export function nomeDaArea(area: Area | null | undefined): string {

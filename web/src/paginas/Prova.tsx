@@ -1,6 +1,6 @@
 // US07 · cronômetro regressivo · US08 · entrega automática (RF07, RF08, RF09, RN05)
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alternativas, Carregando, Dialogo, EtiquetaArea } from '../componentes/comuns';
+import { Alternativas, Carregando, Dialogo, EtiquetaArea, Marca } from '../componentes/comuns';
 import { Icone } from '../componentes/Icone';
 import { ir } from '../estado/ganchos';
 import { estadoCronometro, formatarRelogio } from '../lib/regras';
@@ -124,7 +124,8 @@ export function Prova({ id }: { id: string }) {
     }
     const questao = s.questoes[s.atual];
     const marcadas = { ...s.marcadas };
-    if (marcadas[questao.id]?.letra === letra) delete marcadas[questao.id]; // tocar de novo desmarca
+    if (marcadas[questao.id]?.letra === letra)
+      delete marcadas[questao.id]; // tocar de novo desmarca
     else marcadas[questao.id] = { letra, em: new Date().toISOString() };
     salvar({ ...s, marcadas });
   }
@@ -148,20 +149,24 @@ export function Prova({ id }: { id: string }) {
 
   return (
     <main className="prova">
+      <div className="area-decoracao" aria-hidden="true" />
+      <div className="prova-marca" aria-hidden="true">
+        <Marca pequena />
+      </div>
       <header className="prova-topo">
         <button className="topo-voltar" onClick={() => setDialogo('sair')} aria-label="Sair do simulado">
           <Icone nome="fechar" />
         </button>
         <div className={`cronometro ${estado}`}>
           <p className="cronometro-tempo" aria-live={estado === 'normal' ? 'off' : 'polite'}>
-            <Icone nome="relogio" tamanho={20} />
+            <Icone nome="relogio" tamanho={24} />
             <span>{formatarRelogio(restante)}</span>
           </p>
-          <div className="barra fina" aria-hidden="true">
+          <div className="barra" aria-hidden="true">
             <i style={{ width: `${(restante / simulado.duracao_s) * 100}%` }} />
           </div>
         </div>
-        <button className="botao primario pequeno" onClick={() => setDialogo('entregar')}>
+        <button className="botao primario" onClick={() => setDialogo('entregar')}>
           Entregar
         </button>
       </header>
@@ -194,24 +199,22 @@ export function Prova({ id }: { id: string }) {
           revelar={false}
           aoMarcar={marcar}
         />
-        <p className="dica-desmarcar">Toque de novo na alternativa para deixar a questão em branco.</p>
+        <p className="dica-desmarcar">
+          <Icone nome="info" tamanho={18} /> Toque de novo na alternativa para deixar a questão em branco.
+        </p>
       </article>
 
       <footer className="prova-rodape">
-        <button
-          className="botao secundario"
-          disabled={simulado.atual === 0}
-          onClick={() => irPara(simulado.atual - 1)}
-        >
-          Anterior
+        <button className="botao secundario" disabled={simulado.atual === 0} onClick={() => irPara(simulado.atual - 1)}>
+          <Icone nome="setaEsquerda" tamanho={20} /> Anterior
         </button>
         {simulado.atual < total - 1 ? (
           <button className="botao primario" onClick={() => irPara(simulado.atual + 1)}>
-            Próxima
+            Próxima <Icone nome="setaDireita" tamanho={20} />
           </button>
         ) : (
-          <button className="botao primario" onClick={() => setDialogo('entregar')}>
-            Entregar
+          <button className="botao amarelo" onClick={() => setDialogo('entregar')}>
+            Entregar <Icone nome="check" tamanho={20} />
           </button>
         )}
       </footer>

@@ -4,11 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#13244F" />
-    <meta name="description" content="Reforço para o ENEM feito para estudantes de escolas do campo e do interior. Funciona sem internet." />
+    <meta
+      name="description"
+      content="Reforço para o ENEM feito para estudantes de escolas do campo e do interior. Funciona sem internet."
+    />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>Rumo ENEM</title>
+    <script>
+      // Aplica o tema salvo antes de desenhar a página (evita piscar). Ver src/servicos/tema.ts
+      try {
+        if (localStorage.getItem('rumo-enem:tema') === 'escuro') document.documentElement.dataset.tema = 'escuro';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="raiz"></div>
