@@ -31,6 +31,11 @@ Casos de teste para a Avaliação 2, com os mesmos IDs dos requisitos da P1. Use
 | CT23 | RNF04 | Abrir no Chrome de um Android 10 e num computador com a janela em 360 px | Tudo legível, sem rolagem lateral | |
 | CT24 | RNF05 | Aluno novo: da tela inicial até começar um simulado | No máximo 3 toques (Fazer simulado → Começar agora) | |
 | CT25 | — | Aluno com respostas pendentes → Conta → Sair | Aviso de que há itens não enviados antes de sair | |
+| CT26 | Redação · repertório | Resumos → "Banco de repertório para redação" | Lista com 8 fichas (Constituição, leis e literatura), cada uma com o tipo | |
+| CT27 | Redação · repertório | Abrir uma ficha → marcar um tema e escrever menos de 40 caracteres; depois completar o texto | "Ver comentário" só fica ativo com pelo menos um tema marcado e 40 caracteres escritos | |
+| CT28 | Redação · repertório | Marcar um tema que serve e um que não serve → "Ver comentário" | Mostra "Temas: 1 de 2 encontrados, 1 marcado sem relação.", o motivo de cada tema e um exemplo de ligação; "Tentar de novo" limpa a ficha | |
+| CT29 | Redação · repertório · RNF03 | Com internet, abrir o app uma vez. Ativar o **modo avião** → abrir o banco de repertório e fazer uma ficha | As fichas abrem e o exercício funciona; a ficha feita aparece marcada na lista, mesmo depois de fechar e abrir o app | |
+| CT30 | RNF04 | Repetir CT26 a CT28 com a janela em 360 px | Tudo legível, sem rolagem lateral | |
 
 ## Testes automáticos
 

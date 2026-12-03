@@ -58,6 +58,13 @@ export function Estudar() {
         </p>
       ) : null}
       {erro && <Aviso icone="semSinal">{erro} Conecte-se uma vez para baixar os resumos.</Aviso>}
+      <button className="cartao item-assunto" onClick={() => ir('repertorios')}>
+        <Icone nome="livro" />
+        <span className="item-assunto-texto">
+          <b>Banco de repertório para redação</b>
+          <small>Treine em quais temas cada referência se aplica</small>
+        </span>
+      </button>
       {assuntos === null ? (
         <Carregando />
       ) : (

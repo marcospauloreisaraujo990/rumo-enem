@@ -11,6 +11,7 @@ import { Painel } from './paginas/professor/Painel';
 import { Turmas } from './paginas/professor/Turmas';
 import { Prova } from './paginas/Prova';
 import { Questoes } from './paginas/Questoes';
+import { RepertorioTela, Repertorios } from './paginas/Repertorio';
 import { Resultado } from './paginas/Resultado';
 import { Simulados } from './paginas/Simulados';
 import { iniciarSincronizacaoAutomatica } from './servicos/sincronizacao';
@@ -19,7 +20,7 @@ const ABAS: { rota: string; nome: string; icone: NomeIcone; ativaEm: string[] }[
   { rota: 'inicio', nome: 'Início', icone: 'inicio', ativaEm: ['inicio'] },
   { rota: 'questoes', nome: 'Questões', icone: 'questoes', ativaEm: ['questoes'] },
   { rota: 'simulados', nome: 'Simulados', icone: 'relogio', ativaEm: ['simulados', 'resultado'] },
-  { rota: 'estudar', nome: 'Resumos', icone: 'livro', ativaEm: ['estudar', 'assunto'] },
+  { rota: 'estudar', nome: 'Resumos', icone: 'livro', ativaEm: ['estudar', 'assunto', 'repertorios', 'repertorio'] },
   { rota: 'conta', nome: 'Conta', icone: 'usuario', ativaEm: ['conta'] },
 ];
 
@@ -68,6 +69,12 @@ function AppAluno({ rota }: { rota: string[] }) {
       break;
     case 'assunto':
       tela = <AssuntoTela id={parametro} />;
+      break;
+    case 'repertorios':
+      tela = <Repertorios />;
+      break;
+    case 'repertorio':
+      tela = <RepertorioTela id={parametro} />;
       break;
     case 'conta':
       tela = <Conta />;
