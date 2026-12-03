@@ -59,6 +59,8 @@ rumo-enem/
 
 ## Como rodar no VS Code
 
+> **Primeira vez no projeto?** Siga o tutorial passo a passo em [`docs/como-rodar.md`](docs/como-rodar.md).
+
 ### 1. Instale (uma vez só)
 
 - **Node.js 22 LTS** — https://nodejs.org
