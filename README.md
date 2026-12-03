@@ -21,8 +21,9 @@ Projeto da disciplina **Estágio Supervisionado – Fábrica de Software I**. A 
 | US11 · US15 | Painel do professor: acerto por área e alunos que precisam de reforço | `api/src/modulos/turmas` · `web/src/paginas/professor` |
 | US12 · US13 | Baixar simulados e resumos; fila offline enviada sozinha quando a internet volta | `web/src/servicos` · `web/public/sw.js` · `api/src/modulos/sincronizacao` |
 | US16 | Meta semanal pelos dias que o aluno consegue estudar (plantio e colheita) | `web/src/servicos/estudo.ts` · `api/src/modulos/metas` |
+| Redação | **Banco de repertório**: 8 fichas (Constituição, leis e literatura). O aluno marca em quais temas a referência serve, escreve a ligação e só então vê o comentário e um exemplo. Funciona sem internet; o texto escrito não é corrigido pelo app | `web/src/dados/repertorios.ts` · `web/src/paginas/Repertorio.tsx` |
 
-O banco já vem com **30 resumos e 68 questões** (21 com situações do campo: ração, safra, hectare, irrigação, calcário…).
+O banco já vem com **30 resumos e 68 questões** (21 com situações do campo: ração, safra, hectare, irrigação, calcário…). As fichas do banco de repertório ficam dentro do app, não no banco de dados.
 
 ---
 

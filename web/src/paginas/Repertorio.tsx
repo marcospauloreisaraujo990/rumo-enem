@@ -118,7 +118,9 @@ function Exercicio({ ficha }: { ficha: Repertorio }) {
           <p className={`veredito ${resultado.tudoCerto ? 'certo' : 'errado'}`}>
             {resultado.tudoCerto
               ? 'Você escolheu os temas certos.'
-              : `Temas: ${resultado.acertos} de ${resultado.total} encontrados, ${resultado.equivocados} marcados sem relação.`}
+              : `Temas: ${resultado.acertos} de ${resultado.total} encontrados, ${resultado.equivocados} ${
+                  resultado.equivocados === 1 ? 'marcado' : 'marcados'
+                } sem relação.`}
           </p>
           <ul>
             {ficha.temas.map((t) => (
