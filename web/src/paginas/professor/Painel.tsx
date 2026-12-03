@@ -7,6 +7,7 @@ import { diasDesde, tempoDesde } from '../../lib/regras';
 import { api, mensagemDeErro } from '../../servicos/api';
 import { AREAS, type Area } from '../../tipos';
 import { BotaoCopiar, CabecalhoProfessor } from './comum';
+import { RedacoesDaTurma } from './Redacoes';
 
 interface DadosPainel {
   turma: { id: number; nome: string; codigo: string };
@@ -85,8 +86,8 @@ export function Painel({ id }: { id: string }) {
           </div>
         </div>
         <p className="texto-suave atualizado" role="status">
-          Atualizado às {new Date(dados.atualizado_em).toLocaleTimeString('pt-BR')} · atualiza sozinho a cada 30 s.
-          Só aparecem respostas já enviadas pelos celulares.
+          Atualizado às {new Date(dados.atualizado_em).toLocaleTimeString('pt-BR')} · atualiza sozinho a cada 30 s. Só
+          aparecem respostas já enviadas pelos celulares.
         </p>
         {erro && <Aviso icone="semSinal">{erro}</Aviso>}
 
@@ -201,6 +202,8 @@ export function Painel({ id }: { id: string }) {
                 </table>
               </div>
             </section>
+
+            <RedacoesDaTurma turmaId={dados.turma.id} atualizadoEm={dados.atualizado_em} />
           </>
         )}
       </main>

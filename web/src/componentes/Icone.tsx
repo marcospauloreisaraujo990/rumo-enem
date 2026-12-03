@@ -46,6 +46,7 @@ const desenhos = {
   alerta: <path d="M12 3 2 20h20zM12 9v5M12 17.5v.5" />,
   atualizar: <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />,
   mais: <path d="M12 5v14M5 12h14" />,
+  lapis: <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4" />,
   grafico: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   celular: (
     <>

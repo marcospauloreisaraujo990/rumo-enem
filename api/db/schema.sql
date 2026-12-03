@@ -1,6 +1,6 @@
 -- Rumo ENEM · modelo de dados (P1, seção 4.3)
--- 8 tabelas em 3 grupos: Pessoas (usuario, turma), Conteúdo (assunto, questao)
--- e Estudo (simulado, simulado_questao, resposta, progresso_assunto).
+-- 9 tabelas em 4 grupos: Pessoas (usuario, turma), Conteúdo (assunto, questao),
+-- Estudo (simulado, simulado_questao, resposta, progresso_assunto) e Redação (redacao).
 -- O script pode rodar várias vezes: só cria o que ainda não existe.
 
 -- ───────── Pessoas ─────────
@@ -95,3 +95,20 @@ create table if not exists progresso_assunto (
   estudado_em  timestamptz not null default now(),
   primary key (aluno_id, assunto_id)
 );
+
+-- ───────── Redação ─────────
+-- O aluno escreve no celular (até sem internet) e envia; o professor da turma corrige
+-- as 5 competências do ENEM, de 0 a 200 cada, de 40 em 40.
+create table if not exists redacao (
+  id             uuid        primary key,            -- gerado no celular: a mesma redação nunca entra duas vezes (RNF09)
+  aluno_id       integer     not null references usuario (id) on delete cascade,
+  tema           text        not null check (length(trim(tema)) between 3 and 200),
+  texto          text        not null check (length(texto) between 1 and 6000),
+  escrita_em     timestamptz not null,               -- horário do celular ao tocar em Enviar
+  recebida_em    timestamptz not null default now(),
+  notas          smallint[]  check (notas is null or (array_length(notas, 1) = 5 and notas <@ '{0,40,80,120,160,200}')),
+  comentario     text        check (length(comentario) <= 2000),
+  corrigida_em   timestamptz,
+  corrigida_por  integer     references usuario (id) on delete set null
+);
+create index if not exists redacao_aluno on redacao (aluno_id, recebida_em desc);

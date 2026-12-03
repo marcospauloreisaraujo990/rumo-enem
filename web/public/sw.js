@@ -68,9 +68,7 @@ self.addEventListener('message', (evento) => {
   const dados = evento.data || {};
   if (dados.tipo === 'guardar' && Array.isArray(dados.urls)) {
     evento.waitUntil(
-      caches.open(CACHE).then((cache) =>
-        Promise.all(dados.urls.map((u) => cache.add(u).catch(() => undefined))),
-      ),
+      caches.open(CACHE).then((cache) => Promise.all(dados.urls.map((u) => cache.add(u).catch(() => undefined)))),
     );
   }
   if (dados.tipo === 'sincronizar') evento.waitUntil(enviarPendencias().catch(() => undefined));
@@ -81,11 +79,20 @@ self.addEventListener('sync', (evento) => {
 });
 
 // ── IndexedDB (mesmos nomes de src/servicos/banco-local.ts) ──
-const LOJAS = { kv: null, simulados: 'id', assuntos: 'id', fila: 'id', estudados: 'assunto_id', atividades: 'id' };
+const LOJAS = {
+  kv: null,
+  simulados: 'id',
+  assuntos: 'id',
+  fila: 'id',
+  estudados: 'assunto_id',
+  atividades: 'id',
+  redacoes: 'id',
+};
+const VERSAO_BANCO = 2; // igual a VERSAO em banco-local.ts
 
 function abrirBanco() {
   return new Promise((resolver, rejeitar) => {
-    const pedido = indexedDB.open('rumo-enem', 1);
+    const pedido = indexedDB.open('rumo-enem', VERSAO_BANCO);
     pedido.onupgradeneeded = () => {
       for (const [loja, chave] of Object.entries(LOJAS)) {
         if (!pedido.result.objectStoreNames.contains(loja)) {
@@ -112,13 +119,14 @@ async function enviarPendencias() {
   try {
     // Lê tudo numa única transação, como o app (lerParaEnvio em banco-local.ts)
     const foto = await new Promise((resolver, rejeitar) => {
-      const tx = db.transaction(['kv', 'fila', 'simulados', 'estudados'], 'readonly');
+      const tx = db.transaction(['kv', 'fila', 'simulados', 'estudados', 'redacoes'], 'readonly');
       const pedidos = {
         sessao: tx.objectStore('kv').get('sessao'),
         dias: tx.objectStore('kv').get('meta_pendente'),
         fila: tx.objectStore('fila').getAll(),
         simulados: tx.objectStore('simulados').getAll(),
         estudados: tx.objectStore('estudados').getAll(),
+        redacoes: tx.objectStore('redacoes').getAll(),
       };
       tx.oncomplete = () =>
         resolver(Object.fromEntries(Object.entries(pedidos).map(([nome, pedido]) => [nome, pedido.result])));
@@ -129,7 +137,8 @@ async function enviarPendencias() {
 
     const respostas = foto.fila.slice(0, 2000);
     const simulados = foto.simulados.filter((s) => s.finalizado_em && !s.sincronizado);
-    if (!respostas.length && !simulados.length && !estudados.length && dias === undefined) return;
+    const redacoes = foto.redacoes.filter((r) => r.enviada_em && !r.sincronizada).slice(0, 50);
+    if (!respostas.length && !simulados.length && !estudados.length && dias === undefined && !redacoes.length) return;
 
     const resposta = await fetch(`${API}/api/sync`, {
       method: 'POST',
@@ -144,6 +153,7 @@ async function enviarPendencias() {
         })),
         estudados,
         ...(dias !== undefined ? { dias_de_estudo: dias } : {}),
+        redacoes: redacoes.map((r) => ({ id: r.id, tema: r.tema, texto: r.texto, escrita_em: r.enviada_em })),
       }),
     });
     // Erro: lança para o navegador tentar de novo mais tarde
@@ -165,6 +175,10 @@ async function enviarPendencias() {
     if (dias !== undefined) {
       const atual = await emTransacao(db, 'kv', 'readonly', (o) => o.get('meta_pendente'));
       if (atual === dias) await emTransacao(db, 'kv', 'readwrite', (o) => o.delete('meta_pendente'));
+    }
+    for (const id of retorno.redacoes || []) {
+      const atual = await emTransacao(db, 'redacoes', 'readonly', (o) => o.get(id));
+      if (atual) await emTransacao(db, 'redacoes', 'readwrite', (o) => o.put({ ...atual, sincronizada: true }));
     }
 
     // Avisa as telas abertas para atualizarem o contador

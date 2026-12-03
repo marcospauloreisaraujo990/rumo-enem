@@ -1,6 +1,6 @@
 // Prepara o banco:
 //   npm run db:setup  → cria as tabelas e importa os 30 resumos e as 68 questões
-//   npm run db:demo   → faz o mesmo e cria uma turma de exemplo com professor e alunos
+//   npm run db:demo   → faz o mesmo e cria uma turma de exemplo com professor, alunos e redações
 // Pode rodar quantas vezes quiser: nada é duplicado.
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -43,7 +43,13 @@ async function importarConteudo() {
 }
 
 /** Cria o usuário se o e-mail ainda não existir. Devolve o id e se ele é novo. */
-async function garantirUsuario(dados: { nome: string; email: string; perfil: string; turmaId?: number; dias?: number }) {
+async function garantirUsuario(dados: {
+  nome: string;
+  email: string;
+  perfil: string;
+  turmaId?: number;
+  dias?: number;
+}) {
   const [existente] = await consulta<{ id: number }>('select id from usuario where lower(email) = $1', [dados.email]);
   if (existente) return { id: existente.id, novo: false };
   const [novo] = await consulta<{ id: number }>(
@@ -67,7 +73,11 @@ function geradorPrevisivel(semente: number) {
 }
 
 async function criarDemo() {
-  const professor = await garantirUsuario({ nome: 'Professor Demo', email: 'professor@rumoenem.dev', perfil: 'professor' });
+  const professor = await garantirUsuario({
+    nome: 'Professor Demo',
+    email: 'professor@rumoenem.dev',
+    perfil: 'professor',
+  });
 
   let [turma] = await consulta<{ id: number }>('select id from turma where codigo = $1', [CODIGO_DEMO]);
   if (!turma) {
@@ -77,7 +87,13 @@ async function criarDemo() {
     );
   }
 
-  await garantirUsuario({ nome: 'Aluno Demo', email: 'aluno@rumoenem.dev', perfil: 'aluno', turmaId: turma.id, dias: 3 });
+  await garantirUsuario({
+    nome: 'Aluno Demo',
+    email: 'aluno@rumoenem.dev',
+    perfil: 'aluno',
+    turmaId: turma.id,
+    dias: 3,
+  });
 
   // Alunos fictícios com respostas, para o painel do professor não começar vazio.
   // Cada número é a chance de acerto em Linguagens, Humanas, Natureza, Matemática e Redação.
@@ -130,10 +146,59 @@ async function criarDemo() {
     );
   }
 
+  await criarRedacoesDemo(professor.id);
+
   console.log('✓ Turma de exemplo pronta');
   console.log(`  Código da turma: ${CODIGO_DEMO}`);
   console.log(`  Professor: professor@rumoenem.dev · senha ${SENHA_DEMO}`);
   console.log(`  Aluno:     aluno@rumoenem.dev · senha ${SENHA_DEMO}`);
+}
+
+/** Duas redações de alunos fictícios: uma já corrigida e outra esperando o professor. */
+async function criarRedacoesDemo(professorId: number) {
+  const TEMA = 'Desafios para a permanência dos jovens no campo';
+  const redacoes = [
+    {
+      id: '6f1c2a4e-1d1b-4c7e-9a51-0d6c1f2e7a01',
+      email: 'aluno1@rumoenem.dev',
+      diasAtras: 6,
+      notas: [160, 160, 120, 160, 120],
+      comentario:
+        'Boa tese e bons conectivos. No segundo argumento, explique melhor por que a falta de internet afasta os jovens. Na proposta, falta o detalhamento: diga como as escolas vão organizar os cursos.',
+      texto: [
+        'O êxodo rural entre os jovens é um desafio antigo no Brasil. Muitos deixam o campo porque não encontram trabalho, estudo e lazer perto de casa. Dessa forma, as famílias perdem quem poderia continuar a produção, e as comunidades rurais ficam cada vez mais envelhecidas.',
+        'Em primeiro lugar, a falta de renda empurra os jovens para as cidades. Quando a pequena propriedade não recebe crédito nem assistência técnica, a produção rende pouco, e o jovem procura emprego fora. Assim, a Lei da Agricultura Familiar, que deveria fortalecer essas famílias, nem sempre chega a quem precisa.',
+        'Além disso, a falta de internet e de cursos limita o futuro de quem fica. Sem sinal, o estudante não consegue pesquisar nem fazer cursos a distância.',
+        'Portanto, o Ministério do Desenvolvimento Agrário deve ampliar a assistência técnica às famílias, por meio de visitas regulares de técnicos agrícolas, a fim de aumentar a renda no campo. Além disso, as escolas do campo devem oferecer cursos de gestão rural, para que os jovens vejam um futuro na própria comunidade.',
+      ].join('\n\n'),
+    },
+    {
+      id: '6f1c2a4e-1d1b-4c7e-9a51-0d6c1f2e7a02',
+      email: 'aluno3@rumoenem.dev',
+      diasAtras: 1,
+      notas: null,
+      comentario: null,
+      texto: [
+        'Hoje em dia muitos jovens saem do campo pra ir pra cidade. Isso acontece porque no campo não tem emprego e a escola fica longe.',
+        'A escola do campo é importante. A escola do campo fica longe e a escola do campo tem poucos recursos. Muitos alunos desistem de estudar porque o ônibus não passa quando chove.',
+        'Também tem o problema da internet que não pega. Sem internet o jovem não consegue estudar nem conversar com os amigos e acaba indo embora.',
+        'Portanto é preciso melhorar o transporte escolar e levar internet para as comunidades rurais para que os jovens fiquem no campo.',
+      ].join('\n\n'),
+    },
+  ];
+
+  for (const r of redacoes) {
+    const [aluno] = await consulta<{ id: number }>('select id from usuario where email = $1', [r.email]);
+    if (!aluno) continue;
+    const escritaEm = new Date(Date.now() - r.diasAtras * 86_400_000).toISOString();
+    await consulta(
+      `insert into redacao (id, aluno_id, tema, texto, escrita_em, recebida_em, notas, comentario, corrigida_em, corrigida_por)
+       values ($1, $2, $3, $4, $5, $5, $6, $7, case when $6::smallint[] is null then null else now() end,
+               case when $6::smallint[] is null then null else $8::int end)
+       on conflict (id) do nothing`,
+      [r.id, aluno.id, TEMA, r.texto, escritaEm, r.notas, r.comentario, professorId],
+    );
+  }
 }
 
 try {

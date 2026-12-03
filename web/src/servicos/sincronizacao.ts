@@ -4,7 +4,7 @@
 // 3. A API grava cada resposta uma única vez e devolve os ids confirmados.
 // 4. Só então apagamos da fila. Se cair no meio, nada se perde: reenviar não duplica.
 // O service worker (public/sw.js) faz o mesmo em segundo plano, com o app fechado.
-import type { MarcacaoEstudo, RespostaPendente, Sessao, SimuladoLocal } from '../tipos';
+import type { MarcacaoEstudo, RedacaoLocal, RespostaPendente, Sessao, SimuladoLocal } from '../tipos';
 import { api, SemInternet } from './api';
 import { apagar, apagarVarios, contar, gravar, ler, lerParaEnvio, listar } from './banco-local';
 import { pedirSincronizacaoEmSegundoPlano } from './pwa';
@@ -13,7 +13,11 @@ interface RetornoSync {
   respostas: { confirmadas: string[]; rejeitadas: string[] };
   simulados: string[];
   estudados: string[];
+  redacoes?: string[];
 }
+
+/** Redações que o aluno já mandou enviar e que a API ainda não confirmou. */
+export const redacaoPendente = (r: RedacaoLocal) => r.enviada_em !== null && !r.sincronizada;
 
 const ouvintes = new Set<() => void>();
 
@@ -28,13 +32,20 @@ export function avisarMudanca() {
 }
 
 export async function contarPendencias(): Promise<number> {
-  const [respostas, simulados, estudados, meta] = await Promise.all([
+  const [respostas, simulados, estudados, meta, redacoes] = await Promise.all([
     contar('fila'),
     listar<SimuladoLocal>('simulados'),
     contar('estudados'),
     ler<number>('kv', 'meta_pendente'),
+    listar<RedacaoLocal>('redacoes'),
   ]);
-  return respostas + simulados.filter((s) => s.finalizado_em && !s.sincronizado).length + estudados + (meta ? 1 : 0);
+  return (
+    respostas +
+    simulados.filter((s) => s.finalizado_em && !s.sincronizado).length +
+    estudados +
+    (meta ? 1 : 0) +
+    redacoes.filter(redacaoPendente).length
+  );
 }
 
 let emAndamento: Promise<number | null> | null = null;
@@ -50,14 +61,15 @@ export function sincronizar(): Promise<number | null> {
 
 async function enviar(): Promise<number | null> {
   // Uma "foto" do banco local tirada de uma vez só (ver lerParaEnvio)
-  const foto = await lerParaEnvio<Sessao, RespostaPendente, SimuladoLocal, MarcacaoEstudo>();
+  const foto = await lerParaEnvio<Sessao, RespostaPendente, SimuladoLocal, MarcacaoEstudo, RedacaoLocal>();
   if (!foto.sessao || foto.sessao.usuario.perfil !== 'aluno') return 0;
 
   const respostas = foto.fila.slice(0, 2000);
   const simulados = foto.simulados.filter((s) => s.finalizado_em && !s.sincronizado);
   const estudados = foto.estudados;
   const dias = foto.meta;
-  if (!respostas.length && !simulados.length && !estudados.length && dias === undefined) return 0;
+  const redacoes = foto.redacoes.filter(redacaoPendente).slice(0, 50);
+  if (!respostas.length && !simulados.length && !estudados.length && dias === undefined && !redacoes.length) return 0;
 
   let retorno: RetornoSync;
   try {
@@ -73,6 +85,7 @@ async function enviar(): Promise<number | null> {
         })),
         estudados,
         ...(dias !== undefined ? { dias_de_estudo: dias } : {}),
+        redacoes: redacoes.map((r) => ({ id: r.id, tema: r.tema, texto: r.texto, escrita_em: r.enviada_em })),
       },
     });
   } catch (erro) {
@@ -95,6 +108,11 @@ async function enviar(): Promise<number | null> {
   }
   if (dias !== undefined && (await ler<number>('kv', 'meta_pendente')) === dias) {
     await apagar('kv', 'meta_pendente');
+  }
+
+  for (const id of retorno.redacoes ?? []) {
+    const atual = await ler<RedacaoLocal>('redacoes', id);
+    if (atual) await gravar('redacoes', { ...atual, sincronizada: true });
   }
 
   return retorno.respostas.confirmadas.length;

@@ -6,6 +6,7 @@ import { ErroHttp } from './erros.js';
 import { rotasAutenticacao } from './modulos/autenticacao/rotas.js';
 import { rotasConteudo } from './modulos/conteudo/rotas.js';
 import { rotasMetas } from './modulos/metas/rotas.js';
+import { rotasRedacoes } from './modulos/redacoes/rotas.js';
 import { rotasSimulados } from './modulos/simulados/rotas.js';
 import { rotasSincronizacao } from './modulos/sincronizacao/rotas.js';
 import { rotasTurmas } from './modulos/turmas/rotas.js';
@@ -20,13 +21,14 @@ export function criarApp() {
     res.json({ ok: true, servico: 'rumo-enem-api' });
   });
 
-  // Os seis módulos da arquitetura (P1, seção 4.1)
+  // Os seis módulos da arquitetura (P1, seção 4.1) e o de redação
   app.use('/api/auth', rotasAutenticacao);
   app.use('/api/conteudo', rotasConteudo);
   app.use('/api/simulados', rotasSimulados);
   app.use('/api/turmas', rotasTurmas);
   app.use('/api/sync', rotasSincronizacao);
   app.use('/api/metas', rotasMetas);
+  app.use('/api/redacoes', rotasRedacoes);
 
   app.use((_req, res) => {
     res.status(404).json({ erro: 'Rota não encontrada.' });
