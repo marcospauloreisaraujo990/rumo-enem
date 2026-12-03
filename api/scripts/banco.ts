@@ -1,5 +1,5 @@
 // Prepara o banco:
-//   npm run db:setup  → cria as tabelas e importa os 24 resumos e as 58 questões
+//   npm run db:setup  → cria as tabelas e importa os 30 resumos e as 68 questões
 //   npm run db:demo   → faz o mesmo e cria uma turma de exemplo com professor e alunos
 // Pode rodar quantas vezes quiser: nada é duplicado.
 import { randomUUID } from 'node:crypto';
