@@ -2,7 +2,7 @@
 // O service worker (public/sw.js) abre este mesmo banco para enviar a fila em segundo plano.
 
 const NOME = 'rumo-enem';
-const VERSAO = 1;
+const VERSAO = 2; // 2: loja de redações
 
 /** Lojas e suas chaves. Se mudar algo aqui, mude também no public/sw.js. */
 const LOJAS = {
@@ -12,6 +12,7 @@ const LOJAS = {
   fila: 'id', // respostas esperando envio
   estudados: 'assunto_id', // assuntos marcados/desmarcados esperando envio
   atividades: 'id', // histórico local para a meta semanal
+  redacoes: 'id', // redações: rascunhos, enviadas e corrigidas
 } as const;
 
 export type Loja = keyof typeof LOJAS;
@@ -120,21 +121,23 @@ export async function gravarJunto(gravacoes: { loja: Loja; valores: unknown[] }[
  * Lê numa única transação tudo o que vai para o envio. Assim o envio nunca pega um
  * simulado já entregue sem as respostas dele (as duas coisas são gravadas juntas).
  */
-export async function lerParaEnvio<S, F, Si, E>(): Promise<{
+export async function lerParaEnvio<S, F, Si, E, R>(): Promise<{
   sessao: S | undefined;
   meta: number | undefined;
   fila: F[];
   simulados: Si[];
   estudados: E[];
+  redacoes: R[];
 }> {
   const db = await abrirBanco();
   return new Promise((resolver, rejeitar) => {
-    const tx = db.transaction(['kv', 'fila', 'simulados', 'estudados'], 'readonly');
+    const tx = db.transaction(['kv', 'fila', 'simulados', 'estudados', 'redacoes'], 'readonly');
     const sessao = tx.objectStore('kv').get('sessao');
     const meta = tx.objectStore('kv').get('meta_pendente');
     const fila = tx.objectStore('fila').getAll();
     const simulados = tx.objectStore('simulados').getAll();
     const estudados = tx.objectStore('estudados').getAll();
+    const redacoes = tx.objectStore('redacoes').getAll();
     tx.oncomplete = () =>
       resolver({
         sessao: sessao.result,
@@ -142,6 +145,7 @@ export async function lerParaEnvio<S, F, Si, E>(): Promise<{
         fila: fila.result,
         simulados: simulados.result,
         estudados: estudados.result,
+        redacoes: redacoes.result,
       });
     tx.onerror = () => rejeitar(tx.error);
   });

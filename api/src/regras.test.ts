@@ -5,6 +5,8 @@ import {
   duracaoSimulado,
   embaralhar,
   gerarCodigoTurma,
+  notaTotal,
+  notasValidas,
   percentual,
   respostaConta,
 } from './regras.js';
@@ -129,5 +131,21 @@ describe('RF16 · alunos para reforço', () => {
     const reforco = alunosParaReforco(linhas);
     expect(reforco.natureza).toHaveLength(1);
     expect(reforco.redacao).toEqual([]);
+  });
+});
+
+describe('Redação · notas das competências', () => {
+  it('aceita 5 notas de 0 a 200, de 40 em 40', () => {
+    expect(notasValidas([200, 160, 120, 80, 0])).toBe(true);
+  });
+  it('recusa nota fora da escala ou quantidade errada', () => {
+    expect(notasValidas([200, 150, 120, 80, 0])).toBe(false);
+    expect(notasValidas([240, 160, 120, 80, 0])).toBe(false);
+    expect(notasValidas([200, 160, 120, 80])).toBe(false);
+  });
+  it('soma a nota final de 0 a 1000', () => {
+    expect(notaTotal([200, 200, 200, 200, 200])).toBe(1000);
+    expect(notaTotal([120, 80, 120, 40, 0])).toBe(360);
+    expect(notaTotal(null)).toBeNull();
   });
 });

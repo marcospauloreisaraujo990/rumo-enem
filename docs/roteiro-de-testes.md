@@ -36,6 +36,14 @@ Casos de teste para a Avaliação 2, com os mesmos IDs dos requisitos da P1. Use
 | CT28 | Redação · repertório | Marcar um tema que serve e um que não serve → "Ver comentário" | Mostra "Temas: 1 de 2 encontrados, 1 marcado sem relação.", o motivo de cada tema e um exemplo de ligação; "Tentar de novo" limpa a ficha | |
 | CT29 | Redação · repertório · RNF03 | Com internet, abrir o app uma vez. Ativar o **modo avião** → abrir o banco de repertório e fazer uma ficha | As fichas abrem e o exercício funciona; a ficha feita aparece marcada na lista, mesmo depois de fechar e abrir o app | |
 | CT30 | RNF04 | Repetir CT26 a CT28 com a janela em 360 px | Tudo legível, sem rolagem lateral | |
+| CT31 | Redação · analisador | Resumos → "Escrever redação" → "Escrever nova redação" → escolher um tema e escrever com "pra", "né" e uma proposta sem agente ("é preciso…") → "Analisar rascunho" | Aparecem "Marcas de fala informal" (competência 1) e "Proposta de intervenção: 3 de 4 elementos", apontando que falta o agente | |
+| CT32 | Redação · RNF03 | Em **modo avião**, escrever uma redação, sair do app e abrir de novo | O rascunho continua lá, com o tema e o texto | |
+| CT33 | Redação · RF14 | Em modo avião → "Enviar ao professor" → confirmar. Desligar o modo avião | Antes: "Vai ser enviada quando a internet voltar". Depois, sem tocar em nada: "Enviada · esperando a correção" | |
+| CT34 | Redação · RNF09 | Repetir o CT33 desligando o Wi-Fi bem no meio do envio | A redação aparece uma vez só na lista do professor | |
+| CT35 | Redação · correção | Professor → turma CAMPO1 → "Redações" → abrir uma com "Corrigir" → dar uma nota em cada competência e escrever um comentário → "Salvar correção" | O total (0 a 1000) aparece; a redação sai do topo da lista e mostra a nota | |
+| CT36 | Redação · correção | Aluno, com internet → Resumos → "Escrever redação" → abrir a redação corrigida. Depois, em modo avião, abrir de novo | Mostra o total, a nota das 5 competências e o comentário, também sem internet | |
+| CT37 | RNF08 | Outro professor abre `#/redacao/<id>` de uma redação da turma CAMPO1 | Mensagem "Redação não encontrada." | |
+| CT38 | Redação | Aluno sem turma tenta enviar | O botão fica desativado com o aviso "Entre numa turma (em Conta) para enviar ao professor." | |
 
 ## Testes automáticos
 

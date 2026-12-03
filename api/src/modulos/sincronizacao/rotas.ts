@@ -1,4 +1,4 @@
-// Módulo Sincronização · US13, US14, US16 · RF14, RF15, RF17, RN05, RN06, RNF09
+// Módulo Sincronização · US13, US14, US16 · RF14, RF15, RF17, RN05, RN06, RNF09 · redações
 //
 // O celular junta numa fila tudo o que o aluno fez sem internet e manda de uma vez.
 // Cada resposta tem um id (UUID) gerado no celular: se a mesma resposta chegar duas
@@ -44,6 +44,18 @@ const esquemaPacote = z.object({
     .max(500)
     .default([]),
   dias_de_estudo: z.number().int().min(1).max(7).nullable().optional(),
+  // Redações enviadas ao professor (o app confere os mesmos limites antes de enviar)
+  redacoes: z
+    .array(
+      z.object({
+        id: z.string().uuid(),
+        tema: z.string().trim().min(3).max(200),
+        texto: z.string().min(1).max(6000),
+        escrita_em: dataHora,
+      }),
+    )
+    .max(50)
+    .default([]),
 });
 
 rotasSincronizacao.post('/', async (req, res) => {
@@ -160,9 +172,29 @@ rotasSincronizacao.post('/', async (req, res) => {
     await consulta('update usuario set dias_de_estudo = $1 where id = $2', [pacote.dias_de_estudo, alunoId]);
   }
 
+  // 5. Redações: gravadas uma única vez, como as respostas (RNF09)
+  let redacoesConfirmadas: string[] = [];
+  if (pacote.redacoes.length) {
+    await consulta(
+      `insert into redacao (id, aluno_id, tema, texto, escrita_em)
+       select d.id, $1, d.tema, d.texto, d.escrita_em
+         from jsonb_to_recordset($2::jsonb) as d(id uuid, tema text, texto text, escrita_em timestamptz)
+       on conflict (id) do nothing`,
+      [alunoId, JSON.stringify(pacote.redacoes)],
+    );
+    redacoesConfirmadas = (
+      await consulta<{ id: string }>(
+        `select id from redacao
+          where aluno_id = $1 and id in (select (jsonb_array_elements_text($2::jsonb))::uuid)`,
+        [alunoId, JSON.stringify(pacote.redacoes.map((r) => r.id))],
+      )
+    ).map((r) => r.id);
+  }
+
   res.json({
     respostas: { confirmadas, rejeitadas },
     simulados: simuladosConfirmados,
     estudados: pacote.estudados.map((e) => e.assunto_id),
+    redacoes: redacoesConfirmadas,
   });
 });

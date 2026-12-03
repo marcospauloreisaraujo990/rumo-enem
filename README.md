@@ -22,8 +22,9 @@ Projeto da disciplina **Estágio Supervisionado – Fábrica de Software I**. A 
 | US12 · US13 | Baixar simulados e resumos; fila offline enviada sozinha quando a internet volta | `web/src/servicos` · `web/public/sw.js` · `api/src/modulos/sincronizacao` |
 | US16 | Meta semanal pelos dias que o aluno consegue estudar (plantio e colheita) | `web/src/servicos/estudo.ts` · `api/src/modulos/metas` |
 | Redação | **Banco de repertório**: 8 fichas (Constituição, leis e literatura). O aluno marca em quais temas a referência serve, escreve a ligação e só então vê o comentário e um exemplo. Funciona sem internet; o texto escrito não é corrigido pelo app | `web/src/dados/repertorios.ts` · `web/src/paginas/Repertorio.tsx` |
+| Redação | **Escrever, analisar e enviar**: o aluno escreve o rascunho no celular (até sem internet) e o **analisador** aponta tamanho, parágrafos, palavras do tema, conectivos, repetições, fala informal e os elementos da proposta de intervenção. Ao enviar, a redação entra na fila offline. **Correção pelo professor**: notas de 0 a 200 nas 5 competências e comentário; o aluno vê a nota no app | `web/src/lib/analisador.ts` · `web/src/paginas/Redacao.tsx` · `web/src/paginas/professor/Redacoes.tsx` · `api/src/modulos/redacoes` |
 
-O banco já vem com **30 resumos e 68 questões** (21 com situações do campo: ração, safra, hectare, irrigação, calcário…). As fichas do banco de repertório ficam dentro do app, não no banco de dados.
+O banco já vem com **30 resumos e 68 questões** (21 com situações do campo: ração, safra, hectare, irrigação, calcário…). As fichas do banco de repertório ficam dentro do app, não no banco de dados. O `db:demo` também cria duas redações de exemplo (uma corrigida e uma esperando correção).
 
 ---
 
@@ -31,20 +32,20 @@ O banco já vem com **30 resumos e 68 questões** (21 com situações do campo: 
 
 - **Front-end:** React 19 + TypeScript + Vite, como PWA (service worker + IndexedDB)
 - **API:** Node.js + Express 5 + TypeScript, validação com Zod, JWT e bcrypt
-- **Banco:** PostgreSQL 16 (8 tabelas, como no modelo da P1)
+- **Banco:** PostgreSQL 16 (as 8 tabelas do modelo da P1 e a de redações)
 - **Testes:** Vitest · **Lint:** ESLint + Prettier
 - **Publicação:** Vercel (web), Render (API), Neon (banco)
 
 ```
 rumo-enem/
 ├── api/                      API REST (Node.js + Express)
-│   ├── db/schema.sql         as 8 tabelas
+│   ├── db/schema.sql         as 9 tabelas
 │   ├── db/conteudo.json      resumos e questões
 │   ├── scripts/banco.ts      cria tabelas, importa conteúdo e dados de exemplo
 │   ├── requisicoes.http      chamadas prontas para testar no VS Code
 │   └── src/
 │       ├── regras.ts         regras de negócio (RN02, RN05…) + regras.test.ts
-│       └── modulos/          autenticacao · conteudo · simulados · turmas · sincronizacao · metas
+│       └── modulos/          autenticacao · conteudo · simulados · turmas · sincronizacao · metas · redacoes
 ├── web/                      PWA (React + Vite)
 │   ├── public/sw.js          service worker: abre offline e envia a fila em segundo plano
 │   └── src/
@@ -163,10 +164,12 @@ Todas as rotas começam com `/api`. Menos cadastro, login e saúde, todas pedem 
 | GET | `/conteudo/questoes?area=&assunto=&campo=true` | logado | RF04, RF05 |
 | POST | `/simulados` | aluno | RF06, RN02 |
 | GET | `/simulados` | aluno | US18 |
-| POST | `/sync` | aluno | RF14, RF15, RF17, RN05, RNF09 |
+| POST | `/sync` | aluno | RF14, RF15, RF17, RN05, RNF09 (também leva as redações) |
 | GET | `/metas/progresso` · PUT `/metas` | aluno | RF17, RN07 |
+| GET | `/redacoes` | aluno | Redação: as próprias, com a correção |
 | POST · GET | `/turmas` | professor | RF02 |
 | GET | `/turmas/:id/painel` | professor (só as próprias turmas) | RF12, RF16, RNF08 |
+| GET | `/redacoes/turma/:id` · GET `/redacoes/:id` · PUT `/redacoes/:id/correcao` | professor (só alunos das próprias turmas) | Redação: correção, RNF08 |
 
 O arquivo `api/requisicoes.http` tem essas chamadas prontas para testar no VS Code.
 

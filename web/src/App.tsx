@@ -10,7 +10,9 @@ import { Inicio } from './paginas/Inicio';
 import { Painel } from './paginas/professor/Painel';
 import { Turmas } from './paginas/professor/Turmas';
 import { Prova } from './paginas/Prova';
+import { CorrigirRedacao } from './paginas/professor/Redacoes';
 import { Questoes } from './paginas/Questoes';
+import { RedacaoTela, Redacoes } from './paginas/Redacao';
 import { RepertorioTela, Repertorios } from './paginas/Repertorio';
 import { Resultado } from './paginas/Resultado';
 import { Simulados } from './paginas/Simulados';
@@ -20,7 +22,12 @@ const ABAS: { rota: string; nome: string; icone: NomeIcone; ativaEm: string[] }[
   { rota: 'inicio', nome: 'Início', icone: 'inicio', ativaEm: ['inicio'] },
   { rota: 'questoes', nome: 'Questões', icone: 'questoes', ativaEm: ['questoes'] },
   { rota: 'simulados', nome: 'Simulados', icone: 'relogio', ativaEm: ['simulados', 'resultado'] },
-  { rota: 'estudar', nome: 'Resumos', icone: 'livro', ativaEm: ['estudar', 'assunto', 'repertorios', 'repertorio'] },
+  {
+    rota: 'estudar',
+    nome: 'Resumos',
+    icone: 'livro',
+    ativaEm: ['estudar', 'assunto', 'repertorios', 'repertorio', 'redacoes', 'redacao'],
+  },
   { rota: 'conta', nome: 'Conta', icone: 'usuario', ativaEm: ['conta'] },
 ];
 
@@ -76,6 +83,12 @@ function AppAluno({ rota }: { rota: string[] }) {
     case 'repertorio':
       tela = <RepertorioTela id={parametro} />;
       break;
+    case 'redacoes':
+      tela = <Redacoes />;
+      break;
+    case 'redacao':
+      tela = <RedacaoTela id={parametro} />;
+      break;
     case 'conta':
       tela = <Conta />;
       break;
@@ -94,6 +107,7 @@ function AppAluno({ rota }: { rota: string[] }) {
 function AppProfessor({ rota }: { rota: string[] }) {
   const [pagina, parametro = ''] = rota;
   if (pagina === 'turma' && parametro) return <Painel id={parametro} />;
+  if (pagina === 'redacao' && parametro) return <CorrigirRedacao id={parametro} />;
   return <Turmas />;
 }
 

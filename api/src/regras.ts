@@ -83,6 +83,20 @@ export function respostaConta(
   return respondidaEm.getTime() <= fim;
 }
 
+/** Redação: notas possíveis em cada uma das 5 competências do ENEM. */
+export const NOTAS_COMPETENCIA = [0, 40, 80, 120, 160, 200] as const;
+
+/** Redação: confere se são 5 notas válidas (0 a 200, de 40 em 40). */
+export function notasValidas(notas: readonly number[]): boolean {
+  return notas.length === 5 && notas.every((n) => (NOTAS_COMPETENCIA as readonly number[]).includes(n));
+}
+
+/** Redação: nota final, de 0 a 1000. */
+export function notaTotal(notas: readonly number[] | null): number | null {
+  if (!notas) return null;
+  return notas.reduce((soma, n) => soma + n, 0);
+}
+
 /** Percentual inteiro de 0 a 100, ou null quando não há respostas. */
 export function percentual(acertos: number, total: number): number | null {
   if (total <= 0) return null;

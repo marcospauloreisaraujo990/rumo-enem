@@ -58,6 +58,13 @@ export function Estudar() {
         </p>
       ) : null}
       {erro && <Aviso icone="semSinal">{erro} Conecte-se uma vez para baixar os resumos.</Aviso>}
+      <button className="cartao item-assunto" onClick={() => ir('redacoes')}>
+        <Icone nome="lapis" />
+        <span className="item-assunto-texto">
+          <b>Escrever redação</b>
+          <small>Analise o rascunho e envie ao professor para correção</small>
+        </span>
+      </button>
       <button className="cartao item-assunto" onClick={() => ir('repertorios')}>
         <Icone nome="livro" />
         <span className="item-assunto-texto">
@@ -81,7 +88,11 @@ export function Estudar() {
                 </span>
               </div>
               {/* RF15: progresso por área */}
-              <BarraProgresso valor={(feitos / daArea.length) * 100} cor={area.cor} rotulo={`Progresso em ${area.nome}`} />
+              <BarraProgresso
+                valor={(feitos / daArea.length) * 100}
+                cor={area.cor}
+                rotulo={`Progresso em ${area.nome}`}
+              />
               <ul className="lista-cartoes">
                 {daArea.map((a) => (
                   <li key={a.id}>

@@ -110,6 +110,39 @@ export interface MarcacaoEstudo {
   em: string;
 }
 
+/** Competências da redação do ENEM, na ordem da correção. */
+export const COMPETENCIAS: { numero: 1 | 2 | 3 | 4 | 5; nome: string; resumo: string }[] = [
+  { numero: 1, nome: 'Escrita formal', resumo: 'Norma formal da língua portuguesa' },
+  { numero: 2, nome: 'Tema e tipo de texto', resumo: 'Entender o tema e escrever um texto dissertativo-argumentativo' },
+  { numero: 3, nome: 'Argumentação', resumo: 'Selecionar, organizar e explicar as ideias' },
+  { numero: 4, nome: 'Coesão', resumo: 'Ligar frases e parágrafos' },
+  { numero: 5, nome: 'Proposta de intervenção', resumo: 'Solução detalhada que respeita os direitos humanos' },
+];
+
+/** Notas possíveis em cada competência. */
+export const NOTAS_COMPETENCIA = [0, 40, 80, 120, 160, 200] as const;
+
+export interface CorrecaoRedacao {
+  notas: number[];
+  total: number;
+  comentario: string | null;
+  corrigida_em: string;
+}
+
+/** Redação guardada no celular. Fica aqui do rascunho até a correção chegar. */
+export interface RedacaoLocal {
+  id: string;
+  tema: string;
+  texto: string;
+  criada_em: string;
+  atualizada_em: string;
+  /** Quando o aluno tocou em "Enviar ao professor". Depois disso o texto não muda. */
+  enviada_em: string | null;
+  /** true quando a API confirmou o recebimento. */
+  sincronizada: boolean;
+  correcao: CorrecaoRedacao | null;
+}
+
 export interface ProgressoServidor {
   dias_de_estudo: number | null;
   areas: { area: Area; respondidas: number; acertos: number; percentual: number | null }[];
