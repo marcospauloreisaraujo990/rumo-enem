@@ -22,7 +22,7 @@ Projeto da disciplina **Estágio Supervisionado – Fábrica de Software I**. A 
 | US12 · US13 | Baixar simulados e resumos; fila offline enviada sozinha quando a internet volta | `web/src/servicos` · `web/public/sw.js` · `api/src/modulos/sincronizacao` |
 | US16 | Meta semanal pelos dias que o aluno consegue estudar (plantio e colheita) | `web/src/servicos/estudo.ts` · `api/src/modulos/metas` |
 
-O banco já vem com **24 resumos e 58 questões** (13 com situações do campo: ração, safra, hectare, irrigação, calcário…).
+O banco já vem com **30 resumos e 68 questões** (21 com situações do campo: ração, safra, hectare, irrigação, calcário…).
 
 ---
 

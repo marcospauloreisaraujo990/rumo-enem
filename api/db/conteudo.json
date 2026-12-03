@@ -390,6 +390,108 @@
       "dica": "A proposta precisa respeitar os direitos humanos e se relacionar diretamente com os problemas discutidos no texto.",
       "minutos": 4,
       "ordem": 24
+    },
+    {
+      "id": "r-competencia-1",
+      "area": "redacao",
+      "titulo": "Competência 1: escrita formal",
+      "resumo": "A banca avalia se você escreve de acordo com a norma formal da língua portuguesa.",
+      "pontos": [
+        "O que a banca avalia: ortografia, acentuação, pontuação, concordância, regência, crase, escolha das palavras e construção das frases.",
+        "Erros mais comuns: gíria ou jeito de falar no texto, concordância errada, ponto final no meio de uma ideia e vírgula onde deveria haver ponto final.",
+        "Trecho fraco: \"Os agricultor da região sofre muito. Porque a estrada é ruim e aí a produção estraga.\"",
+        "Trecho forte: \"Os agricultores da região são prejudicados, porque as más condições das estradas fazem com que parte da produção estrague.\"",
+        "Releia o rascunho procurando um tipo de erro por vez: primeiro a concordância, depois a pontuação e, por fim, a acentuação."
+      ],
+      "formula": null,
+      "dica": "Falar de um jeito diferente em casa não é errado, mas na redação o ENEM cobra a escrita formal. Prefira frases completas e palavras cujo sentido você conhece bem.",
+      "minutos": 4,
+      "ordem": 25
+    },
+    {
+      "id": "r-competencia-2",
+      "area": "redacao",
+      "titulo": "Competência 2: tema e tipo de texto",
+      "resumo": "A banca avalia se você entendeu o tema e escreveu um texto dissertativo-argumentativo com conhecimentos que ajudam a defender sua opinião.",
+      "pontos": [
+        "O que a banca avalia: se o texto trata de todas as partes do tema, defende um ponto de vista e usa repertório (fato, dado, lei, autor ou experiência) ligado ao argumento.",
+        "Erros mais comuns: falar só do assunto geral, contar uma história no lugar de argumentar, copiar os textos motivadores e usar citação decorada que não se liga ao tema.",
+        "Tangenciar é abordar só uma parte do tema: nesse caso, a nota da competência 2 chega no máximo a 40 pontos. Fugir totalmente do tema zera a redação.",
+        "Trecho fraco (tema: acesso à internet na zona rural): \"A internet é muito importante hoje em dia. Como disse um filósofo, o ser humano vive em sociedade.\"",
+        "Trecho forte (mesmo tema): \"A Constituição de 1988 garante a educação como direito de todos. Porém, sem sinal de internet, muitos alunos da zona rural não conseguem fazer pesquisas em casa.\""
+      ],
+      "formula": null,
+      "dica": "Antes de escrever, sublinhe as palavras principais da frase do tema. Todas elas precisam aparecer na sua discussão, com as mesmas palavras ou com sinônimos.",
+      "minutos": 5,
+      "ordem": 26
+    },
+    {
+      "id": "r-competencia-3",
+      "area": "redacao",
+      "titulo": "Competência 3: argumentos organizados",
+      "resumo": "A banca avalia se você escolhe, organiza e explica bem as ideias que defendem o seu ponto de vista.",
+      "pontos": [
+        "O que a banca avalia: um ponto de vista claro, argumentos que combinam com ele, ideias em boa ordem e bem explicadas. Isso mostra que o texto foi planejado.",
+        "Erros mais comuns: jogar informações soltas, repetir a mesma ideia com outras palavras, se contradizer e anunciar um argumento que depois não é desenvolvido.",
+        "Trecho fraco: \"O êxodo rural é um problema. Muitos jovens saem do campo. Isso é ruim e precisa mudar.\"",
+        "Trecho forte: \"Muitos jovens deixam o campo porque não encontram cursos nem trabalho perto de casa. Com isso, as famílias perdem quem poderia continuar a produção.\"",
+        "Para desenvolver um argumento, responda: por que isso acontece? Que exemplo mostra isso? Qual é a consequência?"
+      ],
+      "formula": "Parágrafo de desenvolvimento:\nideia principal + explicação ou exemplo + ligação com a tese",
+      "dica": "Faça um rascunho rápido com a tese e os dois argumentos antes de começar. Se uma informação não ajuda a defender a tese, deixe-a de fora.",
+      "minutos": 5,
+      "ordem": 27
+    },
+    {
+      "id": "r-competencia-4",
+      "area": "redacao",
+      "titulo": "Competência 4: coesão",
+      "resumo": "A banca avalia como você liga as frases e os parágrafos para o texto fazer sentido.",
+      "pontos": [
+        "O que a banca avalia: o uso variado de conectivos (porque, porém, além disso, portanto) e de retomadas (pronomes, sinônimos e expressões como \"esse problema\").",
+        "Erros mais comuns: repetir muito a mesma palavra, usar conectivo com sentido errado, escrever parágrafos sem ligação e fazer o texto em um parágrafo só.",
+        "Trecho fraco: \"A escola do campo é importante. A escola do campo fica longe. Portanto, a escola do campo tem poucos recursos.\"",
+        "Trecho forte: \"A escola do campo é essencial para a comunidade. No entanto, essa instituição costuma ficar longe das casas e, além disso, conta com poucos recursos.\"",
+        "Muitos conectivos não garantem nota: cada um precisa mostrar a relação certa entre as ideias."
+      ],
+      "formula": null,
+      "dica": "Comece os parágrafos com expressões que mostrem a ligação com o anterior, como \"Em primeiro lugar\", \"Além disso\" e \"Portanto\". Confira se o sentido combina.",
+      "minutos": 4,
+      "ordem": 28
+    },
+    {
+      "id": "r-competencia-5",
+      "area": "redacao",
+      "titulo": "Competência 5: proposta de intervenção",
+      "resumo": "A banca avalia se você propõe uma solução para o problema discutido, respeitando os direitos humanos.",
+      "pontos": [
+        "O que a banca avalia: uma proposta ligada ao tema e aos seus argumentos, com agente (quem), ação (o quê), meio (como), finalidade ou efeito (para quê) e detalhamento.",
+        "Erros mais comuns: só reclamar (\"faltam investimentos\"), fazer proposta vaga (\"todos devem se conscientizar\"), esquecer um elemento ou propor algo sem relação com os argumentos.",
+        "Trecho fraco: \"Portanto, algo precisa ser feito para melhorar a situação do campo.\"",
+        "Trecho forte: \"Portanto, a Secretaria Municipal de Agricultura deve oferecer assistência técnica às famílias agricultoras, por meio de visitas mensais, a fim de reduzir as perdas na colheita. Essas visitas podem ser marcadas junto às associações de produtores.\"",
+        "Proposta que desrespeita os direitos humanos, como defender violência ou \"justiça com as próprias mãos\", recebe zero na competência 5."
+      ],
+      "formula": "Quem? + O quê? + Como? + Para quê? + Detalhamento",
+      "dica": "Depois de escrever a conclusão, marque no rascunho cada um dos cinco elementos. Se faltar algum, complete antes de passar a limpo.",
+      "minutos": 5,
+      "ordem": 29
+    },
+    {
+      "id": "r-nota-zero",
+      "area": "redacao",
+      "titulo": "O que zera a redação",
+      "resumo": "Conheça as situações que levam à nota zero, segundo a Cartilha do Participante do ENEM 2026.",
+      "pontos": [
+        "Fugir totalmente do tema ou não escrever um texto dissertativo-argumentativo (por exemplo, entregar um poema ou apenas contar uma história).",
+        "Deixar a folha de redação em branco ou escrever até 7 linhas (até 10 no sistema Braille). Linhas com cópia da prova não contam nesse mínimo.",
+        "Fazer desenhos, escrever palavrões ou anular o texto de propósito, ou ainda incluir parte desconectada do tema, como recado para a banca ou letra de música sem ligação com os argumentos.",
+        "Colocar nome, assinatura ou outra identificação fora do local próprio, escrever o texto todo ou quase todo em língua estrangeira ou com letra que não dê para ler.",
+        "Atenção: desrespeitar os direitos humanos na proposta zera a competência 5, e não a redação inteira."
+      ],
+      "formula": null,
+      "dica": "Antes de entregar, confira: respondi ao tema, defendi uma opinião, escrevi pelo menos 8 linhas minhas, com letra legível, e não me identifiquei fora do lugar.",
+      "minutos": 3,
+      "ordem": 30
     }
   ],
   "questoes": [
@@ -1261,6 +1363,156 @@
       ],
       "correta": "B",
       "resolucao": "A forma \"ocê\" é uma variante regional e informal de \"você\". Na conversa em família ela é adequada. O ENEM cobra o respeito à variação linguística e a adequação ao contexto, sem preconceito linguístico.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-r05",
+      "assunto_id": "r-competencia-5",
+      "enunciado": "Leia a proposta: \"A Secretaria Municipal de Educação deve ampliar o transporte escolar nas comunidades rurais, por meio da criação de novas rotas, a fim de reduzir as faltas dos alunos.\" Qual trecho indica o agente?",
+      "alternativas": [
+        "\"por meio da criação de novas rotas\".",
+        "\"a fim de reduzir as faltas dos alunos\".",
+        "\"A Secretaria Municipal de Educação\".",
+        "\"ampliar o transporte escolar\".",
+        "\"nas comunidades rurais\"."
+      ],
+      "correta": "C",
+      "resolucao": "O agente é quem vai executar a ação: a Secretaria Municipal de Educação. A armadilha comum é marcar \"nas comunidades rurais\", mas esse trecho mostra o lugar onde a ação acontece, e não quem a realiza.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-r06",
+      "assunto_id": "r-competencia-5",
+      "enunciado": "Na proposta \"O governo estadual deve instalar antenas de internet na zona rural, por meio de parcerias com empresas do setor, para que os estudantes possam pesquisar em casa\", o trecho que indica a ação é:",
+      "alternativas": [
+        "\"instalar antenas de internet na zona rural\".",
+        "\"O governo estadual\".",
+        "\"por meio de parcerias com empresas do setor\".",
+        "\"para que os estudantes possam pesquisar em casa\".",
+        "\"empresas do setor\"."
+      ],
+      "correta": "A",
+      "resolucao": "A ação é o que deve ser feito: instalar antenas de internet na zona rural. A armadilha comum é escolher \"por meio de parcerias com empresas do setor\", mas as parcerias são o meio, ou seja, o modo de conseguir instalar as antenas.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-r07",
+      "assunto_id": "r-competencia-5",
+      "enunciado": "Na proposta \"A prefeitura deve apoiar a agricultura familiar, por meio da compra de alimentos dos pequenos produtores para a merenda escolar, a fim de aumentar a renda das famílias\", o meio de realizar a ação é:",
+      "alternativas": [
+        "a prefeitura.",
+        "apoiar a agricultura familiar.",
+        "aumentar a renda das famílias.",
+        "os pequenos produtores.",
+        "a compra de alimentos dos pequenos produtores para a merenda escolar."
+      ],
+      "correta": "E",
+      "resolucao": "O meio responde à pergunta \"como?\": o apoio será feito pela compra de alimentos para a merenda, trecho introduzido por \"por meio da\". A armadilha comum é marcar \"apoiar a agricultura familiar\", que é a ação (o que será feito), e não o modo de fazer.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-r08",
+      "assunto_id": "r-competencia-5",
+      "enunciado": "Leia a proposta: \"As escolas do campo devem organizar oficinas sobre gestão da propriedade, por meio de encontros com técnicos agrícolas, a fim de incentivar os jovens a permanecer na comunidade.\" O trecho que expressa a finalidade é:",
+      "alternativas": [
+        "\"organizar oficinas sobre gestão da propriedade\".",
+        "\"a fim de incentivar os jovens a permanecer na comunidade\".",
+        "\"por meio de encontros com técnicos agrícolas\".",
+        "\"As escolas do campo\".",
+        "\"sobre gestão da propriedade\"."
+      ],
+      "correta": "B",
+      "resolucao": "A finalidade responde à pergunta \"para quê?\" e aqui é introduzida por \"a fim de\": incentivar os jovens a permanecer na comunidade. A armadilha comum é marcar \"organizar oficinas\", que é a ação. As oficinas são o que se faz; manter os jovens na comunidade é o objetivo.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-r09",
+      "assunto_id": "r-competencia-5",
+      "enunciado": "Na proposta \"O Ministério da Saúde deve ampliar o atendimento psicológico aos adolescentes, por meio da contratação de profissionais para os postos de saúde, unidades que costumam ser a porta de entrada das famílias no SUS, a fim de prevenir o agravamento de problemas emocionais\", o detalhamento está em:",
+      "alternativas": [
+        "\"ampliar o atendimento psicológico aos adolescentes\".",
+        "\"por meio da contratação de profissionais\".",
+        "\"a fim de prevenir o agravamento de problemas emocionais\".",
+        "\"unidades que costumam ser a porta de entrada das famílias no SUS\".",
+        "\"O Ministério da Saúde\"."
+      ],
+      "correta": "D",
+      "resolucao": "O detalhamento é uma informação a mais sobre um dos elementos. O trecho \"unidades que costumam ser a porta de entrada...\" explica o que são os postos de saúde. A armadilha comum é marcar \"a fim de prevenir...\", que é a finalidade, um elemento próprio, e não um acréscimo explicativo.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-r10",
+      "assunto_id": "r-competencia-5",
+      "enunciado": "Um estudante escreveu: \"Portanto, é preciso oferecer cursos de informática aos moradores da zona rural, por meio de aulas aos sábados na escola da comunidade, a qual já dispõe de uma sala com computadores, a fim de facilitar o acesso deles a serviços pela internet.\" Que elemento está faltando na proposta?",
+      "alternativas": [
+        "Agente.",
+        "Ação.",
+        "Meio.",
+        "Finalidade.",
+        "Detalhamento."
+      ],
+      "correta": "A",
+      "resolucao": "A expressão \"é preciso\" não diz quem vai oferecer os cursos, então falta o agente. A armadilha comum é achar que \"moradores da zona rural\" ou \"escola da comunidade\" são o agente: os moradores recebem a ação, e a escola é apenas o local das aulas. Há ação (oferecer cursos), meio (aulas aos sábados), detalhamento (a sala com computadores) e finalidade (facilitar o acesso).",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-r11",
+      "assunto_id": "r-competencia-3",
+      "enunciado": "Em uma redação sobre os desafios da agricultura familiar no Brasil, qual das frases apresenta uma tese, ou seja, um ponto de vista a ser defendido?",
+      "alternativas": [
+        "A agricultura familiar é praticada em várias regiões do Brasil.",
+        "Muitas famílias brasileiras vivem do trabalho na terra.",
+        "Neste texto, vou falar sobre a agricultura familiar.",
+        "O que é, afinal, a agricultura familiar?",
+        "A falta de crédito e de assistência técnica é o principal obstáculo para fortalecer a agricultura familiar no Brasil."
+      ],
+      "correta": "E",
+      "resolucao": "A tese toma uma posição que pode ser defendida com argumentos: aponta o principal obstáculo ao fortalecimento da agricultura familiar. A armadilha comum é marcar \"é praticada em várias regiões do Brasil\", que apenas informa um fato e não mostra a opinião de quem escreve. Anunciar o assunto ou fazer uma pergunta também não é defender uma tese.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-r12",
+      "assunto_id": "r-competencia-3",
+      "enunciado": "A tese de um estudante é: \"A distância e a falta de transporte prejudicam a educação no campo.\" Qual argumento sustenta melhor essa tese?",
+      "alternativas": [
+        "A educação é um tema muito importante para qualquer país do mundo.",
+        "Quando a única escola fica longe e o ônibus falha, os alunos perdem aulas e passam a ter mais dificuldade para acompanhar a turma.",
+        "Muitos estudantes gostam de morar no campo por causa da tranquilidade.",
+        "As escolas das cidades costumam ter prédios maiores.",
+        "A educação no campo é prejudicada porque tem muitos prejuízos."
+      ],
+      "correta": "B",
+      "resolucao": "O argumento certo explica como a distância e a falta de transporte causam o prejuízo: faltas e dificuldade de aprendizagem. A armadilha comum é escolher a frase sobre a importância da educação, que parece bonita, mas é genérica e não prova nada sobre transporte. A última frase só repete a tese, sem explicar.",
+      "situacao_campo": true
+    },
+    {
+      "id": "q-r13",
+      "assunto_id": "r-competencia-4",
+      "enunciado": "Complete com o conectivo adequado: \"O acesso à internet cresceu no Brasil; ______, muitas famílias ainda não conseguem usar a rede com qualidade.\"",
+      "alternativas": [
+        "portanto",
+        "porque",
+        "além disso",
+        "no entanto",
+        "ou seja"
+      ],
+      "correta": "D",
+      "resolucao": "As duas ideias se opõem: o acesso cresceu, mas muitas famílias ainda têm dificuldade. \"No entanto\" marca essa oposição. A armadilha comum é usar \"portanto\" só porque soa formal, mas ele indica conclusão, e a segunda ideia não é uma conclusão da primeira.",
+      "situacao_campo": false
+    },
+    {
+      "id": "q-r14",
+      "assunto_id": "r-competencia-4",
+      "enunciado": "Leia: \"Muitos jovens saem do campo em busca de emprego. O fato de muitos jovens saírem do campo enfraquece as pequenas comunidades.\" Qual reescrita da segunda frase melhora a coesão sem mudar o sentido?",
+      "alternativas": [
+        "Muitos jovens do campo enfraquecem as pequenas comunidades.",
+        "No entanto, a saída desses jovens enfraquece as pequenas comunidades.",
+        "Essa migração enfraquece as pequenas comunidades.",
+        "Onde isso enfraquece as pequenas comunidades.",
+        "Eles enfraquecem as pequenas comunidades quando ficam."
+      ],
+      "correta": "C",
+      "resolucao": "A expressão \"Essa migração\" retoma toda a ideia da frase anterior sem repetir as palavras. A armadilha comum é marcar a opção com \"No entanto\": ela evita a repetição, mas acrescenta uma oposição que não existe, porque a segunda frase é uma consequência da primeira.",
       "situacao_campo": true
     }
   ]
