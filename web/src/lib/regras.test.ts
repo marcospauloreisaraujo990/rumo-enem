@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { Questao, SimuladoLocal } from '../tipos';
 import {
   calcularResultado,
+  conferirTemas,
+  podeConferir,
   chaveDoDia,
   duracaoSimulado,
   estadoCronometro,
@@ -125,5 +127,24 @@ describe('tempoDesde', () => {
     expect(tempoDesde(new Date(2026, 11, 9, 23, 0).toISOString(), agora)).toBe('ontem');
     expect(tempoDesde(new Date(2026, 11, 1, 9, 0).toISOString(), agora)).toBe('há 9 dias');
     expect(tempoDesde(null, agora)).toBe('nunca');
+  });
+});
+
+describe('banco de repertório', () => {
+  it('só abre o comentário com tema marcado e ligação escrita', () => {
+    expect(podeConferir([], 'a'.repeat(60))).toBe(false);
+    expect(podeConferir([0], '   curto   ')).toBe(false);
+    expect(podeConferir([0], 'a'.repeat(40))).toBe(true);
+  });
+  it('acerta quando marca todos os temas que servem e nenhum outro', () => {
+    expect(conferirTemas([true, false, true, false], [2, 0]).tudoCerto).toBe(true);
+  });
+  it('conta os esquecidos e os marcados sem relação', () => {
+    expect(conferirTemas([true, false, true, false], [0, 1])).toEqual({
+      total: 2,
+      acertos: 1,
+      equivocados: 1,
+      tudoCerto: false,
+    });
   });
 });

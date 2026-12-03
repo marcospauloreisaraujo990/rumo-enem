@@ -160,3 +160,20 @@ export function diasDesde(data: string | null, agora: Date = new Date()): number
   if (!data) return null;
   return Math.floor((inicioDoDia(agora) - inicioDoDia(new Date(data))) / 86_400_000);
 }
+
+// ── Banco de repertório ──
+
+export const MINIMO_LIGACAO = 40;
+
+/** O comentário só abre depois que o aluno marca um tema e escreve a ligação. */
+export function podeConferir(escolhidos: readonly number[], ligacao: string): boolean {
+  return escolhidos.length > 0 && ligacao.trim().length >= MINIMO_LIGACAO;
+}
+
+/** Compara os temas marcados com os que realmente servem. */
+export function conferirTemas(serve: readonly boolean[], escolhidos: readonly number[]) {
+  const total = serve.filter(Boolean).length;
+  const acertos = escolhidos.filter((i) => serve[i]).length;
+  const equivocados = escolhidos.length - acertos;
+  return { total, acertos, equivocados, tudoCerto: acertos === total && equivocados === 0 };
+}
