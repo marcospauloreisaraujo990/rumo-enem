@@ -48,7 +48,9 @@ self.addEventListener('fetch', (evento) => {
 
   // Arquivos (JS, CSS, ícones): usa o cache e, se não tiver, busca e guarda
   evento.respondWith(
-    caches.match(pedido).then(
+    // ignoreVary: o servidor responde com "Vary: Origin" e o navegador pede os módulos com
+    // cabeçalhos diferentes dos que foram guardados; sem isso o JS e o CSS não saem do cache offline.
+    caches.match(pedido, { ignoreVary: true }).then(
       (salvo) =>
         salvo ||
         fetch(pedido).then((resposta) => {
