@@ -44,7 +44,7 @@ function SemInternetAviso() {
 }
 
 export function Entrar() {
-  const { entrar } = useSessao();
+  const { entrar, aviso } = useSessao();
   const online = useOnline();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -72,6 +72,7 @@ export function Entrar() {
         <Marca />
         <p className="acesso-sub">Reforço para o ENEM feito para quem estuda no campo e no interior.</p>
         {!online && <SemInternetAviso />}
+        {aviso && <Aviso>{aviso}</Aviso>}
         <form className="cartao formulario" onSubmit={enviar}>
           <h1>Entrar</h1>
           <label>
