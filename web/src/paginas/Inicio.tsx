@@ -24,7 +24,7 @@ export function Inicio() {
   const [progresso, setProgresso] = useState<ProgressoServidor | undefined>();
   const [emAndamento, setEmAndamento] = useState<SimuladoLocal | null>(null);
   const [editandoMeta, setEditandoMeta] = useState(false);
-  const [agora, setAgora] = useState(Date.now());
+  const [agora, setAgora] = useState(() => Date.now());
 
   const dias = usuario.dias_de_estudo;
 
