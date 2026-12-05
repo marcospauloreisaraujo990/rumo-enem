@@ -44,19 +44,53 @@ const esquemaPacote = z.object({
     .max(500)
     .default([]),
   dias_de_estudo: z.number().int().min(1).max(7).nullable().optional(),
-  // Redações enviadas ao professor (o app confere os mesmos limites antes de enviar)
-  redacoes: z
-    .array(
-      z.object({
-        id: z.string().uuid(),
-        tema: z.string().trim().min(3).max(200),
-        texto: z.string().min(1).max(6000),
-        escrita_em: dataHora,
-      }),
-    )
-    .max(50)
-    .default([]),
+  // Redações: cada uma é conferida em separado (ver esquemaRedacao), para que uma
+  // redação inválida não trave o pacote inteiro nem a fila do aluno
+  redacoes: z.array(z.unknown()).max(50).default([]),
+  // 2 = o app entende redacoes: { confirmadas, rejeitadas }; sem isso, devolve só a lista de ids
+  versao: z.number().int().optional(),
 });
+
+// O PostgreSQL não guarda o caractere nulo (\u0000) em texto
+const semNulo = (texto: string) => !texto.includes('\u0000');
+
+// O app confere os mesmos limites antes de enviar (web/src/servicos/redacoes.ts)
+const esquemaRedacao = z.object({
+  id: z.string().uuid(),
+  tema: z.string().trim().min(3).max(200).refine(semNulo),
+  texto: z.string().min(1).max(6000).refine(semNulo),
+  escrita_em: dataHora,
+});
+type Redacao = z.infer<typeof esquemaRedacao>;
+
+const MOTIVO_SEM_TURMA = 'Entre numa turma para enviar ao professor.';
+const MOTIVO_INVALIDA = 'A redação tem dados inválidos e não pôde ser enviada.';
+
+/** Erros de dados do PostgreSQL (classes 22 e 23): reenviar não resolve. */
+const erroDeDados = (erro: unknown) => /^2[23]/.test(String((erro as { code?: unknown })?.code ?? ''));
+
+/** Grava uma redação uma única vez (RNF09). Devolve null se ela está no banco, ou o motivo da recusa. */
+async function gravarRedacao(alunoId: number, turmaId: number | null, r: Redacao): Promise<string | null> {
+  try {
+    if (turmaId !== null) {
+      const [gravada] = await consulta(
+        `insert into redacao (id, aluno_id, turma_id, tema, texto, escrita_em)
+         values ($1, $2, $3, $4, $5, $6)
+         on conflict (id) do nothing
+         returning id`,
+        [r.id, alunoId, turmaId, r.tema, r.texto, r.escrita_em],
+      );
+      if (gravada) return null;
+    }
+    // Já chegou num envio anterior? (um id de outro aluno não conta)
+    const [existente] = await consulta('select id from redacao where id = $1 and aluno_id = $2', [r.id, alunoId]);
+    if (existente) return null;
+    return turmaId === null ? MOTIVO_SEM_TURMA : MOTIVO_INVALIDA;
+  } catch (erro) {
+    if (erroDeDados(erro)) return MOTIVO_INVALIDA;
+    throw erro; // banco fora do ar: o pacote todo volta para a fila e vai de novo depois
+  }
+}
 
 rotasSincronizacao.post('/', async (req, res) => {
   const pacote = esquemaPacote.parse(req.body);
@@ -172,29 +206,36 @@ rotasSincronizacao.post('/', async (req, res) => {
     await consulta('update usuario set dias_de_estudo = $1 where id = $2', [pacote.dias_de_estudo, alunoId]);
   }
 
-  // 5. Redações: gravadas uma única vez, como as respostas (RNF09)
-  let redacoesConfirmadas: string[] = [];
+  // 5. Redações: cada uma é gravada ou recusada sozinha, e a turma do envio fica gravada
+  const redacoesConfirmadas: string[] = [];
+  const redacoesRejeitadas: { id: string; motivo: string }[] = [];
   if (pacote.redacoes.length) {
-    await consulta(
-      `insert into redacao (id, aluno_id, tema, texto, escrita_em)
-       select d.id, $1, d.tema, d.texto, d.escrita_em
-         from jsonb_to_recordset($2::jsonb) as d(id uuid, tema text, texto text, escrita_em timestamptz)
-       on conflict (id) do nothing`,
-      [alunoId, JSON.stringify(pacote.redacoes)],
-    );
-    redacoesConfirmadas = (
-      await consulta<{ id: string }>(
-        `select id from redacao
-          where aluno_id = $1 and id in (select (jsonb_array_elements_text($2::jsonb))::uuid)`,
-        [alunoId, JSON.stringify(pacote.redacoes.map((r) => r.id))],
-      )
-    ).map((r) => r.id);
+    const [aluno] = await consulta<{ turma_id: number | null }>('select turma_id from usuario where id = $1', [
+      alunoId,
+    ]);
+    const turmaId = aluno?.turma_id ?? null;
+    for (const item of pacote.redacoes) {
+      const lida = esquemaRedacao.safeParse(item);
+      if (!lida.success) {
+        // Recusada com o id que veio; sem id em texto não há como avisar o app, e o item é ignorado
+        const id = (item as { id?: unknown } | null)?.id;
+        if (typeof id === 'string' && id.length <= 100) redacoesRejeitadas.push({ id, motivo: MOTIVO_INVALIDA });
+        continue;
+      }
+      const motivo = await gravarRedacao(alunoId, turmaId, lida.data);
+      if (motivo) redacoesRejeitadas.push({ id: lida.data.id, motivo });
+      else redacoesConfirmadas.push(lida.data.id);
+    }
   }
 
   res.json({
     respostas: { confirmadas, rejeitadas },
     simulados: simuladosConfirmados,
     estudados: pacote.estudados.map((e) => e.assunto_id),
-    redacoes: redacoesConfirmadas,
+    // Apps antigos (service worker em cache) esperam só a lista de ids confirmados
+    redacoes:
+      pacote.versao !== undefined && pacote.versao >= 2
+        ? { confirmadas: redacoesConfirmadas, rejeitadas: redacoesRejeitadas }
+        : redacoesConfirmadas,
   });
 });
