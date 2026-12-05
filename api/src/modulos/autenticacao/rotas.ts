@@ -5,7 +5,7 @@ import { consulta } from '../../db.js';
 import { ErroHttp } from '../../erros.js';
 import {
   autenticar,
-  conferirSenha,
+  conferirSenhaSemRevelar,
   exigirPerfil,
   gerarHash,
   gerarToken,
@@ -101,7 +101,8 @@ rotasAutenticacao.post('/login', async (req, res) => {
     'select id, senha_hash from usuario where lower(email) = $1',
     [email],
   );
-  if (!usuario || !(await conferirSenha(senha, usuario.senha_hash))) {
+  // Confere a senha mesmo sem usuário, para o tempo de resposta não revelar se o e-mail existe
+  if (!(await conferirSenhaSemRevelar(senha, usuario?.senha_hash)) || !usuario) {
     throw new ErroHttp(401, 'E-mail ou senha incorretos.');
   }
   res.json(await respostaDeLogin(usuario.id));

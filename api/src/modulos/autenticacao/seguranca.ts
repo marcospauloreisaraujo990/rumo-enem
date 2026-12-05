@@ -1,4 +1,4 @@
-import { compare, hash } from 'bcryptjs';
+import { compare, hash, hashSync } from 'bcryptjs';
 import jwt, { type JwtPayload } from 'jsonwebtoken';
 import type { RequestHandler, Response } from 'express';
 import { config } from '../../config.js';
@@ -16,8 +16,16 @@ export function gerarHash(senha: string): Promise<string> {
   return hash(senha, 10);
 }
 
-export function conferirSenha(senha: string, senhaHash: string): Promise<boolean> {
-  return compare(senha, senhaHash);
+// Hash de uma senha que ninguém tem, com o mesmo custo dos reais.
+const HASH_FICTICIO = hashSync('conta-que-nao-existe', 10);
+
+/**
+ * Confere a senha mesmo quando o e-mail não existe (sem hash), comparando com um hash fictício.
+ * Assim a resposta demora o mesmo e não revela quais e-mails têm conta.
+ */
+export async function conferirSenhaSemRevelar(senha: string, senhaHash: string | undefined): Promise<boolean> {
+  const certa = await compare(senha, senhaHash ?? HASH_FICTICIO);
+  return certa && senhaHash !== undefined;
 }
 
 // ── Token JWT (RF03: sessão de 30 dias; RNF07: token com expiração) ──
