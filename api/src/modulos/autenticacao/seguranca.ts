@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { compare, hash, hashSync } from 'bcryptjs';
 import jwt, { type JwtPayload } from 'jsonwebtoken';
 import type { RequestHandler, Response } from 'express';
@@ -26,6 +27,12 @@ const HASH_FICTICIO = hashSync('conta-que-nao-existe', 10);
 export async function conferirSenhaSemRevelar(senha: string, senhaHash: string | undefined): Promise<boolean> {
   const certa = await compare(senha, senhaHash ?? HASH_FICTICIO);
   return certa && senhaHash !== undefined;
+}
+
+/** Compara dois textos em tempo constante (para códigos secretos). */
+export function textosIguais(a: string, b: string): boolean {
+  const resumo = (texto: string) => createHash('sha256').update(texto).digest();
+  return timingSafeEqual(resumo(a), resumo(b));
 }
 
 // ── Token JWT (RF03: sessão de 30 dias; RNF07: token com expiração) ──
