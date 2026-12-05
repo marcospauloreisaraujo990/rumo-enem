@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "description": "Plataforma web de reforço para o ENEM voltada a estudantes de escolas do campo e do interior",
+  "engines": {
+    "node": ">=22.12"
+  },
   "workspaces": [
     "api",
     "web"

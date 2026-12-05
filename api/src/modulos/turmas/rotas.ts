@@ -3,7 +3,14 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { consulta } from '../../db.js';
 import { ErroHttp } from '../../erros.js';
-import { AREAS, alunosParaReforco, gerarCodigoTurma, percentual, type Area, type LinhaAlunoArea } from '../../regras.js';
+import {
+  AREAS,
+  alunosParaReforco,
+  gerarCodigoTurma,
+  percentual,
+  type Area,
+  type LinhaAlunoArea,
+} from '../../regras.js';
 import { autenticar, exigirPerfil, sessaoDe } from '../autenticacao/seguranca.js';
 
 export const rotasTurmas = Router();
@@ -47,10 +54,10 @@ rotasTurmas.get('/', async (_req, res) => {
 rotasTurmas.get('/:id/painel', async (req, res) => {
   const { id } = z.object({ id: z.coerce.number().int().positive() }).parse(req.params);
 
-  const [turma] = await consulta(
-    'select id, nome, codigo, criado_em from turma where id = $1 and professor_id = $2',
-    [id, sessaoDe(res).id],
-  );
+  const [turma] = await consulta('select id, nome, codigo, criado_em from turma where id = $1 and professor_id = $2', [
+    id,
+    sessaoDe(res).id,
+  ]);
   if (!turma) throw new ErroHttp(404, 'Turma não encontrada.');
 
   const alunos = await consulta<{ id: number; nome: string; respondidas: number; acertos: number }>(
