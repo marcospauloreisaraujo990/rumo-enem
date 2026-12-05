@@ -35,7 +35,11 @@ beforeEach(() => {
 
 async function requisitar(
   caminho: string,
-  { sessao, metodo = 'GET', corpo }: { sessao?: typeof ALUNO | typeof PROFESSOR; metodo?: string; corpo?: unknown } = {},
+  {
+    sessao,
+    metodo = 'GET',
+    corpo,
+  }: { sessao?: typeof ALUNO | typeof PROFESSOR; metodo?: string; corpo?: unknown } = {},
 ) {
   const headers: Record<string, string> = {};
   if (sessao) headers.authorization = `Bearer ${gerarToken(sessao)}`;
@@ -126,9 +130,10 @@ describe('Redação · professor lista a turma', () => {
   });
 
   it('lista as redações da turma com a nota total', async () => {
-    consultaMock
-      .mockResolvedValueOnce([{ id: 5 }])
-      .mockResolvedValueOnce([{ id: 'a', notas: null }, { id: 'b', notas: [40, 40, 40, 40, 40] }]);
+    consultaMock.mockResolvedValueOnce([{ id: 5 }]).mockResolvedValueOnce([
+      { id: 'a', notas: null },
+      { id: 'b', notas: [40, 40, 40, 40, 40] },
+    ]);
     const { status, corpo } = await requisitar('/turma/5', { sessao: PROFESSOR });
     expect(status).toBe(200);
     expect(corpo).toEqual([
@@ -136,14 +141,26 @@ describe('Redação · professor lista a turma', () => {
       { id: 'b', notas: [40, 40, 40, 40, 40], total: 200 },
     ]);
     expect(consultaMock.mock.calls[1]?.[1]).toEqual([5]);
+    // Turma do envio: o aluno que trocou de turma não leva as redações antigas junto
+    expect(consultaMock.mock.calls[1]?.[0]).toContain('coalesce(r.turma_id, u.turma_id) = $1');
+    expect(consultaMock.mock.calls[1]?.[0]).toContain('r.recebida_em');
   });
 });
 
 describe('Redação · professor abre uma redação', () => {
-  it('recusa id que não é UUID', async () => {
-    const { status } = await requisitar('/123', { sessao: PROFESSOR });
-    expect(status).toBe(400);
+  it('id que não é UUID responde 404', async () => {
+    const { status, corpo } = await requisitar('/123', { sessao: PROFESSOR });
+    expect(status).toBe(404);
+    expect(corpo.erro).toBe('Redação não encontrada.');
     expect(consultaMock).not.toHaveBeenCalled();
+  });
+
+  it('autoriza pela turma do envio, não pela turma atual do aluno', async () => {
+    consultaMock.mockResolvedValueOnce([redacaoCompleta()]);
+    await requisitar(`/${REDACAO_ID}`, { sessao: PROFESSOR });
+    const [sql] = consultaMock.mock.calls[0] ?? [];
+    expect(sql).toContain('join turma t on t.id = coalesce(r.turma_id, u.turma_id)');
+    expect(sql).toContain('t.professor_id = $2');
   });
 
   it('não abre redação de aluno fora das turmas do professor', async () => {
@@ -191,38 +208,47 @@ describe('Redação · professor corrige', () => {
     expect(resposta.status).toBe(400);
   });
 
-  it('não corrige redação de aluno fora das turmas do professor', async () => {
-    consultaMock.mockResolvedValueOnce([]);
-    const { status } = await corrigir({ notas: [200, 200, 200, 200, 200] });
+  it('id que não é UUID responde 404', async () => {
+    const { status, corpo } = await requisitar('/123/correcao', {
+      sessao: PROFESSOR,
+      metodo: 'PUT',
+      corpo: { notas: [200, 200, 200, 200, 200] },
+    });
     expect(status).toBe(404);
-    expect(consultaMock).toHaveBeenCalledTimes(1);
-    expect(consultaMock.mock.calls.some(([sql]) => sql.includes('update redacao'))).toBe(false);
+    expect(corpo.erro).toBe('Redação não encontrada.');
+    expect(consultaMock).not.toHaveBeenCalled();
   });
 
-  it('grava a correção e devolve a redação com a nota total', async () => {
+  it('não corrige redação fora das turmas do professor (o update não acha linha)', async () => {
+    consultaMock.mockResolvedValueOnce([]);
+    const { status, corpo } = await corrigir({ notas: [200, 200, 200, 200, 200] });
+    expect(status).toBe(404);
+    expect(corpo.erro).toBe('Redação não encontrada.');
+    expect(consultaMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('grava a correção e devolve a redação numa única consulta', async () => {
     const notas = [200, 160, 120, 80, 40];
-    consultaMock
-      .mockResolvedValueOnce([redacaoCompleta()])
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([redacaoCompleta({ notas, comentario: 'Bom', corrigida_em: '2026-12-04' })]);
+    consultaMock.mockResolvedValueOnce([redacaoCompleta({ notas, comentario: 'Bom', corrigida_em: '2026-12-04' })]);
     const { status, corpo } = await corrigir({ notas, comentario: '  Bom  ' });
     expect(status).toBe(200);
-    expect(corpo).toMatchObject({ notas, comentario: 'Bom', total: 600 });
+    expect(corpo).toMatchObject({ notas, comentario: 'Bom', total: 600, recebida_em: '2026-12-01T10:05:00.000Z' });
+    expect(consultaMock).toHaveBeenCalledTimes(1);
 
-    const [sql, valores] = consultaMock.mock.calls[1] ?? [];
+    const [sql, valores] = consultaMock.mock.calls[0] ?? [];
     expect(sql).toContain('update redacao');
+    expect(sql).toContain('t.id = coalesce(r.turma_id, u.turma_id)');
+    expect(sql).toContain('t.professor_id = $4');
+    expect(sql).toContain('returning');
     expect(valores).toEqual([REDACAO_ID, notas, 'Bom', PROFESSOR.id]);
   });
 
   it('comentário é opcional (gravado vazio, o banco guarda null)', async () => {
     const notas = [0, 0, 0, 0, 0];
-    consultaMock
-      .mockResolvedValueOnce([redacaoCompleta()])
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([redacaoCompleta({ notas })]);
+    consultaMock.mockResolvedValueOnce([redacaoCompleta({ notas })]);
     const { status, corpo } = await corrigir({ notas });
     expect(status).toBe(200);
     expect(corpo.total).toBe(0);
-    expect(consultaMock.mock.calls[1]?.[1]).toEqual([REDACAO_ID, notas, '', PROFESSOR.id]);
+    expect(consultaMock.mock.calls[0]?.[1]).toEqual([REDACAO_ID, notas, '', PROFESSOR.id]);
   });
 });

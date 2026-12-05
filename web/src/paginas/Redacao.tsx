@@ -25,6 +25,7 @@ function situacao(r: RedacaoLocal): { texto: string; classe: string } {
   if (r.correcao) return { texto: `Corrigida · ${r.correcao.total} pontos`, classe: 'enviado' };
   if (r.sincronizada) return { texto: 'Enviada · esperando a correção', classe: '' };
   if (r.enviada_em) return { texto: 'Vai ser enviada quando a internet voltar', classe: 'pendente' };
+  if (r.recusada) return { texto: `Não foi enviada · ${r.recusada}`, classe: 'pendente' };
   return { texto: 'Rascunho', classe: '' };
 }
 

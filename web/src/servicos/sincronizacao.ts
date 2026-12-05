@@ -3,6 +3,7 @@
 // 2. Quando há internet, a fila vai para POST /api/sync.
 // 3. A API grava cada resposta uma única vez e devolve os ids confirmados.
 // 4. Só então apagamos da fila. Se cair no meio, nada se perde: reenviar não duplica.
+// Uma redação recusada pela API não trava a fila: volta a ser rascunho, com o motivo.
 // O service worker (public/sw.js) faz o mesmo em segundo plano, com o app fechado.
 import type { MarcacaoEstudo, RedacaoLocal, RespostaPendente, Sessao, SimuladoLocal } from '../tipos';
 import { api, SemInternet } from './api';
@@ -13,7 +14,19 @@ interface RetornoSync {
   respostas: { confirmadas: string[]; rejeitadas: string[] };
   simulados: string[];
   estudados: string[];
-  redacoes?: string[];
+  /** API nova: { confirmadas, rejeitadas }. API antiga: só os ids confirmados. */
+  redacoes?: string[] | RetornoRedacoes;
+}
+
+interface RetornoRedacoes {
+  confirmadas: string[];
+  rejeitadas: { id: string; motivo: string }[];
+}
+
+/** Lê as redações da resposta nos dois formatos da API. */
+export function lerRetornoRedacoes(redacoes: RetornoSync['redacoes']): RetornoRedacoes {
+  if (Array.isArray(redacoes)) return { confirmadas: redacoes, rejeitadas: [] };
+  return { confirmadas: redacoes?.confirmadas ?? [], rejeitadas: redacoes?.rejeitadas ?? [] };
 }
 
 /** Redações que o aluno já mandou enviar e que a API ainda não confirmou. */
@@ -76,6 +89,7 @@ async function enviar(): Promise<number | null> {
     retorno = await api<RetornoSync>('/api/sync', {
       metodo: 'POST',
       corpo: {
+        versao: 2, // entende redacoes: { confirmadas, rejeitadas }
         respostas,
         simulados: simulados.map((s) => ({
           id: s.id,
@@ -110,9 +124,15 @@ async function enviar(): Promise<number | null> {
     await apagar('kv', 'meta_pendente');
   }
 
-  for (const id of retorno.redacoes ?? []) {
+  const retornoRedacoes = lerRetornoRedacoes(retorno.redacoes);
+  for (const id of retornoRedacoes.confirmadas) {
     const atual = await ler<RedacaoLocal>('redacoes', id);
-    if (atual) await gravar('redacoes', { ...atual, sincronizada: true });
+    if (atual) await gravar('redacoes', { ...atual, sincronizada: true, recusada: null });
+  }
+  // Recusada: sai da fila (não é reenviada sozinha) e volta a ser rascunho, com o motivo
+  for (const { id, motivo } of retornoRedacoes.rejeitadas) {
+    const atual = await ler<RedacaoLocal>('redacoes', id);
+    if (atual && !atual.sincronizada) await gravar('redacoes', { ...atual, enviada_em: null, recusada: motivo });
   }
 
   return retorno.respostas.confirmadas.length;

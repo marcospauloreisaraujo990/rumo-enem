@@ -140,6 +140,8 @@ export interface RedacaoLocal {
   enviada_em: string | null;
   /** true quando a API confirmou o recebimento. */
   sincronizada: boolean;
+  /** Motivo quando a API recusou o envio: a redação volta a ser rascunho para corrigir e reenviar. */
+  recusada?: string | null;
   correcao: CorrecaoRedacao | null;
 }
 

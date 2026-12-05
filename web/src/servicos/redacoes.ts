@@ -71,7 +71,13 @@ export async function enviarRedacao(id: string): Promise<void> {
   const atual = await lerRedacao(id);
   if (!atual || atual.enviada_em) return;
   const agora = new Date().toISOString();
-  await gravar('redacoes', { ...atual, tema: atual.tema.trim(), enviada_em: agora, atualizada_em: agora });
+  await gravar('redacoes', {
+    ...atual,
+    tema: atual.tema.trim(),
+    enviada_em: agora,
+    atualizada_em: agora,
+    recusada: null,
+  });
   await pedirEnvio();
 }
 

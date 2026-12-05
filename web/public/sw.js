@@ -4,7 +4,7 @@
  *    Usa a Background Sync API (Chrome no Android). Nos outros navegadores, o próprio app envia.
  * O conteúdo (simulados e resumos) fica no IndexedDB, não neste cache.
  */
-const CACHE = 'rumo-enem-v2';
+const CACHE = 'rumo-enem-v3';
 const API = new URL(self.location.href).searchParams.get('api') || '';
 
 self.addEventListener('install', (evento) => {
@@ -144,6 +144,7 @@ async function enviarPendencias() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessao.token}` },
       body: JSON.stringify({
+        versao: 2, // entende redacoes: { confirmadas, rejeitadas }
         respostas,
         simulados: simulados.map((s) => ({
           id: s.id,
@@ -176,9 +177,22 @@ async function enviarPendencias() {
       const atual = await emTransacao(db, 'kv', 'readonly', (o) => o.get('meta_pendente'));
       if (atual === dias) await emTransacao(db, 'kv', 'readwrite', (o) => o.delete('meta_pendente'));
     }
-    for (const id of retorno.redacoes || []) {
+    // API nova: { confirmadas, rejeitadas }; API antiga: só os ids confirmados (lerRetornoRedacoes)
+    const retornoRedacoes = Array.isArray(retorno.redacoes)
+      ? { confirmadas: retorno.redacoes, rejeitadas: [] }
+      : { confirmadas: [], rejeitadas: [], ...retorno.redacoes };
+    for (const id of retornoRedacoes.confirmadas) {
       const atual = await emTransacao(db, 'redacoes', 'readonly', (o) => o.get(id));
-      if (atual) await emTransacao(db, 'redacoes', 'readwrite', (o) => o.put({ ...atual, sincronizada: true }));
+      if (atual) {
+        await emTransacao(db, 'redacoes', 'readwrite', (o) => o.put({ ...atual, sincronizada: true, recusada: null }));
+      }
+    }
+    // Recusada: sai da fila e volta a ser rascunho, com o motivo (como em sincronizacao.ts)
+    for (const { id, motivo } of retornoRedacoes.rejeitadas) {
+      const atual = await emTransacao(db, 'redacoes', 'readonly', (o) => o.get(id));
+      if (atual && !atual.sincronizada) {
+        await emTransacao(db, 'redacoes', 'readwrite', (o) => o.put({ ...atual, enviada_em: null, recusada: motivo }));
+      }
     }
 
     // Avisa as telas abertas para atualizarem o contador
