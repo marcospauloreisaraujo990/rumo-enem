@@ -21,12 +21,9 @@ export default tseslint.config(
     files: ['web/src/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
     plugins: { 'react-hooks': reactHooks },
-    // As mesmas regras do react-hooks 5. As regras novas do React Compiler (purity,
-    // set-state-in-effect...) apontam 6 trechos e ficam para uma revisão própria.
-    rules: {
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
-    },
+    // Regras recomendadas do react-hooks 7, incluindo as do React Compiler
+    // (purity, set-state-in-effect, refs, immutability...).
+    rules: reactHooks.configs['recommended-latest'].rules,
   },
   {
     files: ['web/public/sw.js'],
