@@ -189,7 +189,7 @@ function Editor({ inicial, aoEnviar }: { inicial: RedacaoLocal; aoEnviar: () => 
           value={texto}
           rows={16}
           maxLength={LIMITES_REDACAO.textoMax}
-          placeholder="Deixe uma linha em branco entre os parágrafos."
+          placeholder="Tecle Enter para começar um parágrafo novo. Na folha da prova, use recuo, sem pular linha."
           onChange={(e) => mudar('texto', e.target.value)}
         />
         <small>Salvo neste celular enquanto você escreve. Funciona sem internet.</small>

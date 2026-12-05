@@ -53,18 +53,22 @@ function encontrar(textoNormalizado: string, expressoes: readonly string[]): str
 }
 
 /**
- * Agente da proposta: quem faz a ação. Fica antes do verbo ("O governo deve…") ou logo
- * depois de "cabe a" ("Cabe ao governo…"). Quem recebe a ação ("às famílias") não conta.
+ * Agente da proposta: quem faz a ação. Fica antes do verbo ("O governo deve…"), logo
+ * depois de "cabe a" ("Cabe ao governo…") ou de "é preciso que" ("É preciso que o governo…").
+ * Quem recebe a ação ("às famílias") não conta.
  */
 function temAgente(conclusao: string): boolean {
   for (const frase of conclusao.split(/[.!?;]+/)) {
     for (const acao of ACOES) {
       const achou = regexDe(acao).exec(frase);
       if (!achou) continue;
+      const depois = frase.slice(achou.index + achou[0].length);
       const trecho =
         acao.startsWith('cabe') || acao.startsWith('compete')
           ? frase.slice(achou.index, achou.index + achou[0].length + 50)
-          : frase.slice(0, achou.index);
+          : /^\s*que(\s|$)/.test(depois)
+            ? depois.slice(0, 60)
+            : frase.slice(0, achou.index);
       if (encontrar(trecho, AGENTES).length) return true;
     }
   }
@@ -85,8 +89,6 @@ const CONECTIVOS = [
   'apesar de',
   'apesar disso',
   'portanto',
-  'logo',
-  'assim',
   'dessa forma',
   'desse modo',
   'dessa maneira',
@@ -115,13 +117,37 @@ const CONECTIVOS = [
   'enquanto',
 ] as const;
 
+/**
+ * "Logo" e "assim" só contam como conectivo no começo da oração ("Assim, …", "…; logo, …")
+ * ou seguidos de vírgula. "Logo após a aula" e "fez assim" não ligam ideias.
+ */
+const CONECTIVOS_AMBIGUOS: { nome: string; padrao: RegExp }[] = [
+  {
+    nome: 'logo',
+    padrao:
+      /(^|[.,;:!?]\s*)logo(?!\s+(apos|depois|cedo|mais|em seguida|no inicio|a seguir|ali|ai)([^a-z0-9]|$))([^a-z0-9]|$)|(^|[^a-z0-9])logo\s*,/,
+  },
+  { nome: 'assim', padrao: /(^|[.,;:!?]\s*)assim([^a-z0-9]|$)|(^|[^a-z0-9])assim\s*,/ },
+];
+
+/** Conectivos diferentes encontrados no texto já normalizado. */
+function conectivosEm(textoNormalizado: string): string[] {
+  return [
+    ...encontrar(textoNormalizado, CONECTIVOS),
+    ...CONECTIVOS_AMBIGUOS.filter((c) => c.padrao.test(textoNormalizado)).map((c) => c.nome),
+  ];
+}
+
 const PALAVRAS_VAZIAS = new Set(
   `porque quando sobre entre tambem assim ainda mesmo muito muitos muitas outro outra outros outras
    sendo desse dessa desses dessas nesse nessa nesses nessas pelos pelas esses essas estes estas
    todos todas apenas maior menor forma modo portanto entanto alem disso porem contudo devem deve
    podem pode existe fazer aquele aquela aqueles aquelas atraves desde seja sejam estao esta sao
    foram fosse tendo tinha seriam seria havia quais qual onde como cujo cuja ser sua seus suas
-   nosso nossa nossos nossas brasil brasileira brasileiro brasileiros brasileiras`
+   nosso nossa nossos nossas brasil brasileira brasileiro brasileiros brasileiras
+   para pelo pela isso isto esse este aquilo mais menos cada numa nunca
+   caminho caminhos desafio desafios perspectiva perspectivas importancia relevancia
+   papel efeitos impactos consequencias`
     .split(/\s+/)
     .filter(Boolean),
 );
@@ -137,7 +163,9 @@ const INFORMAIS: { padrao: RegExp; exemplo: string }[] = [
   { padrao: /(^|[^\p{L}])galera($|[^\p{L}])/iu, exemplo: 'galera' },
 ];
 
-const OPINIAO_PESSOAL = ['eu acho', 'eu penso', 'na minha opiniao', 'eu creio', 'pra mim', 'para mim'] as const;
+const OPINIAO_PESSOAL = ['eu acho', 'eu penso', 'na minha opiniao', 'eu creio', 'pra mim'] as const;
+/** "Para mim, …" no começo da frase é opinião; "é difícil para mim" não é. */
+const PARA_MIM_OPINIAO = /(^|[.!?;:]\s*)para mim\s*,/;
 
 const AGENTES = [
   'governo',
@@ -233,6 +261,10 @@ const FINALIDADES = [
   'visando',
 ] as const;
 
+/**
+ * Expressões que, numa proposta, desrespeitam os direitos humanos. Só são procuradas no
+ * último parágrafo: "matar a fome" ou um argumento que denuncia a tortura não contam.
+ */
 const DIREITOS_HUMANOS = [
   'pena de morte',
   'justica com as proprias maos',
@@ -242,9 +274,14 @@ const DIREITOS_HUMANOS = [
   'castrar',
   'tortura',
   'torturar',
-  'matar',
-  'eliminar os',
-  'expulsar os',
+  'matar os',
+  'matar as',
+  'matar quem',
+  'matar bandidos',
+  'exterminar',
+  'eliminar os bandidos',
+  'eliminar os criminosos',
+  'expulsar os imigrantes',
 ] as const;
 
 const lista = (itens: readonly string[]) => itens.map((i) => `"${i}"`).join(', ');
@@ -318,7 +355,8 @@ export function analisarRascunho(texto: string, tema = ''): Analise {
         ? {
             id: 'tema',
             competencia: 2,
-            situacao: faltando.length > chavesTema.length / 2 ? 'alerta' : 'atencao',
+            // Sinônimos não são reconhecidos, então isto nunca passa de "atenção"
+            situacao: 'atencao',
             titulo: 'Palavras do tema que não aparecem',
             detalhe: `Não encontrei ${lista(faltando)}. Trate de todas as partes do tema, com as mesmas palavras ou com sinônimos; falar só de uma parte é tangenciar.`,
           }
@@ -335,7 +373,7 @@ export function analisarRascunho(texto: string, tema = ''): Analise {
   // ── Estrutura em parágrafos (competência 2) ──
   const np = paragrafos.length;
   itens.push(
-    np >= 4 && np <= 6
+    np >= 4 && np <= 5
       ? {
           id: 'paragrafos',
           competencia: 2,
@@ -350,13 +388,14 @@ export function analisarRascunho(texto: string, tema = ''): Analise {
           titulo: `${np} ${np === 1 ? 'parágrafo' : 'parágrafos'}`,
           detalhe:
             np < 4
-              ? 'O texto dissertativo-argumentativo costuma ter 4 ou 5 parágrafos: introdução com a tese, dois de desenvolvimento e a conclusão com a proposta. Pule uma linha entre eles.'
-              : 'Muitos parágrafos curtos deixam os argumentos soltos. Junte ideias ligadas no mesmo parágrafo.',
+              ? 'O texto dissertativo-argumentativo costuma ter 4 ou 5 parágrafos: introdução com a tese, dois ou três de desenvolvimento e a conclusão com a proposta. Comece cada parágrafo numa linha nova: aqui no app, tecle Enter; na folha, marque com recuo, sem pular linha.'
+              : 'Mais de 5 parágrafos deixa os argumentos curtos e soltos. O esperado são 4 ou 5: junte ideias ligadas no mesmo parágrafo.',
         },
   );
 
   // ── Opinião defendida com argumento, não com "eu acho" (competência 3) ──
   const opinioes = encontrar(normal, OPINIAO_PESSOAL);
+  if (PARA_MIM_OPINIAO.test(normal)) opinioes.push('para mim');
   if (opinioes.length) {
     itens.push({
       id: 'opiniao',
@@ -370,10 +409,10 @@ export function analisarRascunho(texto: string, tema = ''): Analise {
   // ── Conectivos (competência 4) ──
   // "ir embora" não é o conectivo de concessão "embora"
   const semIrEmbora = normal.replace(/(^|[^a-z])(ir|indo|ido|vai|vao|vou|foi|foram|ia|iam|vamos|va)\s+embora/g, '$1');
-  const conectivos = encontrar(semIrEmbora, CONECTIVOS);
+  const conectivos = conectivosEm(semIrEmbora);
   const iniciosLigados = paragrafos
     .slice(1)
-    .filter((p) => encontrar(normalizar(p.split(/\s+/).slice(0, 4).join(' ')), CONECTIVOS).length > 0).length;
+    .filter((p) => conectivosEm(normalizar(p.split(/\s+/).slice(0, 4).join(' '))).length > 0).length;
   itens.push(
     conectivos.length >= 4
       ? {
@@ -387,7 +426,7 @@ export function analisarRascunho(texto: string, tema = ''): Analise {
           id: 'conectivos',
           competencia: 4,
           situacao: conectivos.length < 2 ? 'alerta' : 'atencao',
-          titulo: `${conectivos.length} ${conectivos.length === 1 ? 'conectivo' : 'conectivos'} diferentes`,
+          titulo: conectivos.length === 1 ? '1 conectivo' : `${conectivos.length} conectivos diferentes`,
           detalhe: `${conectivos.length ? `Encontrei ${lista(conectivos)}. ` : ''}Varie os conectivos para ligar as ideias: "além disso", "no entanto", "dessa forma", "portanto".`,
         },
   );
@@ -463,16 +502,16 @@ export function analisarRascunho(texto: string, tema = ''): Analise {
     competencia: 5,
     situacao: achados === 4 ? 'ok' : achados === 3 ? 'atencao' : 'alerta',
     titulo: `Proposta de intervenção: ${achados} de 4 elementos encontrados`,
-    detalhe: `${faltam.length ? `Não encontrei no último parágrafo: ${faltam.join(', ')}. ` : ''}Confira também o detalhamento: uma informação a mais sobre o agente, a ação ou o meio.`,
+    detalhe: `${faltam.length ? `Não encontrei no último parágrafo: ${faltam.join(', ')}. ` : ''}A proposta completa tem 5 elementos. O 5º, o detalhamento, você confere: uma informação a mais sobre qualquer um dos outros (quem é o agente, como a ação vai ser feita, quem será beneficiado…).`,
   });
-  const riscos = encontrar(normal, DIREITOS_HUMANOS);
+  const riscos = encontrar(conclusao, DIREITOS_HUMANOS);
   if (riscos.length) {
     itens.push({
       id: 'direitos-humanos',
       competencia: 5,
-      situacao: 'alerta',
+      situacao: 'atencao',
       titulo: 'Confira o respeito aos direitos humanos',
-      detalhe: `Encontrei ${lista(riscos)}. Se isso faz parte da sua proposta, ela desrespeita os direitos humanos e zera a competência 5.`,
+      detalhe: `Encontrei ${lista(riscos)} no último parágrafo. Se a sua proposta defende isso, ela desrespeita os direitos humanos e a competência 5 fica com nota zero.`,
     });
   }
 
