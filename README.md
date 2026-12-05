@@ -238,7 +238,7 @@ Variáveis da API (todas estão no `api/.env.example`):
 - Uma **branch por história** (ex.: `us15-reforco-por-area`) e **pull request** revisado por outro integrante.
 - O GitHub Actions (`.github/workflows/ci.yml`) roda lint, `prettier --check`, tipos, testes, cobertura da API e build em cada push e pull request.
 - **Proteção do `main` (recomendada, a cargo do dono do repositório):** exigir pull request e o check `verificar` verde antes do merge.
-- **Testes:** 84 na API e 48 no app. Mais 4 de integração com PostgreSQL, que só rodam com `TESTE_BANCO_URL` (veja `api/src/migracoes.integracao.test.ts`). O `npm run test:cov -w api` mede todo o `api/src`, menos os testes e o `server.ts`: 82,48% das linhas, 77,41% das funções, 75,23% dos desvios e 79,95% dos comandos (RNF10 pede no mínimo 60%; o comando falha abaixo disso).
+- **Testes:** 126 na API e 48 no app. Mais 4 de integração com PostgreSQL, que só rodam com `TESTE_BANCO_URL` (veja `api/src/migracoes.integracao.test.ts`). O `npm run test:cov -w api` mede todo o `api/src`, menos os testes e o `server.ts`: 96,04% das linhas, 91,39% das funções, 85,71% dos desvios e 93,88% dos comandos (RNF10 pede no mínimo 60%; o comando falha abaixo disso).
 - O `.gitattributes` mantém os finais de linha em LF, inclusive no Windows.
 - **Definição de Pronto:** atende aos critérios de aceitação · código revisado · testes passando · publicado e testado em celular real · aceito pelo PO na Sprint Review.
 
