@@ -112,3 +112,12 @@ create table if not exists redacao (
   corrigida_por  integer     references usuario (id) on delete set null
 );
 create index if not exists redacao_aluno on redacao (aluno_id, recebida_em desc);
+
+-- Turma em que a redação foi enviada: o professor dessa turma corrige, mesmo que o
+-- aluno troque de turma depois (RNF08). Linhas antigas recebem a turma atual do aluno.
+alter table redacao add column if not exists turma_id integer references turma (id) on delete set null;
+update redacao r
+   set turma_id = u.turma_id
+  from usuario u
+ where r.turma_id is null and u.id = r.aluno_id and u.turma_id is not null;
+create index if not exists redacao_turma on redacao (turma_id, recebida_em desc);
