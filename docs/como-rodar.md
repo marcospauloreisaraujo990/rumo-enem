@@ -14,7 +14,7 @@ Siga na ordem. Os passos 1 a 5 são feitos **uma vez só**; depois, o dia a dia 
 Confira no terminal:
 
 ```bash
-node -v    # precisa começar com v22
+node -v    # precisa ser v22.12 ou mais
 git --version
 ```
 

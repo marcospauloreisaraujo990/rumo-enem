@@ -67,7 +67,7 @@ rumo-enem/
 
 ### 1. Instale (uma vez só)
 
-- **Node.js 22 LTS** — https://nodejs.org
+- **Node.js 22.12 ou mais** (22 LTS) — https://nodejs.org
 - **Docker Desktop** — https://www.docker.com/products/docker-desktop  
   (ou o PostgreSQL instalado direto no computador, veja a nota abaixo)
 - **Git** e o **VS Code**
@@ -115,6 +115,8 @@ Código da turma de exemplo: **CAMPO1**. A turma já tem 5 alunos fictícios com
 
 As mesmas contas e a turma CAMPO1 também funcionam no [site publicado](https://rumo-enem-five.vercel.app). Ele é um ambiente público de demonstração, com dados fictícios: qualquer pessoa entra como o professor de exemplo, então não use a CAMPO1 com alunos reais.
 
+Se a variável `DEMO_SENHA` estiver definida quando o `db:demo` rodar, as contas de exemplo usam essa senha no lugar de `rumo1234`.
+
 > **Sem Docker?** Instale o PostgreSQL 16, crie o usuário e o banco e rode `npm run db:demo`:
 >
 > ```sql
@@ -132,7 +134,7 @@ As mesmas contas e a turma CAMPO1 também funcionam no [site publicado](https://
 | `npm run db:setup`        | Cria as tabelas e importa resumos e questões                 |
 | `npm run db:demo`         | O mesmo, mais professor, turma CAMPO1 e alunos de exemplo    |
 | `npm test`                | Testes da API e do app                                       |
-| `npm run test:cov -w api` | Cobertura de `api/src/regras.ts` (RNF10 pede no mínimo 60%)  |
+| `npm run test:cov -w api` | Cobertura de todo o código da API (RNF10 pede no mínimo 60%) |
 | `npm run lint`            | ESLint em todo o projeto                                     |
 | `npm run format`          | Formata o projeto com o Prettier                             |
 | `npm run typecheck`       | Confere os tipos do TypeScript                               |
@@ -170,7 +172,7 @@ Todas as rotas começam com `/api`. Menos cadastro, login e saúde, todas pedem 
 | GET        | `/conteudo/assuntos`                                                       | logado                                    | RF11, RF13                                              |
 | GET        | `/conteudo/questoes?area=&assunto=&campo=true`                             | logado                                    | RF04, RF05                                              |
 | POST       | `/simulados`                                                               | aluno                                     | RF06, RN02                                              |
-| GET        | `/simulados`                                                               | aluno                                     | US18                                                    |
+| GET        | `/simulados`                                                               | aluno                                     | US18 (só na API, ainda sem tela no app)                 |
 | POST       | `/sync`                                                                    | aluno                                     | RF14, RF15, RF17, RN05, RNF09 (também leva as redações) |
 | GET        | `/metas/progresso` · PUT `/metas`                                          | aluno                                     | RF17, RN07                                              |
 | GET        | `/redacoes`                                                                | aluno                                     | Redação: as próprias, com a correção                    |
@@ -199,9 +201,21 @@ Cada push na `main` publica sozinho na Vercel e no Render.
 
 ### Como republicar ou configurar
 
-1. **Banco (Neon):** crie um projeto em https://neon.tech e copie a _connection string_ (precisa terminar com `?sslmode=require`; a API não liga o SSL sozinha). No seu computador, coloque-a no `DATABASE_URL` do `api/.env` e rode `npm run db:setup` (ou `db:demo`). As tabelas não são criadas no deploy: rode de novo quando o `schema.sql` ou o `conteudo.json` mudarem.
+1. **Banco (Neon):** crie um projeto em https://neon.tech e copie a _connection string_ (precisa terminar com `?sslmode=require`; a API não liga o SSL sozinha). No seu computador, coloque-a no `DATABASE_URL` do `api/.env` e rode `npm run db:setup` (ou `db:demo`). Ao subir, a API aplica o `schema.sql` sozinha (só cria o que falta), mas não importa conteúdo: rode o `db:setup` na primeira carga e sempre que o `conteudo.json` mudar.
 2. **API (Render):** em https://render.com, _New → Blueprint_ e escolha o repositório (usa o `render.yaml`; o `JWT_SECRET` é gerado pelo Render). Preencha `DATABASE_URL` e `CORS_ORIGIN` com o endereço da Vercel (vários separados por vírgula). Sem o `CORS_ORIGIN`, a API só aceita `localhost` e o site não carrega. Os endereços de _preview_ da Vercel (um por branch) não passam no CORS.
 3. **Site (Vercel):** em https://vercel.com, importe o repositório com **Root Directory = `web`** e a variável `VITE_API_URL` com o endereço da API no Render. A variável entra no build: se mudar, faça um _Redeploy_.
+
+Variáveis da API (todas estão no `api/.env.example`):
+
+| Variável           | Para quê                                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`     | Banco PostgreSQL (no Neon, com `?sslmode=require`)                                                                            |
+| `JWT_SECRET`       | Assina os tokens de login; obrigatória em produção                                                                            |
+| `CORS_ORIGIN`      | Endereços do site, separados por vírgula                                                                                      |
+| `PORT`             | Porta da API (o Render define sozinho)                                                                                        |
+| `CODIGO_PROFESSOR` | Opcional: se definida, o cadastro de professor pede este código. Sem ela, o cadastro de professor fica aberto                 |
+| `TRUST_PROXY`      | Opcional: quantos proxies há na frente da API, para o limite de tentativas ver o IP real (padrão: 1 em produção, 0 fora dela) |
+| `DEMO_SENHA`       | Opcional, só no `npm run db:demo`: senha das contas de exemplo (padrão: `rumo1234`)                                           |
 
 ---
 
@@ -211,17 +225,20 @@ Cada push na `main` publica sozinho na Vercel e no Render.
 - O envio em segundo plano (Background Sync) só funciona no Chrome do Android. No iPhone, a fila é enviada quando o aluno abre o app com internet.
 - O gabarito do simulado baixado fica no celular, para corrigir sem internet.
 - O analisador de redação é heurístico: não dá nota e pode errar.
-- Sair da conta apaga do celular o que ainda não foi enviado (o app avisa antes).
-- Não há recuperação de senha nem limite de tentativas de login, e o cadastro de professor é aberto.
-- `npm audit`: os avisos são de dependências de desenvolvimento (Vitest), mais um alerta alto no `zod` 3, usado em produção (risco aceito por enquanto).
+- Sair da conta apaga do celular o que ainda não foi enviado (o app avisa antes). Já a sessão expirada não apaga: as pendências são enviadas quando o mesmo aluno entrar de novo.
+- Uma redação recusada pela API sai da fila e volta como rascunho, com o motivo. O aluno corrige e envia de novo.
+- Não há recuperação de senha. Login e cadastro têm limite de tentativas: 30 logins errados por IP e 10 por e-mail a cada minuto, 20 cadastros por IP a cada 15 min.
+- O cadastro de professor fica aberto enquanto `CODIGO_PROFESSOR` não for definida no Render.
+- `npm audit` e `npm audit --omit=dev`: nenhuma vulnerabilidade encontrada.
 
 ---
 
 ## Como a equipe trabalha
 
 - Uma **branch por história** (ex.: `us15-reforco-por-area`) e **pull request** revisado por outro integrante.
-- O GitHub Actions (`.github/workflows/ci.yml`) roda lint, tipos e testes em cada push e pull request.
-- **Testes:** 38 na API (21 das regras de negócio e 17 das rotas de redação). O `npm run test:cov -w api` mede só `api/src/regras.ts`: 100% das linhas, 100% das funções e 92,68% dos desvios (RNF10 pede no mínimo 60%; o comando falha abaixo disso).
+- O GitHub Actions (`.github/workflows/ci.yml`) roda lint, `prettier --check`, tipos, testes, cobertura da API e build em cada push e pull request.
+- **Proteção do `main` (recomendada, a cargo do dono do repositório):** exigir pull request e o check `verificar` verde antes do merge.
+- **Testes:** 84 na API e 48 no app. Mais 4 de integração com PostgreSQL, que só rodam com `TESTE_BANCO_URL` (veja `api/src/migracoes.integracao.test.ts`). O `npm run test:cov -w api` mede todo o `api/src`, menos os testes e o `server.ts`: 82,48% das linhas, 77,41% das funções, 75,23% dos desvios e 79,95% dos comandos (RNF10 pede no mínimo 60%; o comando falha abaixo disso).
 - O `.gitattributes` mantém os finais de linha em LF, inclusive no Windows.
 - **Definição de Pronto:** atende aos critérios de aceitação · código revisado · testes passando · publicado e testado em celular real · aceito pelo PO na Sprint Review.
 
