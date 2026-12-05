@@ -2,6 +2,8 @@
 
 Plataforma web de reforço para o ENEM voltada a estudantes de **escolas do campo e do interior**. Funciona com internet fraca e **sem internet**: o aluno baixa simulados e resumos na escola, estuda em casa e as respostas são enviadas sozinhas quando o sinal volta.
 
+**No ar:** site em https://rumo-enem-five.vercel.app · API em https://rumo-enem-api.onrender.com ([saúde](https://rumo-enem-api.onrender.com/api/saude))
+
 Projeto da disciplina **Estágio Supervisionado – Fábrica de Software I**. A documentação, os requisitos e a arquitetura estão na Avaliação 1 (P1); este repositório é o MVP da Avaliação 2.
 
 **Equipe:** Marcos Paulo Reis Araújo (Scrum Master) · José Roberto · Walterdes Júnior · Alexandre Medeiros · Gustavo
@@ -10,19 +12,20 @@ Projeto da disciplina **Estágio Supervisionado – Fábrica de Software I**. A 
 
 ## O que já funciona
 
-| História | O que faz | Onde está |
-|---|---|---|
-| US01 · US02 · US03 | Cadastro do aluno com código da turma, cadastro do professor, login que dura 30 dias | `api/src/modulos/autenticacao` · `web/src/paginas/Acesso.tsx` |
-| US04 · US05 | Questões com filtro por área, assunto e **situações do campo**; resolução comentada na hora | `api/src/modulos/conteudo` · `web/src/paginas/Questoes.tsx` |
-| US06 | Simulado de 10, 20 ou 45 questões, equilibrado entre as áreas | `api/src/modulos/simulados` · `web/src/paginas/Simulados.tsx` |
-| US07 · US08 | Cronômetro no ritmo do ENEM (33:20 para 10 questões), alerta nos 5 min finais, entrega automática em 00:00 | `web/src/paginas/Prova.tsx` |
-| US09 | Acertos, erros, em branco, tempo total, tempo médio e acertos por área | `web/src/paginas/Resultado.tsx` |
-| US10 · US14 | Resumos curtos, marcar como estudado, progresso por área | `web/src/paginas/Estudar.tsx` |
-| US11 · US15 | Painel do professor: acerto por área e alunos que precisam de reforço | `api/src/modulos/turmas` · `web/src/paginas/professor` |
-| US12 · US13 | Baixar simulados e resumos; fila offline enviada sozinha quando a internet volta | `web/src/servicos` · `web/public/sw.js` · `api/src/modulos/sincronizacao` |
-| US16 | Meta semanal pelos dias que o aluno consegue estudar (plantio e colheita) | `web/src/servicos/estudo.ts` · `api/src/modulos/metas` |
-| Redação | **Banco de repertório**: 8 fichas (Constituição, leis e literatura). O aluno marca em quais temas a referência serve, escreve a ligação e só então vê o comentário e um exemplo. Funciona sem internet; o texto escrito não é corrigido pelo app | `web/src/dados/repertorios.ts` · `web/src/paginas/Repertorio.tsx` |
-| Redação | **Escrever, analisar e enviar**: o aluno escreve o rascunho no celular (até sem internet) e o **analisador** aponta tamanho, parágrafos, palavras do tema, conectivos, repetições, fala informal e os elementos da proposta de intervenção. Ao enviar, a redação entra na fila offline. **Correção pelo professor**: notas de 0 a 200 nas 5 competências e comentário; o aluno vê a nota no app | `web/src/lib/analisador.ts` · `web/src/paginas/Redacao.tsx` · `web/src/paginas/professor/Redacoes.tsx` · `api/src/modulos/redacoes` |
+| História           | O que faz                                                                                                                                                                                                                                                                                                                                                                                       | Onde está                                                                                                                           |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| US01 · US02 · US03 | Cadastro do aluno com código da turma, cadastro do professor, login que dura 30 dias                                                                                                                                                                                                                                                                                                            | `api/src/modulos/autenticacao` · `web/src/paginas/Acesso.tsx`                                                                       |
+| US04 · US05        | Questões com filtro por área, assunto e **situações do campo**; resolução comentada na hora                                                                                                                                                                                                                                                                                                     | `api/src/modulos/conteudo` · `web/src/paginas/Questoes.tsx`                                                                         |
+| US06               | Simulado de 10, 20 ou 45 questões, equilibrado entre as áreas                                                                                                                                                                                                                                                                                                                                   | `api/src/modulos/simulados` · `web/src/paginas/Simulados.tsx`                                                                       |
+| US07 · US08        | Cronômetro no ritmo do ENEM (33:20 para 10 questões), alerta nos 5 min finais, entrega automática em 00:00                                                                                                                                                                                                                                                                                      | `web/src/paginas/Prova.tsx`                                                                                                         |
+| US09               | Acertos, erros, em branco, tempo total, tempo médio e acertos por área                                                                                                                                                                                                                                                                                                                          | `web/src/paginas/Resultado.tsx`                                                                                                     |
+| US10 · US14        | Resumos curtos, marcar como estudado, progresso por área                                                                                                                                                                                                                                                                                                                                        | `web/src/paginas/Estudar.tsx`                                                                                                       |
+| US11 · US15        | Painel do professor: acerto por área e alunos que precisam de reforço                                                                                                                                                                                                                                                                                                                           | `api/src/modulos/turmas` · `web/src/paginas/professor`                                                                              |
+| US12 · US13        | Baixar simulados e resumos; fila offline enviada sozinha quando a internet volta                                                                                                                                                                                                                                                                                                                | `web/src/servicos` · `web/public/sw.js` · `api/src/modulos/sincronizacao`                                                           |
+| US16               | Meta semanal pelos dias que o aluno consegue estudar (plantio e colheita)                                                                                                                                                                                                                                                                                                                       | `web/src/servicos/estudo.ts` · `api/src/modulos/metas`                                                                              |
+| Redação            | **Banco de repertório**: 8 fichas (Constituição, leis e literatura). O aluno marca em quais temas a referência serve, escreve a ligação e só então vê o comentário e um exemplo. Funciona sem internet; o texto escrito não é corrigido pelo app                                                                                                                                                | `web/src/dados/repertorios.ts` · `web/src/paginas/Repertorio.tsx`                                                                   |
+| Redação            | **Escrever, analisar e enviar**: o aluno escreve o rascunho no celular (até sem internet) e o **analisador** aponta tamanho, parágrafos, palavras do tema, conectivos, repetições, fala informal e os elementos da proposta de intervenção. Ao enviar, a redação entra na fila offline. **Correção pelo professor**: notas de 0 a 200 nas 5 competências e comentário; o aluno vê a nota no app | `web/src/lib/analisador.ts` · `web/src/paginas/Redacao.tsx` · `web/src/paginas/professor/Redacoes.tsx` · `api/src/modulos/redacoes` |
+| Visual             | Tema claro ou escuro (em Conta), busca nos resumos salvos no celular (funciona sem internet), setas de questão anterior e próxima, menu lateral em telas grandes                                                                                                                                                                                                                                | `web/src/servicos/tema.ts` · `web/src/componentes/Busca.tsx` · `web/src/componentes/Layout.tsx` · `web/src/paginas/Questoes.tsx`    |
 
 O banco já vem com **30 resumos e 68 questões** (21 com situações do campo: ração, safra, hectare, irrigação, calcário…). As fichas do banco de repertório ficam dentro do app, não no banco de dados. O `db:demo` também cria duas redações de exemplo (uma corrigida e uma esperando correção).
 
@@ -103,14 +106,17 @@ Abra **http://localhost:5173**. Para ver no celular, use o endereço que o Vite 
 
 ### Contas de exemplo
 
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Aluno | aluno@rumoenem.dev | rumo1234 |
+| Perfil    | E-mail                 | Senha    |
+| --------- | ---------------------- | -------- |
+| Aluno     | aluno@rumoenem.dev     | rumo1234 |
 | Professor | professor@rumoenem.dev | rumo1234 |
 
 Código da turma de exemplo: **CAMPO1**. A turma já tem 5 alunos fictícios com respostas, para o painel do professor não começar vazio.
 
+As mesmas contas e a turma CAMPO1 também funcionam no [site publicado](https://rumo-enem-five.vercel.app). Ele é um ambiente público de demonstração, com dados fictícios: qualquer pessoa entra como o professor de exemplo, então não use a CAMPO1 com alunos reais.
+
 > **Sem Docker?** Instale o PostgreSQL 16, crie o usuário e o banco e rode `npm run db:demo`:
+>
 > ```sql
 > create role rumo login password 'rumo';
 > create database rumo_enem owner rumo;
@@ -120,16 +126,17 @@ Código da turma de exemplo: **CAMPO1**. A turma já tem 5 alunos fictícios com
 
 ## Comandos
 
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | API em http://localhost:3333 e site em http://localhost:5173 |
-| `npm run db:setup` | Cria as tabelas e importa resumos e questões |
-| `npm run db:demo` | O mesmo, mais professor, turma CAMPO1 e alunos de exemplo |
-| `npm test` | Testes das regras de negócio (API e web) |
-| `npm run test:cov -w api` | Cobertura dos testes da API (RNF10 pede no mínimo 60%) |
-| `npm run lint` | ESLint em todo o projeto |
-| `npm run typecheck` | Confere os tipos do TypeScript |
-| `npm run build` | Gera as versões de produção |
+| Comando                   | O que faz                                                    |
+| ------------------------- | ------------------------------------------------------------ |
+| `npm run dev`             | API em http://localhost:3333 e site em http://localhost:5173 |
+| `npm run db:setup`        | Cria as tabelas e importa resumos e questões                 |
+| `npm run db:demo`         | O mesmo, mais professor, turma CAMPO1 e alunos de exemplo    |
+| `npm test`                | Testes da API e do app                                       |
+| `npm run test:cov -w api` | Cobertura de `api/src/regras.ts` (RNF10 pede no mínimo 60%)  |
+| `npm run lint`            | ESLint em todo o projeto                                     |
+| `npm run format`          | Formata o projeto com o Prettier                             |
+| `npm run typecheck`       | Confere os tipos do TypeScript                               |
+| `npm run build`           | Gera as versões de produção                                  |
 
 No VS Code também dá para usar **Terminal → Executar tarefa** (tarefas prontas) e **Executar e depurar → API (depurar com breakpoints)**.
 
@@ -137,7 +144,7 @@ No VS Code também dá para usar **Terminal → Executar tarefa** (tarefas pront
 
 ## Como o estudo sem internet funciona
 
-1. **Na escola**, com internet, o aluno toca em *Baixar*. O simulado (com o gabarito) e os resumos ficam no **IndexedDB** do celular.
+1. **Na escola**, com internet, o aluno toca em _Baixar_. O simulado (com o gabarito) e os resumos ficam no **IndexedDB** do celular.
 2. **Em casa**, sem sinal, ele faz o simulado. O cronômetro usa o **horário de término**, então não atrasa se o celular bloquear.
 3. Cada resposta entra numa **fila** com um **id único gerado no celular** (UUID), o horário e o tempo gasto.
 4. **Quando a internet volta**, a fila vai para `POST /api/sync`: pelo próprio app (evento `online`) ou pelo **service worker** (Background Sync, mesmo com o app fechado no Android).
@@ -154,22 +161,22 @@ Para testar o offline no computador: deixe a API rodando (`npm run dev -w api`) 
 
 Todas as rotas começam com `/api`. Menos cadastro, login e saúde, todas pedem `Authorization: Bearer <token>`.
 
-| Método | Rota | Quem | Requisito |
-|---|---|---|---|
-| POST | `/auth/cadastro` | todos | RF01, RF02 |
-| POST | `/auth/login` | todos | RF03 |
-| GET | `/auth/me` | logado | — |
-| PUT | `/auth/me/turma` | aluno | RN04 |
-| GET | `/conteudo/assuntos` | logado | RF11, RF13 |
-| GET | `/conteudo/questoes?area=&assunto=&campo=true` | logado | RF04, RF05 |
-| POST | `/simulados` | aluno | RF06, RN02 |
-| GET | `/simulados` | aluno | US18 |
-| POST | `/sync` | aluno | RF14, RF15, RF17, RN05, RNF09 (também leva as redações) |
-| GET | `/metas/progresso` · PUT `/metas` | aluno | RF17, RN07 |
-| GET | `/redacoes` | aluno | Redação: as próprias, com a correção |
-| POST · GET | `/turmas` | professor | RF02 |
-| GET | `/turmas/:id/painel` | professor (só as próprias turmas) | RF12, RF16, RNF08 |
-| GET | `/redacoes/turma/:id` · GET `/redacoes/:id` · PUT `/redacoes/:id/correcao` | professor (só alunos das próprias turmas) | Redação: correção, RNF08 |
+| Método     | Rota                                                                       | Quem                                      | Requisito                                               |
+| ---------- | -------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------- |
+| POST       | `/auth/cadastro`                                                           | todos                                     | RF01, RF02                                              |
+| POST       | `/auth/login`                                                              | todos                                     | RF03                                                    |
+| GET        | `/auth/me`                                                                 | logado                                    | —                                                       |
+| PUT        | `/auth/me/turma`                                                           | aluno                                     | RN04                                                    |
+| GET        | `/conteudo/assuntos`                                                       | logado                                    | RF11, RF13                                              |
+| GET        | `/conteudo/questoes?area=&assunto=&campo=true`                             | logado                                    | RF04, RF05                                              |
+| POST       | `/simulados`                                                               | aluno                                     | RF06, RN02                                              |
+| GET        | `/simulados`                                                               | aluno                                     | US18                                                    |
+| POST       | `/sync`                                                                    | aluno                                     | RF14, RF15, RF17, RN05, RNF09 (também leva as redações) |
+| GET        | `/metas/progresso` · PUT `/metas`                                          | aluno                                     | RF17, RN07                                              |
+| GET        | `/redacoes`                                                                | aluno                                     | Redação: as próprias, com a correção                    |
+| POST · GET | `/turmas`                                                                  | professor                                 | RF02                                                    |
+| GET        | `/turmas/:id/painel`                                                       | professor (só as próprias turmas)         | RF12, RF16, RNF08                                       |
+| GET        | `/redacoes/turma/:id` · GET `/redacoes/:id` · PUT `/redacoes/:id/correcao` | professor (só alunos das próprias turmas) | Redação: correção, RNF08                                |
 
 O arquivo `api/requisicoes.http` tem essas chamadas prontas para testar no VS Code.
 
@@ -177,11 +184,36 @@ O arquivo `api/requisicoes.http` tem essas chamadas prontas para testar no VS Co
 
 ## Publicação
 
-1. **Banco (Neon):** crie um projeto em https://neon.tech e copie a *connection string*. No seu computador, coloque-a no `DATABASE_URL` do `api/.env` e rode `npm run db:setup` (ou `db:demo`).
-2. **API (Render):** em https://render.com, *New → Blueprint* e escolha o repositório (usa o `render.yaml`). Preencha `DATABASE_URL` e `CORS_ORIGIN` (o endereço da Vercel). No plano grátis, a API "dorme" depois de 15 min sem uso, e a primeira chamada pode levar cerca de 1 minuto.
-3. **Site (Vercel):** em https://vercel.com, importe o repositório com **Root Directory = `web`** e a variável `VITE_API_URL` com o endereço da API no Render.
+### Como está publicado
+
+| Parte      | Onde                  | Endereço                                                   |
+| ---------- | --------------------- | ---------------------------------------------------------- |
+| Site (PWA) | Vercel                | https://rumo-enem-five.vercel.app                          |
+| API        | Render (plano grátis) | https://rumo-enem-api.onrender.com · saúde em `/api/saude` |
+| Banco      | Neon (PostgreSQL)     | só a API acessa, pelo `DATABASE_URL`                       |
 
 Cada push na `main` publica sozinho na Vercel e no Render.
+
+- **A API "dorme"** depois de 15 min sem uso (plano grátis do Render): a primeira chamada pode levar cerca de 1 minuto. Abra o link de saúde antes de testar o envio.
+- **Modo offline no celular:** o service worker só funciona em HTTPS (ou `localhost`). Os testes sem internet do [roteiro](docs/roteiro-de-testes.md) usam o endereço da Vercel.
+
+### Como republicar ou configurar
+
+1. **Banco (Neon):** crie um projeto em https://neon.tech e copie a _connection string_ (precisa terminar com `?sslmode=require`; a API não liga o SSL sozinha). No seu computador, coloque-a no `DATABASE_URL` do `api/.env` e rode `npm run db:setup` (ou `db:demo`). As tabelas não são criadas no deploy: rode de novo quando o `schema.sql` ou o `conteudo.json` mudarem.
+2. **API (Render):** em https://render.com, _New → Blueprint_ e escolha o repositório (usa o `render.yaml`; o `JWT_SECRET` é gerado pelo Render). Preencha `DATABASE_URL` e `CORS_ORIGIN` com o endereço da Vercel (vários separados por vírgula). Sem o `CORS_ORIGIN`, a API só aceita `localhost` e o site não carrega. Os endereços de _preview_ da Vercel (um por branch) não passam no CORS.
+3. **Site (Vercel):** em https://vercel.com, importe o repositório com **Root Directory = `web`** e a variável `VITE_API_URL` com o endereço da API no Render. A variável entra no build: se mudar, faça um _Redeploy_.
+
+---
+
+## Limitações conhecidas
+
+- A API no plano grátis do Render dorme depois de 15 min sem uso; a primeira chamada leva cerca de 1 minuto.
+- O envio em segundo plano (Background Sync) só funciona no Chrome do Android. No iPhone, a fila é enviada quando o aluno abre o app com internet.
+- O gabarito do simulado baixado fica no celular, para corrigir sem internet.
+- O analisador de redação é heurístico: não dá nota e pode errar.
+- Sair da conta apaga do celular o que ainda não foi enviado (o app avisa antes).
+- Não há recuperação de senha nem limite de tentativas de login, e o cadastro de professor é aberto.
+- `npm audit`: os avisos são de dependências de desenvolvimento (Vitest), mais um alerta alto no `zod` 3, usado em produção (risco aceito por enquanto).
 
 ---
 
@@ -189,17 +221,19 @@ Cada push na `main` publica sozinho na Vercel e no Render.
 
 - Uma **branch por história** (ex.: `us15-reforco-por-area`) e **pull request** revisado por outro integrante.
 - O GitHub Actions (`.github/workflows/ci.yml`) roda lint, tipos e testes em cada push e pull request.
+- **Testes:** 38 na API (21 das regras de negócio e 17 das rotas de redação). O `npm run test:cov -w api` mede só `api/src/regras.ts`: 100% das linhas, 100% das funções e 92,68% dos desvios (RNF10 pede no mínimo 60%; o comando falha abaixo disso).
+- O `.gitattributes` mantém os finais de linha em LF, inclusive no Windows.
 - **Definição de Pronto:** atende aos critérios de aceitação · código revisado · testes passando · publicado e testado em celular real · aceito pelo PO na Sprint Review.
 
 Partes de cada um, conforme a P1:
 
-| Integrante | Começa por |
-|---|---|
-| Marcos Paulo | Telas do aluno: `Inicio`, `Simulados`, `Prova`, `Resultado`; modo offline (`web/src/servicos`, `web/public/sw.js`) |
-| José Roberto | API: `autenticacao`, `sincronizacao`, `metas` (`api/src/modulos`) |
-| Walterdes Júnior | Painel do professor e resumos (`web/src/paginas/professor`, `Estudar.tsx`), integração com a API |
-| Alexandre Medeiros | Banco: `api/db/schema.sql`, `api/db/conteudo.json`, `api/scripts/banco.ts` |
-| Gustavo | Testes: `*.test.ts`, roteiro de testes no celular e evidências |
+| Integrante         | Começa por                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Marcos Paulo       | Telas do aluno: `Inicio`, `Simulados`, `Prova`, `Resultado`; modo offline (`web/src/servicos`, `web/public/sw.js`) |
+| José Roberto       | API: `autenticacao`, `sincronizacao`, `metas` (`api/src/modulos`)                                                  |
+| Walterdes Júnior   | Painel do professor e resumos (`web/src/paginas/professor`, `Estudar.tsx`), integração com a API                   |
+| Alexandre Medeiros | Banco: `api/db/schema.sql`, `api/db/conteudo.json`, `api/scripts/banco.ts`                                         |
+| Gustavo            | Testes: `*.test.ts`, roteiro de testes no celular e evidências                                                     |
 
 ---
 
