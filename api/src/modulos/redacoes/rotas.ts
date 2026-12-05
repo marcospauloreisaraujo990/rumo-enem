@@ -2,7 +2,10 @@
 //
 // O aluno escreve no celular, até sem internet, e a redação chega pela fila de
 // sincronização (POST /api/sync). Aqui o aluno busca as correções e o professor
-// lista, abre e corrige as redações dos alunos das próprias turmas (RNF08).
+// lista, abre e corrige as redações enviadas às próprias turmas (RNF08).
+// A turma vale a do envio (redacao.turma_id): se o aluno trocar de turma, a redação
+// continua com o professor que a recebeu. Redações antigas, sem turma gravada, usam a
+// turma atual do aluno (coalesce).
 import { Router } from 'express';
 import { z } from 'zod';
 import { consulta } from '../../db.js';
@@ -50,7 +53,7 @@ rotasRedacoes.get('/turma/:id', exigirPerfil('professor'), async (req, res) => {
             u.id as aluno_id, u.nome as aluno
        from redacao r
        join usuario u on u.id = r.aluno_id
-      where u.turma_id = $1 and u.perfil = 'aluno'
+      where coalesce(r.turma_id, u.turma_id) = $1 and u.perfil = 'aluno'
       order by (r.corrigida_em is null) desc, r.recebida_em desc
       limit 200`,
     [id],
@@ -58,32 +61,44 @@ rotasRedacoes.get('/turma/:id', exigirPerfil('professor'), async (req, res) => {
   res.json(redacoes.map(comTotal));
 });
 
-/** RNF08: o professor só abre redações de alunos que estão numa turma dele. */
+type RedacaoDoProfessor = LinhaRedacao & { aluno: string; turma_id: number; turma: string };
+
+const naoEncontrada = () => new ErroHttp(404, 'Redação não encontrada.');
+
+/** Campos devolvidos ao professor (r = redacao, u = aluno, t = turma do envio). */
+const CAMPOS_PROFESSOR = `r.id, r.tema, r.texto, r.escrita_em, r.recebida_em, r.notas, r.comentario, r.corrigida_em,
+            u.nome as aluno, t.id as turma_id, t.nome as turma`;
+
+/** RNF08: o professor só abre redações enviadas a uma turma dele. */
 async function redacaoDoProfessor(redacaoId: string, professorId: number) {
-  const [redacao] = await consulta<LinhaRedacao & { aluno: string; turma_id: number; turma: string }>(
-    `select r.id, r.tema, r.texto, r.escrita_em, r.recebida_em, r.notas, r.comentario, r.corrigida_em,
-            u.nome as aluno, t.id as turma_id, t.nome as turma
+  const [redacao] = await consulta<RedacaoDoProfessor>(
+    `select ${CAMPOS_PROFESSOR}
        from redacao r
        join usuario u on u.id = r.aluno_id
-       join turma t on t.id = u.turma_id
+       join turma t on t.id = coalesce(r.turma_id, u.turma_id)
       where r.id = $1 and t.professor_id = $2`,
     [redacaoId, professorId],
   );
-  if (!redacao) throw new ErroHttp(404, 'Redação não encontrada.');
+  if (!redacao) throw naoEncontrada();
   return redacao;
 }
 
-const parametroId = z.object({ id: z.string().uuid('Redação não encontrada.') });
+/** Um id que não é UUID não existe: responde 404, como uma redação de outra turma. */
+function idDaRedacao(params: unknown): string {
+  const lido = z.object({ id: z.string().uuid() }).safeParse(params);
+  if (!lido.success) throw naoEncontrada();
+  return lido.data.id;
+}
 
 // Professor · uma redação para corrigir
 rotasRedacoes.get('/:id', exigirPerfil('professor'), async (req, res) => {
-  const { id } = parametroId.parse(req.params);
+  const id = idDaRedacao(req.params);
   res.json(comTotal(await redacaoDoProfessor(id, sessaoDe(res).id)));
 });
 
 // Professor · grava (ou refaz) a correção
 rotasRedacoes.put('/:id/correcao', exigirPerfil('professor'), async (req, res) => {
-  const { id } = parametroId.parse(req.params);
+  const id = idDaRedacao(req.params);
   const { notas, comentario } = z
     .object({
       notas: z
@@ -93,13 +108,19 @@ rotasRedacoes.put('/:id/correcao', exigirPerfil('professor'), async (req, res) =
     })
     .parse(req.body);
 
+  // Confere a turma (RNF08), grava e devolve a redação numa única consulta
   const professorId = sessaoDe(res).id;
-  await redacaoDoProfessor(id, professorId);
-  await consulta(
-    `update redacao
+  const [corrigida] = await consulta<RedacaoDoProfessor>(
+    `update redacao r
         set notas = $2, comentario = nullif($3, ''), corrigida_em = now(), corrigida_por = $4
-      where id = $1`,
+       from usuario u, turma t
+      where r.id = $1
+        and u.id = r.aluno_id
+        and t.id = coalesce(r.turma_id, u.turma_id)
+        and t.professor_id = $4
+  returning ${CAMPOS_PROFESSOR}`,
     [id, notas, comentario, professorId],
   );
-  res.json(comTotal(await redacaoDoProfessor(id, professorId)));
+  if (!corrigida) throw naoEncontrada();
+  res.json(comTotal(corrigida));
 });
