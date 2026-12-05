@@ -12,15 +12,15 @@ import { autenticar, exigirPerfil, sessaoDe } from '../autenticacao/seguranca.js
 export const rotasSincronizacao = Router();
 rotasSincronizacao.use(autenticar, exigirPerfil('aluno'));
 
-const dataHora = z.string().datetime({ offset: true });
+const dataHora = z.iso.datetime({ offset: true });
 
 const esquemaPacote = z.object({
   respostas: z
     .array(
       z.object({
-        id: z.string().uuid(),
+        id: z.uuid(),
         questao_id: z.string().max(40),
-        simulado_id: z.string().uuid().nullable(),
+        simulado_id: z.uuid().nullable(),
         alternativa: z.enum(['A', 'B', 'C', 'D', 'E']),
         tempo_s: z.number().int().min(0).max(36_000),
         respondida_em: dataHora,
@@ -31,7 +31,7 @@ const esquemaPacote = z.object({
   simulados: z
     .array(
       z.object({
-        id: z.string().uuid(),
+        id: z.uuid(),
         iniciado_em: dataHora.nullable(),
         finalizado_em: dataHora.nullable(),
         encerrado_por_tempo: z.boolean(),
@@ -56,7 +56,7 @@ const semNulo = (texto: string) => !texto.includes('\u0000');
 
 // O app confere os mesmos limites antes de enviar (web/src/servicos/redacoes.ts)
 const esquemaRedacao = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   tema: z.string().trim().min(3).max(200).refine(semNulo),
   texto: z.string().min(1).max(6000).refine(semNulo),
   escrita_em: dataHora,

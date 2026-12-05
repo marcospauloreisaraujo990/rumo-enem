@@ -23,7 +23,7 @@ rotasMetas.put('/', async (req, res) => {
 rotasMetas.get('/progresso', async (req, res) => {
   const { desde, fuso } = z
     .object({
-      desde: z.string().datetime({ offset: true }).optional(),
+      desde: z.iso.datetime({ offset: true }).optional(),
       // minutos de diferença para o UTC, como em Date.getTimezoneOffset() (Brasília = 180)
       fuso: z.coerce.number().int().min(-840).max(840).default(180),
     })

@@ -56,15 +56,17 @@ async function buscarTurmaPorCodigo(codigo: string): Promise<number> {
 }
 
 const codigoTurma = z
-  .string({ required_error: 'Informe o código da turma que o professor passou.' })
+  .string({
+    error: (issue) => (issue.input === undefined ? 'Informe o código da turma que o professor passou.' : undefined),
+  })
   .trim()
   .toUpperCase()
   .length(6, 'O código da turma tem 6 caracteres.');
 
 const esquemaCadastro = z.object({
-  perfil: z.enum(['aluno', 'professor'], { message: 'Escolha se você é aluno ou professor.' }),
+  perfil: z.enum(['aluno', 'professor'], { error: 'Escolha se você é aluno ou professor.' }),
   nome: z.string().trim().min(2, 'Informe seu nome.').max(80, 'Nome muito longo.'),
-  email: z.string().trim().toLowerCase().email('Informe um e-mail válido.'),
+  email: z.string().trim().toLowerCase().pipe(z.email('Informe um e-mail válido.')),
   senha: z.string().min(6, 'A senha precisa ter pelo menos 6 caracteres.').max(72, 'Senha muito longa.'),
   codigoTurma: codigoTurma.optional(),
   codigoProfessor: z.string().trim().max(100, 'Código de professor inválido.').optional(),
