@@ -4,12 +4,12 @@ Siga na ordem. Os passos 1 a 5 são feitos **uma vez só**; depois, o dia a dia 
 
 ## 1. O que instalar
 
-| Programa | Para quê | Onde |
-|---|---|---|
-| Node.js **22 LTS** | rodar a API e o site | https://nodejs.org |
-| Git | baixar e enviar o código | https://git-scm.com |
-| VS Code | editor | https://code.visualstudio.com |
-| PostgreSQL | banco de dados | Docker Desktop **ou** instalação direta (passo 4) |
+| Programa           | Para quê                 | Onde                                              |
+| ------------------ | ------------------------ | ------------------------------------------------- |
+| Node.js **22 LTS** | rodar a API e o site     | https://nodejs.org                                |
+| Git                | baixar e enviar o código | https://git-scm.com                               |
+| VS Code            | editor                   | https://code.visualstudio.com                     |
+| PostgreSQL         | banco de dados           | Docker Desktop **ou** instalação direta (passo 4) |
 
 Confira no terminal:
 
@@ -105,9 +105,9 @@ npm run dev
 
 Abra **http://localhost:5173**. Para parar, aperte Ctrl + C.
 
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Aluno | aluno@rumoenem.dev | rumo1234 |
+| Perfil    | E-mail                 | Senha    |
+| --------- | ---------------------- | -------- |
+| Aluno     | aluno@rumoenem.dev     | rumo1234 |
 | Professor | professor@rumoenem.dev | rumo1234 |
 
 Código da turma de exemplo: **CAMPO1**.
@@ -138,14 +138,14 @@ Depois, abra um **pull request** no GitHub e peça a revisão de outro integrant
 
 ## Problemas comuns
 
-| O que aparece | O que fazer |
-|---|---|
-| `Repository not found` ao clonar | Aceite o convite do GitHub e confira se entrou com a conta certa |
-| `ECONNREFUSED ... 5432` | O banco está desligado. Docker: `docker compose up -d`. Ubuntu: `sudo systemctl start postgresql` |
-| `password authentication failed` | Usuário ou senha do banco diferentes do `api/.env`. Refaça o passo 4 |
-| Porta 5432 ocupada ao subir o Docker | Já existe um PostgreSQL instalado. Use-o (opção B ou C) |
-| No PowerShell, "a execução de scripts foi desabilitada" | Rode `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` e abra outro terminal |
-| "Código de turma não encontrado" | Rode `npm run db:demo` |
-| O site abre, mas nada carrega | Confira http://localhost:3333/api/saude e o terminal da API |
+| O que aparece                                           | O que fazer                                                                                       |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `Repository not found` ao clonar                        | Aceite o convite do GitHub e confira se entrou com a conta certa                                  |
+| `ECONNREFUSED ... 5432`                                 | O banco está desligado. Docker: `docker compose up -d`. Ubuntu: `sudo systemctl start postgresql` |
+| `password authentication failed`                        | Usuário ou senha do banco diferentes do `api/.env`. Refaça o passo 4                              |
+| Porta 5432 ocupada ao subir o Docker                    | Já existe um PostgreSQL instalado. Use-o (opção B ou C)                                           |
+| No PowerShell, "a execução de scripts foi desabilitada" | Rode `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` e abra outro terminal                  |
+| "Código de turma não encontrado"                        | Rode `npm run db:demo`                                                                            |
+| O site abre, mas nada carrega                           | Confira http://localhost:3333/api/saude e o terminal da API                                       |
 
 Para testar o modo sem internet, veja a seção "Como o estudo sem internet funciona" no [README](../README.md).

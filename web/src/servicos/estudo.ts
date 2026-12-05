@@ -142,7 +142,12 @@ export async function marcarEstudado(assunto: Assunto, estudado: boolean, usuari
   const em = new Date().toISOString();
   await gravar('estudados', { assunto_id: assunto.id, estudado, em } satisfies MarcacaoEstudo);
   if (estudado) {
-    await gravar('atividades', { id: `resumo-${assunto.id}-${em}`, em, tipo: 'resumo', area: assunto.area } satisfies Atividade);
+    await gravar('atividades', {
+      id: `resumo-${assunto.id}-${em}`,
+      em,
+      tipo: 'resumo',
+      area: assunto.area,
+    } satisfies Atividade);
   }
   const lista = new Set(usuario.estudados);
   if (estudado) lista.add(assunto.id);
