@@ -85,7 +85,7 @@ async function redacaoDoProfessor(redacaoId: string, professorId: number) {
 
 /** Um id que não é UUID não existe: responde 404, como uma redação de outra turma. */
 function idDaRedacao(params: unknown): string {
-  const lido = z.object({ id: z.string().uuid() }).safeParse(params);
+  const lido = z.object({ id: z.uuid() }).safeParse(params);
   if (!lido.success) throw naoEncontrada();
   return lido.data.id;
 }

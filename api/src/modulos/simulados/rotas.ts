@@ -12,9 +12,9 @@ export const rotasSimulados = Router();
 rotasSimulados.use(autenticar, exigirPerfil('aluno'));
 
 const esquemaNovo = z.object({
-  area: z.enum([...AREAS, 'todas'], { message: 'Escolha uma área.' }),
+  area: z.enum([...AREAS, 'todas'], { error: 'Escolha uma área.' }),
   quantidade: z.union([z.literal(10), z.literal(20), z.literal(45)], {
-    errorMap: () => ({ message: 'O simulado tem 10, 20 ou 45 questões.' }),
+    error: 'O simulado tem 10, 20 ou 45 questões.',
   }),
 });
 

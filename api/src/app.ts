@@ -1,6 +1,6 @@
 import cors from 'cors';
 import express, { type ErrorRequestHandler } from 'express';
-import { ZodError } from 'zod';
+import { ZodError, z } from 'zod';
 import { config } from './config.js';
 import { ErroHttp } from './erros.js';
 import {
@@ -16,6 +16,9 @@ import { rotasRedacoes } from './modulos/redacoes/rotas.js';
 import { rotasSimulados } from './modulos/simulados/rotas.js';
 import { rotasSincronizacao } from './modulos/sincronizacao/rotas.js';
 import { rotasTurmas } from './modulos/turmas/rotas.js';
+
+// Mensagens padrão da validação (campo faltando, tipo errado) em português
+z.config(z.locales.pt());
 
 interface OpcoesApp {
   /** Limite de tentativas no login e no cadastro; null desliga (padrão nos testes). */
