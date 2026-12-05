@@ -13,6 +13,8 @@ interface ItemLista {
   tema: string;
   aluno: string;
   escrita_em: string;
+  /** Quando chegou ao servidor. O horário de escrita vem do relógio do celular, que pode estar errado. */
+  recebida_em?: string;
   total: number | null;
   corrigida_em: string | null;
 }
@@ -22,6 +24,7 @@ interface RedacaoCompleta {
   tema: string;
   texto: string;
   escrita_em: string;
+  recebida_em?: string;
   aluno: string;
   turma_id: number;
   turma: string;
@@ -32,6 +35,8 @@ interface RedacaoCompleta {
 }
 
 const data = (iso: string) => new Date(iso).toLocaleDateString('pt-BR');
+/** Data em que a redação chegou ao servidor (ou a do celular, se a API não mandar). */
+const recebida = (r: { recebida_em?: string; escrita_em: string }) => data(r.recebida_em ?? r.escrita_em);
 
 /** Seção do painel da turma: as que esperam correção aparecem primeiro. */
 /** atualizadoEm: muda a cada atualização do painel (30 s), e a lista acompanha. */
@@ -39,6 +44,7 @@ export function RedacoesDaTurma({ turmaId, atualizadoEm }: { turmaId: number; at
   const [lista, setLista] = useState<ItemLista[] | null>(null);
   const [erro, setErro] = useState('');
 
+  // Se uma recarga falhar, a última lista continua na tela com o aviso acima dela
   useEffect(() => {
     api<ItemLista[]>(`/api/redacoes/turma/${turmaId}`)
       .then((l) => {
@@ -56,10 +62,11 @@ export function RedacoesDaTurma({ turmaId, atualizadoEm }: { turmaId: number; at
         <h2>Redações</h2>
         {esperando > 0 && <span className="selo-alerta">{esperando} para corrigir</span>}
       </div>
-      {erro ? (
-        <Aviso>{erro}</Aviso>
-      ) : lista === null ? (
-        <Carregando />
+      {erro && <Aviso>{lista ? `Não foi possível atualizar as redações. ${erro}` : erro}</Aviso>}
+      {lista === null ? (
+        erro ? null : (
+          <Carregando />
+        )
       ) : !lista.length ? (
         <p className="texto-suave">Nenhuma redação enviada ainda. Os alunos escrevem em Resumos → Redação.</p>
       ) : (
@@ -69,7 +76,7 @@ export function RedacoesDaTurma({ turmaId, atualizadoEm }: { turmaId: number; at
               <tr>
                 <th scope="col">Aluno</th>
                 <th scope="col">Tema</th>
-                <th scope="col">Enviada</th>
+                <th scope="col">Recebida</th>
                 <th scope="col">Nota</th>
               </tr>
             </thead>
@@ -80,7 +87,7 @@ export function RedacoesDaTurma({ turmaId, atualizadoEm }: { turmaId: number; at
                   <td>
                     <a href={`#/redacao/${r.id}`}>{r.tema}</a>
                   </td>
-                  <td>{data(r.escrita_em)}</td>
+                  <td>{recebida(r)}</td>
                   <td className="numero">{r.corrigida_em ? r.total : <a href={`#/redacao/${r.id}`}>Corrigir</a>}</td>
                 </tr>
               ))}
@@ -158,7 +165,7 @@ export function CorrigirRedacao({ id }: { id: string }) {
                 <p className="rotulo">Tema</p>
                 <h1 className="titulo-pagina">{redacao.tema}</h1>
                 <p className="texto-suave">
-                  {redacao.aluno} · enviada em {data(redacao.escrita_em)}
+                  {redacao.aluno} · recebida em {recebida(redacao)}
                 </p>
                 <div className="texto-lido">{redacao.texto}</div>
               </section>
@@ -176,17 +183,19 @@ export function CorrigirRedacao({ id }: { id: string }) {
                     {c.numero}. {c.nome}
                     <small>{c.resumo}</small>
                   </legend>
-                  <div className="notas-competencia" role="radiogroup" aria-label={`Nota da competência ${c.numero}`}>
+                  {/* Rádios nativos: um Tab por competência e setas para trocar a nota */}
+                  <div className="notas-competencia">
                     {NOTAS_COMPETENCIA.map((n) => (
-                      <button
-                        key={n}
-                        role="radio"
-                        aria-checked={notas[i] === n}
-                        className={notas[i] === n ? 'ativo' : ''}
-                        onClick={() => darNota(i, n)}
-                      >
+                      <label key={n} className={notas[i] === n ? 'ativo' : ''}>
+                        <input
+                          type="radio"
+                          name={`competencia-${c.numero}`}
+                          value={n}
+                          checked={notas[i] === n}
+                          onChange={() => darNota(i, n)}
+                        />
                         {n}
-                      </button>
+                      </label>
                     ))}
                   </div>
                 </fieldset>

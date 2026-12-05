@@ -3514,6 +3514,10 @@ details.cartao summary {
 
 .competencia {
   border: 0;
+  /* fieldset tem min-width: min-content por padrão e pode criar rolagem lateral */
+  min-width: 0;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -3542,18 +3546,45 @@ details.cartao summary {
   padding: 4px;
 }
 
-.notas-competencia button {
+.notas-competencia label {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   min-height: 44px;
   border-radius: 11px;
+  cursor: pointer;
+  font-size: 16px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--texto-suave);
 }
 
-.notas-competencia button.ativo {
+.notas-competencia input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.notas-competencia label.ativo {
   background: var(--primario);
   color: #fff;
   box-shadow: var(--sombra);
+}
+
+.notas-competencia label:has(input:focus-visible) {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Celular estreito: 6 notas numa linha dariam menos de 44 px de largura para o toque */
+@media (max-width: 380px) {
+  .notas-competencia {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (min-width: 720px) {
