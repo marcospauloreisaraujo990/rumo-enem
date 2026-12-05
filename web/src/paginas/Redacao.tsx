@@ -14,6 +14,7 @@ import {
   enviarRedacao,
   lerRedacao,
   listarRedacoes,
+  motivoDaRecusa,
   motivoParaNaoEnviar,
   novaRedacao,
   salvarRascunho,
@@ -144,6 +145,7 @@ function Editor({ inicial, aoEnviar }: { inicial: RedacaoLocal; aoEnviar: () => 
   }
 
   const motivo = motivoParaNaoEnviar({ tema, texto }, usuario.turma !== null);
+  const recusa = motivoDaRecusa(inicial);
 
   async function enviar() {
     setDialogo(null);
@@ -163,6 +165,13 @@ function Editor({ inicial, aoEnviar }: { inicial: RedacaoLocal; aoEnviar: () => 
   return (
     <main className="pagina">
       <Topo titulo="Redação" voltar="redacoes" />
+
+      {recusa && (
+        <Aviso>
+          <b>O professor não recebeu esta redação.</b> Motivo: {recusa} O texto continua salvo aqui: corrija o que o
+          motivo indica e toque em "Enviar ao professor" de novo.
+        </Aviso>
+      )}
 
       <label>
         Tema

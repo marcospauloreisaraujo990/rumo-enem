@@ -67,6 +67,16 @@ export function motivoParaNaoEnviar(r: Pick<RedacaoLocal, 'tema' | 'texto'>, tem
   return null;
 }
 
+/**
+ * Motivo da recusa para mostrar no rascunho, com ponto final, ou null quando não há recusa.
+ * A redação recusada pela API volta a ser rascunho (ver servicos/sincronizacao.ts).
+ */
+export function motivoDaRecusa(r: Pick<RedacaoLocal, 'recusada' | 'enviada_em'>): string | null {
+  const motivo = r.recusada?.trim();
+  if (!motivo || r.enviada_em) return null;
+  return /[.!?]$/.test(motivo) ? motivo : `${motivo}.`;
+}
+
 export async function enviarRedacao(id: string): Promise<void> {
   const atual = await lerRedacao(id);
   if (!atual || atual.enviada_em) return;
