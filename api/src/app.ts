@@ -3,6 +3,12 @@ import express, { type ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
 import { config } from './config.js';
 import { ErroHttp } from './erros.js';
+import {
+  LIMITES_PADRAO,
+  limiteDeCadastro,
+  limitesDeLogin,
+  type LimitesAcesso,
+} from './modulos/autenticacao/limites.js';
 import { rotasAutenticacao } from './modulos/autenticacao/rotas.js';
 import { rotasConteudo } from './modulos/conteudo/rotas.js';
 import { rotasMetas } from './modulos/metas/rotas.js';
@@ -11,15 +17,27 @@ import { rotasSimulados } from './modulos/simulados/rotas.js';
 import { rotasSincronizacao } from './modulos/sincronizacao/rotas.js';
 import { rotasTurmas } from './modulos/turmas/rotas.js';
 
-export function criarApp() {
+interface OpcoesApp {
+  /** Limite de tentativas no login e no cadastro; null desliga (padrão nos testes). */
+  limites?: LimitesAcesso | null;
+}
+
+export function criarApp(opcoes: OpcoesApp = {}) {
   const app = express();
   app.disable('x-powered-by');
+  if (config.trustProxy) app.set('trust proxy', config.trustProxy);
   app.use(cors({ origin: config.corsOrigin }));
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/saude', (_req, res) => {
     res.json({ ok: true, servico: 'rumo-enem-api' });
   });
+
+  const limites = opcoes.limites !== undefined ? opcoes.limites : config.limitarTentativas ? LIMITES_PADRAO : null;
+  if (limites) {
+    app.post('/api/auth/login', limitesDeLogin(limites));
+    app.post('/api/auth/cadastro', limiteDeCadastro(limites));
+  }
 
   // Os seis módulos da arquitetura (P1, seção 4.1) e o de redação
   app.use('/api/auth', rotasAutenticacao);

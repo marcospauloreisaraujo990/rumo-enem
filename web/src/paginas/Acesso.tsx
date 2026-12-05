@@ -44,7 +44,7 @@ function SemInternetAviso() {
 }
 
 export function Entrar() {
-  const { entrar } = useSessao();
+  const { entrar, aviso } = useSessao();
   const online = useOnline();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -72,6 +72,7 @@ export function Entrar() {
         <Marca />
         <p className="acesso-sub">Reforço para o ENEM feito para quem estuda no campo e no interior.</p>
         {!online && <SemInternetAviso />}
+        {aviso && <Aviso>{aviso}</Aviso>}
         <form className="cartao formulario" onSubmit={enviar}>
           <h1>Entrar</h1>
           <label>
@@ -119,6 +120,7 @@ export function Cadastro() {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [codigo, setCodigo] = useState('');
+  const [codigoProfessor, setCodigoProfessor] = useState('');
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
 
@@ -129,7 +131,14 @@ export function Cadastro() {
     try {
       const sessao = await api<Sessao>('/api/auth/cadastro', {
         metodo: 'POST',
-        corpo: { perfil, nome, email, senha, ...(perfil === 'aluno' ? { codigoTurma: codigo } : {}) },
+        corpo: {
+          perfil,
+          nome,
+          email,
+          senha,
+          ...(perfil === 'aluno' ? { codigoTurma: codigo } : {}),
+          ...(perfil === 'professor' && codigoProfessor ? { codigoProfessor } : {}),
+        },
       });
       await entrar(sessao);
       ir(perfil === 'aluno' ? 'inicio' : 'turmas');
@@ -199,6 +208,12 @@ export function Cadastro() {
                 value={codigo}
                 onChange={(e) => setCodigo(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
               />
+            </label>
+          )}
+          {perfil === 'professor' && (
+            <label>
+              Código de professor <small>(se a coordenação passou um)</small>
+              <input autoComplete="off" value={codigoProfessor} onChange={(e) => setCodigoProfessor(e.target.value)} />
             </label>
           )}
           <p className="privacidade">Guardamos só seu nome, e-mail e turma (LGPD).</p>

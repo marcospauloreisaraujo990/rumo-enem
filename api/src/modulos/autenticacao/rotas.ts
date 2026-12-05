@@ -1,15 +1,17 @@
 // Módulo Autenticação · US01, US02 (cadastro), US03 (login) · RF01, RF02, RF03
 import { Router } from 'express';
 import { z } from 'zod';
+import { config } from '../../config.js';
 import { consulta } from '../../db.js';
 import { ErroHttp } from '../../erros.js';
 import {
   autenticar,
-  conferirSenha,
+  conferirSenhaSemRevelar,
   exigirPerfil,
   gerarHash,
   gerarToken,
   sessaoDe,
+  textosIguais,
   type Perfil,
 } from './seguranca.js';
 
@@ -65,6 +67,7 @@ const esquemaCadastro = z.object({
   email: z.string().trim().toLowerCase().email('Informe um e-mail válido.'),
   senha: z.string().min(6, 'A senha precisa ter pelo menos 6 caracteres.').max(72, 'Senha muito longa.'),
   codigoTurma: codigoTurma.optional(),
+  codigoProfessor: z.string().trim().max(100, 'Código de professor inválido.').optional(),
 });
 
 // US01 / US02 · cadastro de aluno (com código da turma) ou de professor
@@ -75,6 +78,13 @@ rotasAutenticacao.post('/cadastro', async (req, res) => {
   if (dados.perfil === 'aluno') {
     if (!dados.codigoTurma) throw new ErroHttp(400, 'Informe o código da turma que o professor passou.');
     turmaId = await buscarTurmaPorCodigo(dados.codigoTurma);
+  }
+  // Com CODIGO_PROFESSOR definido, só cria conta de professor quem recebeu o código da coordenação
+  if (dados.perfil === 'professor' && config.codigoProfessor) {
+    if (!dados.codigoProfessor) throw new ErroHttp(400, 'Informe o código de professor que a coordenação passou.');
+    if (!textosIguais(dados.codigoProfessor, config.codigoProfessor)) {
+      throw new ErroHttp(403, 'Código de professor incorreto. Confira com a coordenação.');
+    }
   }
 
   const [existente] = await consulta('select 1 from usuario where lower(email) = $1', [dados.email]);
@@ -101,7 +111,8 @@ rotasAutenticacao.post('/login', async (req, res) => {
     'select id, senha_hash from usuario where lower(email) = $1',
     [email],
   );
-  if (!usuario || !(await conferirSenha(senha, usuario.senha_hash))) {
+  // Confere a senha mesmo sem usuário, para o tempo de resposta não revelar se o e-mail existe
+  if (!(await conferirSenhaSemRevelar(senha, usuario?.senha_hash)) || !usuario) {
     throw new ErroHttp(401, 'E-mail ou senha incorretos.');
   }
   res.json(await respostaDeLogin(usuario.id));

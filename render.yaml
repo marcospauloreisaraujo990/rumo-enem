@@ -17,3 +17,5 @@ services:
         generateValue: true
       - key: CORS_ORIGIN
         sync: false # endereço da Vercel, ex.: https://rumo-enem.vercel.app
+      - key: CODIGO_PROFESSOR
+        sync: false # opcional: código exigido no cadastro de professor (sem ele, cadastro aberto)

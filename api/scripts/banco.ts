@@ -60,7 +60,9 @@ async function garantirUsuario(dados: {
   return { id: novo.id, novo: true };
 }
 
-const SENHA_DEMO = 'rumo1234';
+// Senha das contas de exemplo. Num banco público, defina DEMO_SENHA para não usar a do README.
+const SENHA_DEMO = process.env.DEMO_SENHA || 'rumo1234';
+const SENHA_MOSTRADA = process.env.DEMO_SENHA ? '(a definida em DEMO_SENHA)' : SENHA_DEMO;
 const CODIGO_DEMO = 'CAMPO1';
 
 /** Gerador previsível, para os dados de exemplo saírem sempre iguais. */
@@ -150,8 +152,8 @@ async function criarDemo() {
 
   console.log('✓ Turma de exemplo pronta');
   console.log(`  Código da turma: ${CODIGO_DEMO}`);
-  console.log(`  Professor: professor@rumoenem.dev · senha ${SENHA_DEMO}`);
-  console.log(`  Aluno:     aluno@rumoenem.dev · senha ${SENHA_DEMO}`);
+  console.log(`  Professor: professor@rumoenem.dev · senha ${SENHA_MOSTRADA}`);
+  console.log(`  Aluno:     aluno@rumoenem.dev · senha ${SENHA_MOSTRADA}`);
 }
 
 /** Duas redações de alunos fictícios: uma já corrigida e outra esperando o professor. */
