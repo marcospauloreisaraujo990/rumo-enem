@@ -25,7 +25,8 @@ export function Questoes() {
   // Respostas desta lista: ao voltar a uma questão já respondida, ela aparece corrigida e não conta de novo
   const [respostas, setRespostas] = useState<Record<string, Letra>>({});
   const [placar, setPlacar] = useState({ certas: 0, feitas: 0 });
-  const inicioQuestao = useRef(performance.now());
+  // Marcado quando a lista chega e a cada questão (não durante a renderização)
+  const inicioQuestao = useRef(0);
 
   useEffect(() => {
     listarResumosBaixados()
@@ -38,10 +39,15 @@ export function Questoes() {
     }
   }, []);
 
-  useEffect(() => {
-    let ativo = true;
+  /** Novo filtro: a lista volta a "carregando" até o efeito abaixo buscar as questões. */
+  function mudarFiltros(novos: Filtros) {
+    setFiltros(novos);
     setQuestoes(null);
     setErro('');
+  }
+
+  useEffect(() => {
+    let ativo = true;
     const parametros = new URLSearchParams();
     if (filtros.area) parametros.set('area', filtros.area);
     if (filtros.assunto) parametros.set('assunto', filtros.assunto);
@@ -123,7 +129,7 @@ export function Questoes() {
             role="radio"
             aria-checked={filtros.area === ''}
             className={filtros.area === '' ? 'chip ativo' : 'chip'}
-            onClick={() => setFiltros({ ...filtros, area: '', assunto: '' })}
+            onClick={() => mudarFiltros({ ...filtros, area: '', assunto: '' })}
           >
             <Icone nome="grade" tamanho={20} />
             Todas
@@ -134,7 +140,7 @@ export function Questoes() {
               role="radio"
               aria-checked={filtros.area === a.id}
               className={filtros.area === a.id ? 'chip ativo' : 'chip'}
-              onClick={() => setFiltros({ ...filtros, area: a.id, assunto: '' })}
+              onClick={() => mudarFiltros({ ...filtros, area: a.id, assunto: '' })}
             >
               <Icone nome={iconeDaArea(a.id)} tamanho={20} />
               {a.nome}
@@ -145,7 +151,7 @@ export function Questoes() {
           <label className="seletor">
             <Icone nome="filtro" tamanho={20} />
             <span className="sr-only">Assunto</span>
-            <select value={filtros.assunto} onChange={(e) => setFiltros({ ...filtros, assunto: e.target.value })}>
+            <select value={filtros.assunto} onChange={(e) => mudarFiltros({ ...filtros, assunto: e.target.value })}>
               <option value="">Todos os assuntos</option>
               {assuntosDaArea.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -159,7 +165,7 @@ export function Questoes() {
             <input
               type="checkbox"
               checked={filtros.campo}
-              onChange={(e) => setFiltros({ ...filtros, campo: e.target.checked })}
+              onChange={(e) => mudarFiltros({ ...filtros, campo: e.target.checked })}
             />
             <Icone nome="broto" tamanho={20} /> Situações do campo
           </label>
