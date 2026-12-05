@@ -11,7 +11,7 @@ import type { Letra, SimuladoLocal } from '../tipos';
 export function Prova({ id }: { id: string }) {
   const [simulado, setSimulado] = useState<SimuladoLocal | null>(null);
   const [naoEncontrado, setNaoEncontrado] = useState(false);
-  const [agora, setAgora] = useState(Date.now());
+  const [agora, setAgora] = useState(() => Date.now());
   const [dialogo, setDialogo] = useState<'' | 'entregar' | 'sair' | 'tempo'>('');
 
   // Referências para os eventos sempre lerem o estado mais novo

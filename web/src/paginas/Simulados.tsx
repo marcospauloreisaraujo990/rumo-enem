@@ -39,10 +39,15 @@ export function Simulados() {
   const [ocupado, setOcupado] = useState<'' | 'comecar' | 'baixar'>('');
   const [erro, setErro] = useState('');
   const [aviso, setAviso] = useState('');
+  // Horário de referência do tempo restante: lido junto com a lista, e não durante a renderização
+  const [agora, setAgora] = useState(() => Date.now());
 
   useEffect(() => {
     listarSimulados()
-      .then(setSimulados)
+      .then((lista) => {
+        setSimulados(lista);
+        setAgora(Date.now());
+      })
       .catch(() => undefined);
   }, [aviso, pendencias]);
 
@@ -67,8 +72,6 @@ export function Simulados() {
       setOcupado('');
     }
   }
-
-  const agora = Date.now();
 
   return (
     <main className="pagina simulados">

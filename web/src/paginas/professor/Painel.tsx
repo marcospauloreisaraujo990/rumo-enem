@@ -27,28 +27,42 @@ interface DadosPainel {
 /** Atualiza sozinho a cada 30 s: o resultado sincronizado aparece em até 1 minuto. */
 const INTERVALO_MS = 30_000;
 
+const buscarPainel = (id: string) => api<DadosPainel>(`/api/turmas/${encodeURIComponent(id)}/painel`);
+
 export function Painel({ id }: { id: string }) {
   const [dados, setDados] = useState<DadosPainel | null>(null);
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
 
+  /** Guarda o resultado de uma busca do painel (o estado só muda quando a resposta chega). */
+  const aplicar = useCallback(
+    (busca: Promise<DadosPainel>) =>
+      busca.then(
+        (novos) => {
+          setDados(novos);
+          setErro('');
+        },
+        (falha) => setErro(mensagemDeErro(falha)),
+      ),
+    [],
+  );
+
+  /** Atualização (botão e a cada 30 s): desabilita o botão enquanto busca. */
   const carregar = useCallback(async () => {
     setCarregando(true);
     try {
-      setDados(await api<DadosPainel>(`/api/turmas/${encodeURIComponent(id)}/painel`));
-      setErro('');
-    } catch (falha) {
-      setErro(mensagemDeErro(falha));
+      await aplicar(buscarPainel(id));
     } finally {
       setCarregando(false);
     }
-  }, [id]);
+  }, [aplicar, id]);
 
+  // Na primeira carga o botão ainda não aparece (a tela mostra "Montando o painel…")
   useEffect(() => {
-    void carregar();
+    void aplicar(buscarPainel(id));
     const intervalo = window.setInterval(() => void carregar(), INTERVALO_MS);
     return () => window.clearInterval(intervalo);
-  }, [carregar]);
+  }, [aplicar, carregar, id]);
 
   if (!dados) {
     return (
